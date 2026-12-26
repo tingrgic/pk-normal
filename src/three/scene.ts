@@ -146,7 +146,9 @@ export function createCinema(
     render();
   }
   function render() {
-    if (!ready || disposed || failed || !visible || document.hidden) return;
+    // Off screen the timeline is paused, so only a resize gets here, and that wipes the canvas:
+    // draw it again at once or the visitor scrolls back to an empty frame.
+    if (!ready || disposed || failed || document.hidden) return;
     // Every throw is a straight trajectory ending with the tip on the face.
     const travel = 1 - state.z / 23;
     dart.position.set(landing.x * travel, landing.y * travel, state.z);

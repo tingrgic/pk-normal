@@ -105,3 +105,20 @@ test("missing reflections still allow the flight and context loss preserves the 
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
   await expect(page.locator(".scene-frame canvas")).toBeVisible();
 });
+
+test("a screen that turns while the board is scrolled away does not leave an empty frame", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  // Count drawing on the canvas while it is off screen: the resize must repaint it there and then.
+  await page.evaluate(() => {
+    const gl = document.querySelector<HTMLCanvasElement>(".scene-frame canvas")!.getContext("webgl2")!;
+    const draw = gl.drawElements.bind(gl);
+    document.body.dataset.draws = "0";
+    gl.drawElements = (...args) => { document.body.dataset.draws = String(Number(document.body.dataset.draws) + 1); draw(...args); };
+  });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect.poll(() => page.evaluate(() => scrollY > innerHeight * 2 && Number(document.body.dataset.draws))).toBeGreaterThan(0);
+});
