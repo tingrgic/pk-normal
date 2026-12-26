@@ -212,3 +212,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .players { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .map-preview text { font-size: 23px; }
 }
+
+/* High Contrast drops backgrounds; keep the controls recognisable. */
+@media (forced-colors: active) {
+  button { border: 1px solid ButtonText; }
+  [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+}
