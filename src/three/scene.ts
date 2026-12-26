@@ -32,11 +32,12 @@ export function createCinema(
   // One lamp above the left shoulder, as over an oche, plus a cool edge from the right.
   scene.add(new THREE.HemisphereLight(0xf5eee5, 0x151519, 0.22));
   const lamp = new THREE.SpotLight(0xffedd2, 900, 40, 0.3, 1);
-  lamp.position.set(-7, 9, 9);
+  lamp.position.set(-5.5, 7.5, 11.5);
   lamp.target.position.set(-0.5, 0.5, 0);
   scene.add(lamp.target);
   lamp.castShadow = true;
-  lamp.shadow.radius = 5;
+  lamp.shadow.radius = 9;
+  lamp.shadow.intensity = 0.7;
   lamp.shadow.bias = -0.0004;
   lamp.shadow.normalBias = 0.02;
   lamp.shadow.camera.near = 6;

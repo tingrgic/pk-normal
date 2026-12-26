@@ -9,7 +9,7 @@ export const compositions = {
   },
   tablet: {
     fov: 42, dpr: 1.75,
-    camera: [4, 3, 14.2], target: [-1.05, 0.75, 0],
+    camera: [3.6, 2.7, 12.4], target: [-1.05, -0.15, 0],
     entryZ: 16.5, sideRadius: 8, sideTargetZ: 15, followRadius: 8,
     sideDuration: 0.9, rate: 1,
   },

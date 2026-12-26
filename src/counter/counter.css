@@ -50,13 +50,13 @@
 .setup-submit { width: 100%; }
 .counter-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .counter-footnote { font-size: 14px; color: var(--color-muted); margin-top: 36px; max-width: 60ch; }
-.order-panel, .resume-panel { max-width: 760px; margin: 0 auto; padding: 32px 0; border-top: 1px solid #4a4a42; }
+.order-panel, .resume-panel { max-width: 760px; padding: 32px 0; border-top: 1px solid #4a4a42; }
 .order-panel h2, .resume-panel h2 { font: 700 clamp(36px, 5vw, 64px)/1 var(--display); }
 .order-panel > p, .resume-panel > p { color: var(--color-muted); margin-top: 16px; max-width: 65ch; }
 .order-list { list-style: none; padding: 0; margin: 28px 0; }
 .order-list li { display: grid; grid-template-columns: 32px 1fr 48px 48px; gap: 10px; align-items: center; border-bottom: 1px solid #3a3a34; min-height: 70px; }
 .order-list strong { overflow-wrap: anywhere; font-size: 18px; font-weight: 400; }
-.order-list button { width: 48px; min-height: 48px; border: 1px solid #45453e; }
+.order-list button { display: grid; place-items: center; width: 48px; min-height: 48px; border: 1px solid #45453e; }
 .match-bar { border-block: 1px solid #41413a; display: flex; gap: 24px; align-items: center; min-height: 64px; font-size: 14px; color: var(--color-muted); }
 .match-bar button { margin-left: auto; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .match-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(32px, 6vw, 100px); margin-top: 32px; }
@@ -64,7 +64,7 @@
 .current-player > div:first-child { flex: 1; min-width: 0; }
 .current-player h2 { font: 700 clamp(32px, 4vw, 58px)/1 var(--display); overflow-wrap: anywhere; margin-top: 10px; }
 .current-total { display: flex; flex-direction: column; text-align: right; }
-.current-total strong { font: 700 clamp(60px, 7vw, 100px)/.9 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.current-total strong { font: 700 clamp(60px, 10vw, 160px)/.85 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
 .current-total .counter-small { font-size: 14px; color: var(--color-muted); margin-top: 10px; }
 .is-bust .current-total strong { color: var(--color-accent); }
 .round-target { width: 100%; font-size: 14px; color: var(--color-muted); margin: 0; }
@@ -78,14 +78,19 @@
 .score-pad { border: 0; margin: 0; padding: 0; min-width: 0; }
 .multipliers { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-bottom: 12px; }
 .multipliers button { min-height: 46px; border: 1px solid #53534a; font-size: 14px; padding: 5px; }
-.multipliers button[aria-pressed=true] { background: var(--color-text); color: #10100f; border-color: var(--color-text); }
+.multipliers button[aria-pressed=true] { background: var(--color-sisal); color: var(--color-ink); border-color: var(--color-sisal); }
 .number-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .number-pad button { background: #252520; border: 1px solid #3b3b34; min-height: 54px; font: 700 28px var(--display); }
 .number-pad button:hover:not(:disabled), .bull-pad button:hover:not(:disabled) { background: #414137; }
 .cricket-pad { grid-template-columns: repeat(3,1fr); }
 .cricket-pad button { min-height: 76px; font-size: 38px; }
 .bull-pad { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 6px; }
-.bull-pad button { min-height: 58px; background: #29251f; border: 1px solid #554237; font: 700 24px var(--display); }
+.bull-pad button { min-height: 58px; border: 1px solid #53534a; font: 700 24px var(--display); }
+.bull-pad button:nth-child(1) { background: #1f6545; border-color: #1f6545; }
+.bull-pad button:nth-child(2) { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
+.bull-pad button:nth-child(3) { background: transparent; }
+.bull-pad button:nth-child(1):hover:not(:disabled) { background: #287a55; }
+.bull-pad button:nth-child(2):hover:not(:disabled) { background: #ff5747; }
 .bull-pad small { font: 14px var(--body); margin-left: 6px; }
 .next-player { width: 100%; margin-top: 16px; overflow-wrap: anywhere; }
 .undo-score { width: 100%; margin-top: 10px; min-height: 46px; }

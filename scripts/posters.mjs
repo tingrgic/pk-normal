@@ -29,19 +29,29 @@ for (const [width, height, suffix] of [[1440, 900, ""], [768, 1024, "-tablet"], 
     const response = await route.fetch();
     const source = await response.text();
     const hooked = source.replace(/onUpdate: render,\s*onComplete: end\s*}\);/, () =>
-      "paused: true }); window.__pose = (done) => { if (done) end(); else { timeline.time(0); render(); } };");
+      `paused: true }); window.__face = () => {
+        // Straight on and nearly parallel, to the millimetre grid of src/components/Board.tsx.
+        dart.visible = false;
+        renderer.setPixelRatio(1); renderer.setSize(1200, 1200, false);
+        camera.position.set(0, 0, 60); camera.lookAt(0, 0, 0);
+        camera.aspect = 1; camera.fov = 2 * Math.atan(230 * 2.8 / 225.5 / 60) * 180 / Math.PI;
+        camera.updateProjectionMatrix(); renderer.render(scene, camera);
+        return canvas.toDataURL("image/png").split(",")[1];
+      };
+      window.__pose = (done) => { if (done) end(); else { timeline.time(0); render(); } };`);
     if (hooked === source) throw new Error("scene.ts changed: update the capture hook");
     await route.fulfill({ response, body: hooked });
   });
   await page.goto(base);
   await page.waitForFunction(() => window.__pose);
+  // The frame's real height on this screen, before the rest of the page is taken away.
+  const frame = await page.locator(".scene-frame").boundingBox();
   await page.addStyleTag({ content: `
     body, .hero { background: transparent !important; }
     .hero-stage { overflow: visible !important; }
     .hero > :not(.hero-stage), .hero-stage > :not(.scene-frame), .scene-frame picture, .header, main ~ *, .hero ~ * { display: none !important; }
-    .scene-frame { position: fixed !important; inset: 0 auto auto 0 !important; width: ${width}px; transform: none !important; }
+    .scene-frame { position: fixed !important; inset: 0 auto auto 0 !important; width: ${width}px; height: ${frame.height}px !important; transform: none !important; }
     .scene-frame canvas { visibility: visible !important; }` });
-  const frame = await page.locator(".scene-frame").boundingBox();
   await page.setViewportSize({ width, height: Math.ceil(frame.height) });
   await page.waitForTimeout(500);
   for (const [name, done] of [["opening", false], ["poster", true]]) {
@@ -49,6 +59,7 @@ for (const [width, height, suffix] of [[1440, 900, ""], [768, 1024, "-tablet"], 
     const png = await page.screenshot({ omitBackground: true });
     await webp(png, `public/hero-${name}${suffix}.webp`, name === "poster" ? 0.7 : 0.84);
   }
+  if (!suffix) await webp(Buffer.from(await page.evaluate(() => window.__face()), "base64"), "public/board.webp", 0.72);
   await page.close();
 }
 

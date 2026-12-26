@@ -6,27 +6,27 @@ An original Croatian one-page darts club website. Static-deployable, accurate an
 
 ## DESIGN PRINCIPLES
 
-Dark precision meets oversized editorial typography. Normal is the name; exactness is the visual language. Preserve premium visual quality. No generic UI components without a documented reason.
+Say normal things plainly and let one real dartboard do the showing. See `docs/design.md`. Preserve premium visual quality. No generic UI components without a documented reason.
 
 ## VISUAL RULES
 
-Open compositions, hairline rules, radial geometry, square edges. No stock people, fake crests, decorative dashboards or SaaS cards.
+Flat full-width fields, hairline rules, square edges, open lists. No stock people, fake crests or portraits, cards, decorative dashboards, numbered or eyebrow labels, outline type or slogans.
 
 ## TYPOGRAPHY RULES
 
-Barlow Condensed display; Manrope body. Local font files, Croatian glyphs. Fluid sizes, deliberate mobile breaks, one semantic H1.
+Barlow Condensed 700 display; Barlow 400/600 body. Local font files, Croatian glyphs. Use the scale tokens in `src/styles/main.css`; no readable text under 14px. One semantic H1. Sentence case, except NORMAL and official team names.
 
 ## COLOR RULES
 
-Graphite #090909, warm white #f0eee8, muted #a09f9a, signal red #ed382b. Red marks a moment, not every surface.
+Dartboard colours: black #0d0d0c, sisal #e6dfcd (matches), ring green #174430 (team), signal red #ed382b (next match, main action, contact; dark text on it), warm white #f0eee8 text, muted #b0aea6.
 
 ## SPACING SYSTEM
 
-8px base; 16/24/32/48/64/96/128 progression. Fluid gutters from 20 to 72px. Generous vertical rhythm.
+8px base; 16/24/32/48/64/96/144 progression. Fluid gutters from 20 to 88px. Generous vertical rhythm.
 
 ## MOTION RULES
 
-GSAP orchestrates a real Three.js side-to-rear dart flight and impact. Native scrolling. No scroll hijacking. Stop rendering after motion, pause hidden scenes, dispose resources. Replay and skip always accessible.
+GSAP orchestrates a real Three.js side-to-rear dart flight and impact. Native scrolling. No scroll hijacking, no scroll-triggered reveals. Stop rendering after motion, pause hidden scenes, dispose resources. Replay and skip always accessible.
 
 ## ACCESSIBILITY RULES
 
@@ -38,11 +38,11 @@ Phone portrait and desktop are separate compositions. Safe area insets, svh, lan
 
 ## DATA INTEGRITY RULES
 
-All facts in src/data/club.ts, source records in docs/sources.md. Owner-provided membership is explicitly distinguished from federation verification. No invented roster, scores, address, contact or founding history.
+Facts live in `src/data/`, source records in docs/sources.md. Owner-provided membership is explicitly distinguished from federation verification. No invented roster, scores, address, contact or founding history.
 
 ## PERFORMANCE RULES
 
-Lazy Three.js chunk, capped DPR, procedural geometry, no postprocessing or continuous render loop. Fonts self-hosted. No analytics or tracking.
+Budgets in `scripts/check-budgets.mjs`. Lazy Three.js chunk, capped DPR, procedural geometry, one shadow map, no postprocessing or continuous render loop. Fonts self-hosted. No analytics or tracking.
 
 ## CODE QUALITY RULES
 
@@ -58,7 +58,7 @@ No pill grids, generic icons, glass panels, gradients everywhere, fictitious sta
 
 ## ACCEPTANCE CRITERIA
 
-Build passes; factual content sourced; mobile/desktop screenshots reviewed; side-entry, camera orbit, rear follow, board and bull impact verified; menu, anchors, keyboard, reduced motion and WebGL fallback tested. Deploy-ready only; no publication without authorization.
+Build passes; factual content sourced; mobile/desktop screenshots reviewed; side-entry, camera orbit, rear follow, board and bull impact verified; menu, anchors, keyboard, reduced motion and WebGL fallback tested. Pushing to `main` publishes the site: never without the owner's authorization.
 
 ## DART COUNTER
 `/#brojac` is a lazy-loaded scoring view. Keep rules in `src/counter/engine.ts`,
@@ -68,12 +68,15 @@ format variants in `docs/counter.md` and source any rule changes. Never treat lo
 entered names/results as official club data. New styles must not collide with landing-page
 classes; namespace counter-specific components.
 
-## MATCH ATLAS
-`/#karta` is a lazy map and schedule view. Club facts remain in `src/data/club.ts`;
-fixtures and grounded venue data live in `src/data/fixtures-2026.json` and
-`src/data/atlas.ts`. Preserve per-event and per-venue provenance, snapshot freshness,
-unknown-location handling and Zagreb time-zone correctness. Never guess venues from
-legal registration addresses or publish unplayed 0:0 placeholders as results.
-Keep the map optional: all match details and calendar actions must work without
-WebGL or the external provider. Preserve attribution and the independent mobile
-composition. See `docs/atlas.md` before changing map or schedule behavior.
+## MATCHES AND VENUES
+The next match, the match lists and the venue map (`/#karta`, lazy) read
+`src/data/fixtures-2026.json` and `src/data/atlas.ts`. Preserve per-event and per-venue
+provenance, snapshot freshness, unknown-location handling and Zagreb time-zone correctness.
+Never guess venues from legal registration addresses or publish unplayed 0:0 placeholders as
+results. What is next is decided by the visitor's clock, not the build. Addresses and calendar
+actions must work without WebGL or the map provider. Preserve attribution. See `docs/atlas.md`.
+
+## HIDDEN FEATURES
+The merch shop and the virtual duels are off for launch at the owner's request. They live in
+`src/hidden/` and `hidden-assets/` and must not reach the public build; `SHOW_SHOP=1` and
+`SHOW_DUELS=1` switch them on (`docs/launch.md`). `pnpm build:hidden` keeps them testable.

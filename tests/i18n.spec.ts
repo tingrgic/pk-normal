@@ -44,7 +44,7 @@ test('no Croatian sentence is left behind in English or German',async({page})=>{
   await page.goto('/');await page.locator('.header-languages').getByRole('button',{name:language,exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang',language==='English'?'en':'de');
   const text=await page.locator('body').innerText();
-  for(const word of ['Utakmic','Sljedeć','Domać','Klub traži','igramo','Otvori','Rezultat na','sezona','karti'])expect(text,language).not.toContain(word);
+  for(const word of ['doma','gostima','Poraz','Utakmic','Sljedeć','Domać','Klub traži','igramo','Otvori','Rezultat na','sezona','karti'])expect(text,language).not.toContain(word);
  }
 });
 test('counter language switch preserves names, entered darts, rules and saved session',async({page})=>{

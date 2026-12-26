@@ -2123,10 +2123,6 @@
   "en": "A darts club from Zagreb. We play home matches on Fridays at 7 pm at CB Quattro in Sesvete.",
   "de": "Ein Dartklub aus Zagreb. Unsere Heimspiele sind freitags um 19 Uhr im CB Quattro in Sesvete."
  },
- "Rezultat na PSGZ-u": {
-  "en": "Result at PSGZ",
-  "de": "Ergebnis beim PSGZ"
- },
  "{league}, sezona {season}.": {
   "en": "{league}, {season} season",
   "de": "{league}, Saison {season}"
@@ -2228,7 +2224,7 @@
   "de": "Geteilter Sieg"
  },
  "Pobjeda": {
-  "en": "Winner",
+  "en": "Win",
   "de": "Sieg"
  },
  "Na redu": {
@@ -2294,5 +2290,29 @@
  "Naše utakmice ovdje": {
   "en": "Our matches here",
   "de": "Unsere Spiele hier"
+ },
+ "Svi rezultati na PSGZ-u": {
+  "en": "All results at PSGZ",
+  "de": "Alle Ergebnisse beim PSGZ"
+ },
+ "kup": {
+  "en": "cup",
+  "de": "Pokal"
+ },
+ "doma": {
+  "en": "home",
+  "de": "daheim"
+ },
+ "u gostima": {
+  "en": "away",
+  "de": "auswärts"
+ },
+ "Poraz": {
+  "en": "Loss",
+  "de": "Niederlage"
+ },
+ "Neriješeno": {
+  "en": "Draw",
+  "de": "Unentschieden"
  }
 }

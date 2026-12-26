@@ -7,7 +7,9 @@ import { atlasMeta, directions, fixtures, ground, isAhead, localTime, nextFixtur
 import { useLanguage } from "../i18n/Language";
 
 const VenueMap = lazy(() => import("../atlas/VenueMap"));
-const sides = { home: "doma", away: "u gostima", neutral: "kup, neutralni teren" };
+/** Played matches shown before "show all". */
+const SHOWN = 5;
+const sides = { home: "doma", away: "u gostima", neutral: "kup" };
 
 function Row({ match }: { match: Fixture }) {
   const { t, locale } = useLanguage();
@@ -16,21 +18,16 @@ function Row({ match }: { match: Fixture }) {
   const ahead = isAhead(match, useNow());
   return (
     <li className="match">
-      <time dateTime={match.startsAt}>{shortDate(match, locale)}<span>{localTime(match, locale)}</span></time>
-      <p className="match-opponent"><strong>{opponent(match)}</strong><span>{t(sides[ground(match)])}</span></p>
+      <time dateTime={match.startsAt}>{shortDate(match, locale)}{ahead && <span>{localTime(match, locale)}</span>}</time>
+      <p className="match-opponent">{ahead ? opponent(match) : <a href={match.source} target="_blank" rel="noreferrer">{opponent(match)}</a>}</p>
+      <p className="match-side">{t(sides[ground(match)])}</p>
       {ahead ? (
         <p className="match-end">
           {venue
             ? <a href={directions(venue.address)} target="_blank" rel="noreferrer">{t(venue.name)}<Arrow /></a>
             : t("Lokacija čeka potvrdu")}
         </p>
-      ) : (
-        <p className="match-end">
-          <a href={match.source} target="_blank" rel="noreferrer">
-            {score ? <>{t(score.verdict)} <b>{score.ours}:{score.theirs}</b></> : t("Rezultat na PSGZ-u")}<Arrow />
-          </a>
-        </p>
-      )}
+      ) : score && <p className="match-end">{t(score.verdict)} <b>{score.ours}:{score.theirs}</b></p>}
     </li>
   );
 }
@@ -38,14 +35,18 @@ function Row({ match }: { match: Fixture }) {
 // Shared projection with public/maps/zagreb-context.svg; see docs/atlas.md.
 const project = ([lng, lat]: [number, number]) => [(lng - 15.875) * 2000, (45.852 - lat) * 2870];
 function MapPreview() {
+  const { t } = useLanguage();
   return (
-    <svg className="map-preview" viewBox="0 0 560 320" aria-hidden="true">
+    <svg className="map-preview" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <image href={import.meta.env.BASE_URL + "maps/zagreb-context.svg"} width="560" height="320" />
       {[...venues].reverse().map((venue) => {
         const [x, y] = project(venue.coordinates);
         const home = venue.id === "quattro";
         return <circle key={venue.id} cx={x} cy={y} r={home ? 8 : 5} className={home ? "is-home" : undefined} />;
       })}
+      <text x="204" y="140" textAnchor="middle" className="is-place">Zagreb</text>
+      <text x="214" y="212" textAnchor="middle" className="is-place">Sava</text>
+      <text x="462" y="51" textAnchor="middle">CB Quattro, {t("doma")}</text>
     </svg>
   );
 }
@@ -75,8 +76,11 @@ export default function Matches() {
         {past.length > 0 && (
           <div className="matches-past">
             <h3>{t("Odigrano")}</h3>
-            <ul>{(all ? past : past.slice(0, 8)).map((match) => <Row key={match.id} match={match} />)}</ul>
-            {past.length > 8 && (
+            {past.some((match) => !match.result) && (
+              <p className="matches-results"><a href={atlasMeta.source} target="_blank" rel="noreferrer">{t("Svi rezultati na PSGZ-u")}<Arrow /></a></p>
+            )}
+            <ul>{(all ? past : past.slice(0, SHOWN)).map((match) => <Row key={match.id} match={match} />)}</ul>
+            {past.length > SHOWN && (
               <button className="button-line" data-feel="press" aria-expanded={all} onClick={() => setAll(!all)}>
                 {all ? t("Prikaži manje") : t("Prikaži svih {count}", { count: past.length })}
               </button>
@@ -88,7 +92,7 @@ export default function Matches() {
         {t("Podaci su s PSGZ-a, provjereni {date} Termini se mogu promijeniti.", { date: checked + (checked.endsWith(".") ? "" : ".") })}{" "}
         <a href={atlasMeta.source} target="_blank" rel="noreferrer">{t("Službeni raspored i tablica")}<Arrow /></a>
       </p>
-      <section className="venues" id="karta" ref={map.panel} tabIndex={-1} aria-labelledby="venues-title">
+      <section className={map.open ? "venues is-open" : "venues"} id="karta" ref={map.panel} tabIndex={-1} aria-labelledby="venues-title">
         {map.open ? (
           <Suspense fallback={<p className="loading" role="status">{t("Učitavanje…")}</p>}>
             <VenueMap initial={nextFixture(now)?.venueId || "quattro"} onClose={map.close} />
@@ -97,8 +101,10 @@ export default function Matches() {
           <>
             <MapPreview />
             <div className="venues-copy">
-              <h3 id="venues-title">{t("Igrališta na karti")}</h3>
-              <p>{t("Sva igrališta na kojima igramo ove sezone, s adresama i uputama za dolazak.")}</p>
+              <div>
+                <h3 id="venues-title">{t("Igrališta na karti")}</h3>
+                <p>{t("Sva igrališta na kojima igramo ove sezone, s adresama i uputama za dolazak.")}</p>
+              </div>
               <a className="button-line" data-feel="press" href="#karta">{t("Otvori kartu")}</a>
               <noscript><p>{t("Za kartu uključi JavaScript. Adrese vode na Google karte i bez njega.")}</p></noscript>
             </div>

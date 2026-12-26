@@ -17,7 +17,7 @@ test('scorer and map open inside the page and an active game survives',async({pa
 test('the board adds up three darts and starts over with the fourth',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  const svg=page.locator('.board svg');await svg.scrollIntoViewIfNeeded();
- const box=(await svg.boundingBox())!,mm=box.width/452;const at=(x:number,y:number)=>page.mouse.click(box.x+box.width/2+x*mm,box.y+box.height/2+y*mm);
+ const box=(await svg.boundingBox())!,mm=box.width/460;const at=(x:number,y:number)=>page.mouse.click(box.x+box.width/2+x*mm,box.y+box.height/2+y*mm);
  await at(0,-103);await expect(page.locator('.board-score')).toHaveText('T20 = 60');
  await at(0,0);await at(0,166);await expect(page.locator('.board-score')).toHaveText('T20 + 50 + D3 = 116');
  await at(0,-215);await expect(page.locator('.board-score')).toHaveText('0 = 0');

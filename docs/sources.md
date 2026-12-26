@@ -272,3 +272,10 @@ not independent confirmation of every individual match. A1 Thriller's own ground
 is distinct from the neutral cup location. Existing coordinates were not newly
 geocoded or recertified by this address-only audit. Schedule/result freshness stays
 7 October; the directory now displays each address's separate 16 October check.
+
+## Rebuild for launch — 2026-12-25
+
+Source: owner instructions; high confidence, creative and product choices. Shop and virtual duels
+are hidden from the public site. No club, fixture, result or venue fact was changed or added; the
+schedule snapshot is still the one checked on 2026-10-07. "Home matches on Fridays at 7 pm at CB
+Quattro" summarises the ten home fixtures in that snapshot, all of them Fridays at 19:00.
