@@ -27,10 +27,10 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.11.1
         version: 4.13.0(playwright-core@1.63.0)
+      '@fontsource/barlow':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/barlow-condensed':
-        specifier: ^5.2.8
-        version: 5.3.0
-      '@fontsource/manrope':
         specifier: ^5.2.8
         version: 5.3.0
       '@playwright/test':
@@ -154,8 +154,8 @@ packages:
   '@fontsource/barlow-condensed@5.3.0':
     resolution: {integrity: sha512-RA7MmIx0v3eQ6Gcf74qLVLOwLB0GpPOzx+eU9iG/AmCnSJGcIWYeU8y6CEMGZ210MGwGg5CZhzLkkvyZdTTk1g==}
 
-  '@fontsource/manrope@5.3.0':
-    resolution: {integrity: sha512-obJ1Dv3+uCA6HlHgW8u4BGYxJR9In2HW7gjJhlflEvkrj1X1iSEwu0fToL+JYGC/FEKFfIz1sBuPduvcL2gIAA==}
+  '@fontsource/barlow@5.3.1':
+    resolution: {integrity: sha512-DCT5hgbBgsoRyDKOyUfEppybRNfS8VNpyUSt6VhHmkqR1ZcFu4Iq+XJmXY+tnBnnRSDuACs0makE/TT04WMoaA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -819,7 +819,7 @@ snapshots:
 
   '@fontsource/barlow-condensed@5.3.0': {}
 
-  '@fontsource/manrope@5.3.0': {}
+  '@fontsource/barlow@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

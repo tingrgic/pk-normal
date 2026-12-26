@@ -1,52 +1,80 @@
+// Renders the still images from the real scene, plus the share image and icons.
+// Run against the development server: pnpm dev, then node scripts/posters.mjs
+import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-// Run against the development server; capture hooks never enter the production build.
+
+const base = process.env.QA_BASE_URL || "http://localhost:5173";
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
 });
-for (const [width, height, name] of [
-  [1440, 900, "hero-poster"],
-  [768, 1024, "hero-poster-tablet"],
-  [430, 932, "hero-poster-mobile"],
-]) {
-  const page = await browser.newPage({
-    viewport: { width, height },
-    reducedMotion: "no-preference",
-    deviceScaleFactor: 1.5,
-  });
+const converter = await browser.newPage();
+const webp = async (png, file, quality) => {
+  const data = await converter.evaluate(async ([source, quality]) => {
+    const image = new Image();
+    image.src = "data:image/png;base64," + source;
+    await image.decode();
+    const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+    canvas.getContext("2d").drawImage(image, 0, 0);
+    return canvas.toDataURL("image/webp", quality).split(",")[1];
+  }, [png.toString("base64"), quality]);
+  writeFileSync(file, Buffer.from(data, "base64"));
+  console.log(file, Math.round(data.length * 0.75 / 1024) + " KB");
+};
+
+for (const [width, height, suffix] of [[1440, 900, ""], [768, 1024, "-tablet"], [430, 932, "-mobile"]]) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "no-preference", deviceScaleFactor: 1.5 });
+  // Capture hooks live only in this route; they never enter the production build.
   await page.route("**/src/three/scene.ts*", async (route) => {
     const response = await route.fetch();
-    await route.fulfill({
-      response,
-      body: (await response.text()).replace(
-        'onPhase("side");',
-        'onPhase("side"); landing.set(0, 0);',
-      ) + "\nwindow.__qaGsap=gsap;",
-    });
+    const source = await response.text();
+    const hooked = source.replace(/onUpdate: render,\s*onComplete: end\s*}\);/, () =>
+      "paused: true }); window.__pose = (done) => { if (done) end(); else { timeline.time(0); render(); } };");
+    if (hooked === source) throw new Error("scene.ts changed: update the capture hook");
+    await route.fulfill({ response, body: hooked });
   });
-  await page.goto(process.env.QA_BASE_URL || "http://localhost:5173");
-  await page.locator('[data-phase="complete"]').waitFor();
-  await page.addStyleTag({
-    content:
-      ".nav,.hero-title,.hero-topline,.hero-caption,.hero-bottom,.impact-ring,.scene-opening{visibility:hidden!important}.hero{background:transparent!important}body{background:transparent!important}",
-  });
-  await page
-    .locator(".scene-frame canvas")
-    .screenshot({ path: "docs/qa/" + name + ".png", omitBackground: true });
-  {
-    // Start the first-flight pose, then freeze its actual first frame.
-    await page.evaluate(() => {
-      document.querySelector(".replay").click();
-      const timeline = window.__qaGsap.globalTimeline.getChildren(false, false, true)
-        .find((item) => item.duration() > 3);
-      timeline.pause().time(0);
-    });
-    await page.locator('[data-phase="side"]').waitFor();
-    await page.locator(".scene-frame canvas").screenshot({
-      path: "docs/qa/" + name.replace("poster", "opening") + ".png",
-      omitBackground: true,
-    });
+  await page.goto(base);
+  await page.waitForFunction(() => window.__pose);
+  await page.addStyleTag({ content: `
+    body, .hero { background: transparent !important; }
+    .hero-stage { overflow: visible !important; }
+    .hero > :not(.hero-stage), .hero-stage > :not(.scene-frame), .scene-frame picture, .header, main ~ *, .hero ~ * { display: none !important; }
+    .scene-frame { position: fixed !important; inset: 0 auto auto 0 !important; width: ${width}px; transform: none !important; }
+    .scene-frame canvas { visibility: visible !important; }` });
+  const frame = await page.locator(".scene-frame").boundingBox();
+  await page.setViewportSize({ width, height: Math.ceil(frame.height) });
+  await page.waitForTimeout(500);
+  for (const [name, done] of [["opening", false], ["poster", true]]) {
+    await page.evaluate((done) => window.__pose(done), done);
+    const png = await page.screenshot({ omitBackground: true });
+    await webp(png, `public/hero-${name}${suffix}.webp`, name === "poster" ? 0.7 : 0.84);
   }
   await page.close();
+}
+
+const font = readFileSync("node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2").toString("base64");
+const board = readFileSync("public/hero-poster.webp").toString("base64");
+const share = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+await share.setContent(`<style>
+  @font-face { font-family: B; src: url(data:font/woff2;base64,${font}); font-weight: 700; }
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0d0d0c; color: #f0eee8; font: 700 40px/1 B; }
+  h1 { position: absolute; left: 52px; top: 40px; margin: 0; font-size: 300px; line-height: .8; letter-spacing: -.015em; }
+  img { position: absolute; height: 660px; left: 322px; top: 16px; }
+  p { position: absolute; left: 60px; bottom: 56px; margin: 0; font-size: 64px; }
+</style><h1>NORMAL</h1><img src="data:image/webp;base64,${board}"><p>Pikado klub iz Zagreba</p>`);
+await share.evaluate(() => document.fonts.ready);
+await share.screenshot({ path: "public/share.jpg", type: "jpeg", quality: 86 });
+
+const mark = readFileSync("public/favicon.svg", "utf8");
+for (const [file, size, art] of [
+  ["favicon-48.png", 48, mark],
+  // Home-screen icons are masked by the system, so these run to the edge.
+  ["apple-touch-icon.png", 180, mark.replace(' rx="7"', "")],
+  ["icon-192.png", 192, mark.replace(' rx="7"', "")],
+  ["icon-512.png", 512, mark.replace(' rx="7"', "")],
+]) {
+  await share.setViewportSize({ width: size, height: size });
+  await share.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${art}`);
+  await share.screenshot({ path: "public/" + file, omitBackground: true });
 }
 await browser.close();

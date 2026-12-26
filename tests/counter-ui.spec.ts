@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#brojac");
-  await expect(page.locator(".counter-heading h2")).toContainText("TI BACAJ");
+  await expect(page.locator(".counter-heading h2")).toHaveText("Brojač");
 });
 test("phone: name customization, bull order, score, undo, handover, refresh, resume and navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -27,9 +27,10 @@ test("phone: name customization, bull order, score, undo, handover, refresh, res
   await page.reload(); await page.getByRole("button", { name: "Nastavi igru" }).click();
   await expect(page.locator(".current-player h2")).toHaveText("Ana");
   await expect(page.locator(".score-list")).toContainText("441");
-  await page.getByRole("link", { name: "Natrag u klub" }).click();
-  await expect(page.locator(".hero")).toBeVisible();
-  await page.goto("/#brojac");
+  await page.getByRole("button", { name: "Zatvori brojač" }).click();
+  await expect(page.locator(".scorer-intro")).toBeInViewport();
+  await page.getByRole("link", { name: "Otvori brojač" }).click();
+  await page.getByRole("button", { name: "Nastavi igru" }).click();
   await expect(page.locator(".counter")).toBeVisible();
   await expect(page.locator(".current-player h2")).toHaveText("Ana");
   expect(errors).toEqual([]);
@@ -38,7 +39,7 @@ test("up to ten players, randomized order, Cricket scoring table and no overflow
   await page.setViewportSize({ width: 390, height: 844 });
   for (let i=0; i<8; i++) await page.getByRole("button", { name: /Dodaj igrača/ }).click();
   await expect(page.getByRole("button", { name: /Dodaj igrača/ })).toBeDisabled();
-  await page.getByRole("button", { name: "Cricket Zatvori. Osvajaj.", exact: true }).click();
+  await page.getByRole("button", { name: "Cricket Zatvori brojeve, skupljaj bodove", exact: true }).click();
   await page.getByLabel("Tko prvi baca?").selectOption("random");
   await page.getByRole("button", { name: "Dogovori redoslijed" }).click();
   await expect(page.locator(".order-list li")).toHaveCount(10);
@@ -66,7 +67,7 @@ test("setup and match accessibility; confirmation cancellation preserves the gam
   await expect(page.locator(".current-total strong")).toHaveText("481");
 });
 test("Shanghai instant win, undo winning dart and confirmed reset", async ({ page }) => {
-  await page.getByRole("button", { name: "Shanghai Tri prstena. Jedan broj.", exact: true }).click();
+  await page.getByRole("button", { name: "Shanghai U svakom krugu jedan broj", exact: true }).click();
   await page.getByRole("button", { name: "Dogovori redoslijed" }).click();
   await page.getByRole("button", { name: "Počni igru" }).click();
   await page.getByRole("button", { name: "1", exact: true }).click();
@@ -82,6 +83,23 @@ test("Shanghai instant win, undo winning dart and confirmed reset", async ({ pag
   await expect(page.locator(".current-total strong")).toHaveText("3");
   await page.getByRole("button", { name: "Nova igra", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Nova igra", exact: true }).click();
-  await expect(page.locator(".counter-heading h2")).toContainText("TI BACAJ");
+  await expect(page.locator(".counter-heading h2")).toHaveText("Brojač");
   expect(await page.evaluate(() => localStorage.getItem("pk-normal-counter-v1"))).toBeNull();
+});
+test("one player starts straight away and the screen stays awake during the game", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__locks = [];
+    Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => {
+      const lock = { released: false, release: async () => { lock.released = true; }, addEventListener() {} };
+      (window as any).__locks.push(lock);
+      return lock;
+    } } });
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Ukloni igrača 2" }).click();
+  await page.getByRole("button", { name: "Počni igru" }).click();
+  await expect(page.locator(".current-player h2")).toHaveText("Igrač 1");
+  await expect.poll(() => page.evaluate(() => (window as any).__locks.filter((lock: any) => !lock.released).length)).toBe(1);
+  await page.getByRole("button", { name: "Zatvori brojač" }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__locks.filter((lock: any) => !lock.released).length)).toBe(0);
 });

@@ -1,7 +1,7 @@
-import { useLanguage } from "../i18n/Language";
+import { useLanguage } from "../../i18n/Language";
 import { useEffect, useState } from 'react';
-import { club, oddsSnapshot as data, players } from '../data/club';
-import Arrow from '../components/Arrow';
+import { club, oddsSnapshot as data, players } from '../../data/club';
+import Arrow from '../../components/Arrow';
 import { canReset, resetDaily, LEGACY_SAVE_KEY, normalizeName, play, quote, restore, SAVE_KEY, type Game, type Pick } from './engine';
 import './odds.css';
 
@@ -58,7 +58,7 @@ export default function Odds() {
   }
   return (
     <section className="odds-page" id="odds-main">
-      <header className="odds-top"><a className="text-link" href="#prognoze"><Arrow direction="diagonal" />{t(" Natrag u klub")}</a><span className="mono">{t("PK NORMAL / VIRTUALNI DVOBOJ")}</span></header>
+      <header className="odds-top"><a className="text-link" href="#pocetak"><Arrow direction="diagonal" />{t(" Natrag u klub")}</a><span className="mono">{t("PK NORMAL / VIRTUALNI DVOBOJ")}</span></header>
       <section className="odds-intro" aria-labelledby="odds-title">
         <p className="mono">{t("STATISTIKA SAVEZA. NAŠA PROCJENA.")}</p>
         <h2 id="odds-title">{t("TKO IMA")}<br /><em>{t("BOLJU RUKU?")}</em></h2>

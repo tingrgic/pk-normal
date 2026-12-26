@@ -1,0 +1,20 @@
+/* Styles for the shop and duels, which are switched off for the public site.
+   Loaded only together with them; see docs/launch.md. */
+.odds-invite { display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:end; border-top:1px solid var(--color-border); }
+.odds-invite h2 { margin-top:24px; }
+.odds-invite-copy { max-width:38ch; }
+.odds-invite-copy p { color:var(--color-muted); margin-bottom:24px; }
+.odds-invite-copy small { display:block; margin-top:24px; font-size:12px; color:var(--color-muted); }
+.merch-invite { display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center; border-top:1px solid var(--color-border); }
+.merch-invite h2 { margin:24px 0; font-size:clamp(64px,8vw,136px); }
+.merch-invite p:not(.mono) { color:var(--color-muted); margin-bottom:24px; }
+.merch-invite small { display:block; font-size:12px; color:var(--color-muted); margin-top:24px; }
+.merch-invite img { width:100%; height:auto; display:block; }
+.inline-tool { scroll-margin-top:0; border-block:1px solid #53534c; outline-offset:-4px; }
+.inline-tool-bar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px var(--gutter); border-bottom:1px solid #41413a; font-size:12px; }
+.inline-tool-bar button { min-height:44px; padding:8px 16px; border:1px solid #65655f; }
+.inline-tool .counter,.inline-tool .atlas,.inline-tool .odds-page,.inline-tool .merch { min-height:0; }
+.inline-tool .odds-mobile-pick { position:sticky; bottom:0; }
+.hidden-tools .mono { letter-spacing:.09em; font-weight:600; }
+.hidden-tools h2 em { font-style:normal; color:var(--color-accent); }
+@media(max-width:700px) { .odds-invite,.merch-invite { grid-template-columns:1fr; gap:32px; } }

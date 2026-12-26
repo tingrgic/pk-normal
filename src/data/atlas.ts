@@ -21,9 +21,19 @@ export const venues: Venue[] = ([
 export const venueFor = (fixture: Fixture) => venues.find(v => v.id === fixture.venueId);
 export const opponent = (f: Fixture) => f.home === 'NORMAL' ? f.away : f.home;
 export const ground = (f: Fixture) => f.kind === 'cup' ? 'neutral' : f.home === 'NORMAL' ? 'home' : 'away';
-export const groundLabel = (f: Fixture) => ({ home:'DOMAĆI', away:'GOSTI', neutral:'KUP / NEUTRALNO' }[ground(f)]);
-export const localDate = (f: Fixture, locale = 'hr-HR') => new Intl.DateTimeFormat(locale, { timeZone:'Europe/Zagreb', day:'numeric', month:'long' }).format(new Date(f.startsAt));
-export const localTime = (f: Fixture, locale = 'hr-HR') => new Intl.DateTimeFormat(locale, { timeZone:'Europe/Zagreb', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).format(new Date(f.startsAt));
-export const localMonth = (f: Fixture) => f.startsAt.slice(5,7);
-export const nextFixture = (now = Date.now()) => fixtures.find(f => !f.result && Date.parse(f.startsAt) >= now) || fixtures[fixtures.length-1];
-export function directions(venue: Venue) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(venue.address); }
+const zagreb = { timeZone: 'Europe/Zagreb' } as const;
+export const localDate = (f: Fixture, locale = 'hr-HR') => new Intl.DateTimeFormat(locale, { ...zagreb, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(f.startsAt));
+export const shortDate = (f: Fixture, locale = 'hr-HR') => new Intl.DateTimeFormat(locale, { ...zagreb, weekday: 'short', day: 'numeric', month: 'numeric' }).format(new Date(f.startsAt));
+export const localTime = (f: Fixture, locale = 'hr-HR') => new Intl.DateTimeFormat(locale, { ...zagreb, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(f.startsAt));
+/** A match night runs for hours, so a fixture stays "next" until this long after its start. */
+const MATCH_NIGHT = 5 * 60 * 60 * 1000;
+export const isAhead = (f: Fixture, now: number) => !f.result && Date.parse(f.startsAt) + MATCH_NIGHT > now;
+/** Undefined once the published season is over: never present an old match as the next one. */
+export const nextFixture = (now = Date.now()) => fixtures.filter(f => isAhead(f, now)).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
+/** Federation scores are home:away. Returned from Normal's side. */
+export const outcome = (f: Fixture) => {
+  if (!f.result) return null;
+  const [ours, theirs] = f.home === 'NORMAL' ? f.result : [f.result[1], f.result[0]];
+  return { ours, theirs, verdict: ours > theirs ? 'Pobjeda' : ours < theirs ? 'Poraz' : 'Neriješeno' } as const;
+};
+export const directions = (place: string) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place);

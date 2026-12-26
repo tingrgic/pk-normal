@@ -1,0 +1,578 @@
+{
+ "Otvori dvoboje": {
+  "en": "Open the duels",
+  "de": "Duelle öffnen"
+ },
+ "Natrag u klub": {
+  "en": "Back to the club",
+  "de": "Zurück zum Verein"
+ },
+ "Sve": {
+  "en": "All",
+  "de": "Alle"
+ },
+ "Prikaži sve": {
+  "en": "Show all",
+  "de": "Alle anzeigen"
+ },
+ "protiv": {
+  "en": "versus",
+  "de": "gegen"
+ },
+ "PK NORMAL / VIRTUALNI DVOBOJ": {
+  "en": "PK NORMAL / VIRTUAL DUEL",
+  "de": "PK NORMAL / VIRTUELLES DUELL"
+ },
+ "STATISTIKA SAVEZA. NAŠA PROCJENA.": {
+  "en": "FEDERATION STATS. OUR ESTIMATE.",
+  "de": "VERBANDSSTATISTIK. UNSERE SCHÄTZUNG."
+ },
+ "TKO IMA": {
+  "en": "WHO HAS",
+  "de": "WER HAT"
+ },
+ "BOLJU RUKU?": {
+  "en": "THE STEADIER HAND?",
+  "de": "DIE RUHIGERE HAND?"
+ },
+ "Odaberi suparnika. Usporedi našu ekipu.": {
+  "en": "Choose an opponent. Compare our team.",
+  "de": "Wähle einen Gegner. Vergleiche unser Team."
+ },
+ "Isprobaj prognozu s virtualnim bodovima.": {
+  "en": "Try your prediction with virtual points.",
+  "de": "Teste deinen Tipp mit virtuellen Punkten."
+ },
+ "Bez novca, uplata i nagrada. Simulirani ishodi nisu stvarni rezultati utakmica.": {
+  "en": "No money, deposits or prizes. Simulated outcomes are not actual match results.",
+  "de": "Kein Geld, keine Einzahlungen oder Preise. Simulierte Ausgänge sind keine tatsächlichen Spielergebnisse."
+ },
+ "Presjek:": {
+  "en": "Snapshot:",
+  "de": "Datenstand:"
+ },
+ "(Zagreb). Podaci se ne osvježavaju uživo. Mali uzorak — početak sezone.": {
+  "en": "(Zagreb). Data does not update live. Small sample — the season has just started.",
+  "de": "(Zagreb). Keine Live-Aktualisierung. Kleine Stichprobe — die Saison hat gerade begonnen."
+ },
+ "Službena tablica": {
+  "en": "Official standings",
+  "de": "Offizielle Tabelle"
+ },
+ "Izbor suparnika": {
+  "en": "Opponent selection",
+  "de": "Gegnerauswahl"
+ },
+ "01 / Protivnička ekipa": {
+  "en": "01 / Opposing team",
+  "de": "01 / Gegnerisches Team"
+ },
+ "02 / Protivnički igrač": {
+  "en": "02 / Opposing player",
+  "de": "02 / Gegnerischer Spieler"
+ },
+ "Nema zabilježenih nastupa": {
+  "en": "No recorded appearances",
+  "de": "Keine erfassten Einsätze"
+ },
+ "Prikazani su protivnički igrači sa zabilježenim nastupima u ovoj ligi. Dvoboji su hipotetski, a ne najavljena postava.": {
+  "en": "Opponents shown have recorded appearances in this league. Duels are hypothetical, not an announced lineup.",
+  "de": "Angezeigt werden Gegner mit erfassten Einsätzen in dieser Liga. Die Duelle sind hypothetisch, keine angekündigte Aufstellung."
+ },
+ "Naša ekipa": {
+  "en": "Our team",
+  "de": "Unser Team"
+ },
+ "Suparnik:": {
+  "en": "Opponent:",
+  "de": "Gegner:"
+ },
+ "Za ovu ekipu još nema pojedinačnih podataka. Koeficijenti nisu dostupni.": {
+  "en": "There is no individual data for this team yet. Odds are unavailable.",
+  "de": "Für dieses Team liegen noch keine Einzeldaten vor. Quoten sind nicht verfügbar."
+ },
+ "IGRAČ / UČINAK": {
+  "en": "PLAYER / RECORD",
+  "de": "SPIELER / BILANZ"
+ },
+ "SUPARNIK": {
+  "en": "OPPONENT",
+  "de": "GEGNER"
+ },
+ "Bez nastupa u presjeku · timska osnovica": {
+  "en": "No appearances in snapshot · team baseline",
+  "de": "Keine Einsätze im Datenstand · Teambasis"
+ },
+ "Suparnik": {
+  "en": "Opponent",
+  "de": "Gegner"
+ },
+ ", nedostaju podaci": {
+  "en": ", data unavailable",
+  "de": ", keine Daten"
+ },
+ "Nema podataka": {
+  "en": "No data",
+  "de": "Keine Daten"
+ },
+ "SAMO VIRTUALNI BODOVI": {
+  "en": "VIRTUAL POINTS ONLY",
+  "de": "NUR VIRTUELLE PUNKTE"
+ },
+ "Tvoj dvoboj.": {
+  "en": "Your duel.",
+  "de": "Dein Duell."
+ },
+ "Tvoj izbor:": {
+  "en": "Your pick:",
+  "de": "Dein Tipp:"
+ },
+ "Koeficijent": {
+  "en": "Odds",
+  "de": "Quote"
+ },
+ "Odaberi koeficijent uz igrača. Jedan dvoboj, jedna prognoza.": {
+  "en": "Select the odds beside a player. One duel, one prediction.",
+  "de": "Wähle die Quote neben einem Spieler. Ein Duell, ein Tipp."
+ },
+ "Početni saldo: 1.000 bodova.": {
+  "en": "Starting balance: 1,000 points.",
+  "de": "Startguthaben: 1.000 Punkte."
+ },
+ "Simuliraj dvoboj": {
+  "en": "Simulate duel",
+  "de": "Duell simulieren"
+ },
+ "Ishod se nasumično izvlači prema prikazanoj procjeni. Ne čeka se stvarna utakmica. Izračun koristi puni koeficijent; prikaz je zaokružen.": {
+  "en": "The outcome is drawn randomly using the displayed estimate. It does not wait for a real match. Calculations use full odds; the display is rounded.",
+  "de": "Der Ausgang wird anhand der angezeigten Schätzung zufällig gezogen. Es wird nicht auf ein echtes Spiel gewartet. Berechnet wird mit der vollen Quote; die Anzeige ist gerundet."
+ },
+ "Preglednik ne dopušta spremanje. Bodovi vrijede samo dok je ovaj prikaz otvoren.": {
+  "en": "Your browser does not allow saving. Points last only while this view stays open.",
+  "de": "Dein Browser erlaubt kein Speichern. Die Punkte bleiben nur erhalten, solange diese Ansicht geöffnet ist."
+ },
+ "Obrisati povijest simulacija i vratiti 1.000 virtualnih bodova?": {
+  "en": "Delete simulation history and restore 1,000 virtual points?",
+  "de": "Simulationsverlauf löschen und 1.000 virtuelle Punkte wiederherstellen?"
+ },
+ "Nova igra. Saldo je 1.000 bodova.": {
+  "en": "New game. Your balance is 1,000 points.",
+  "de": "Neues Spiel. Dein Guthaben beträgt 1.000 Punkte."
+ },
+ "Vrati početnih 1.000 bodova": {
+  "en": "Restore the starting 1,000 points",
+  "de": "Auf 1.000 Startpunkte zurücksetzen"
+ },
+ "Odredi ulog ↓": {
+  "en": "Set your stake ↓",
+  "de": "Einsatz festlegen ↓"
+ },
+ "Kako računamo?": {
+  "en": "How do we calculate?",
+  "de": "Wie rechnen wir?"
+ },
+ "Ovo je naš eksperimentalni model, ne koeficijent saveza niti provjerena prognoza. Koristimo pobjede i poraze u pojedinačnim susretima (75 %) te legove (25 %), uz ekipni učinak kao osnovicu. Mali broj nastupa ublažavamo prema toj osnovici; igrači bez nastupa dobivaju samo ekipnu procjenu.": {
+  "en": "This is our experimental model, not federation odds or a validated forecast. It uses individual duel wins and losses (75%) and legs (25%), with team performance as a baseline. Small samples are pulled toward that baseline; players without appearances receive only a team-based estimate.",
+  "de": "Dies ist unser experimentelles Modell, keine Verbandsquote oder validierte Prognose. Es nutzt Siege und Niederlagen in Einzelduellen (75 %) sowie Legs (25 %), mit der Teamleistung als Basis. Kleine Stichproben werden zur Basis hin abgeschwächt; Spieler ohne Einsätze erhalten nur eine Teamschätzung."
+ },
+ "Formula, ograničenja i izvori": {
+  "en": "Formula, limitations and sources",
+  "de": "Formel, Grenzen und Quellen"
+ },
+ "Ekipna osnovica susreta: (pobjede + 8) / (susreti + 16); legova: (dobiveni + 16) / (legovi + 32). Igraču dodajemo 8 susreta i 16 legova te osnovice. Snaga S = 0,75 × omjer susreta + 0,25 × omjer legova. Za A protiv B: p = A(1−B) / [A(1−B) + B(1−A)], ograničeno na 15–85 %. Koeficijent = 1/p, bez marže.": {
+  "en": "Team duel baseline: (wins + 8) / (duels + 16); legs: (won + 16) / (legs + 32). Add 8 duels and 16 legs of that baseline to each player. Strength S = 0.75 × duel ratio + 0.25 × leg ratio. For A against B: p = A(1−B) / [A(1−B) + B(1−A)], limited to 15–85%. Odds = 1/p, with no margin.",
+  "de": "Teambasis für Duelle: (Siege + 8) / (Duelle + 16); Legs: (gewonnene + 16) / (Legs + 32). Jedem Spieler werden 8 Duelle und 16 Legs dieser Basis zugerechnet. Stärke S = 0,75 × Duellquote + 0,25 × Legquote. Für A gegen B: p = A(1−B) / [A(1−B) + B(1−A)], begrenzt auf 15–85 %. Quote = 1/p, ohne Marge."
+ },
+ "Model nije kalibriran na povijesnim ishodima i ne korigira kvalitetu ranijih protivnika, postavu ni prednost domaćina. Ekipni bodovi i kazne ne ulaze u model. Nule neodigranih utakmica nisu rezultati. Svaki novi presjek može promijeniti procjenu.": {
+  "en": "The model is not calibrated against historical outcomes and does not adjust for past opponent strength, lineups or home advantage. Team points and penalties are excluded. Zeros for unplayed matches are not results. Each new snapshot may change the estimate.",
+  "de": "Das Modell ist nicht anhand historischer Ergebnisse kalibriert und berücksichtigt weder die Stärke früherer Gegner noch Aufstellung oder Heimvorteil. Teampunkte und Strafen fließen nicht ein. Nullen bei ungespielten Partien sind keine Ergebnisse. Jeder neue Datenstand kann die Schätzung ändern."
+ },
+ "Tvoje simulacije.": {
+  "en": "Your simulations.",
+  "de": "Deine Simulationen."
+ },
+ "Zadnjih 20 dvoboja, spremljeno samo u ovom pregledniku. Ovo nisu službeni rezultati.": {
+  "en": "Last 20 duels, saved only in this browser. These are not official results.",
+  "de": "Die letzten 20 Duelle, nur in diesem Browser gespeichert. Dies sind keine offiziellen Ergebnisse."
+ },
+ "Izbor:": {
+  "en": "Pick:",
+  "de": "Tipp:"
+ },
+ "· ulog": {
+  "en": "· stake",
+  "de": "· Einsatz"
+ },
+ "· koef.": {
+  "en": "· odds",
+  "de": "· Quote"
+ },
+ "Pogodak": {
+  "en": "Correct pick",
+  "de": "Richtiger Tipp"
+ },
+ "Neispravna procjena.": {
+  "en": "Invalid estimate.",
+  "de": "Ungültige Schätzung."
+ },
+ "Simulacija: pogodak! Povrat {0} bodova, uključujući ulog.": {
+  "en": "Simulation: correct pick! {0} points returned, including your stake.",
+  "de": "Simulation: richtig getippt! {0} Punkte zurück, inklusive Einsatz."
+ },
+ "Simulacija: promašaj. Uloženo {0} bodova.": {
+  "en": "Simulation: incorrect pick. {0} points staked.",
+  "de": "Simulation: falsch getippt. {0} Punkte eingesetzt."
+ },
+ "{0}–{1} u susretima · legovi {2}:{3}": {
+  "en": "{0}–{1} in duels · legs {2}:{3}",
+  "de": "{0}–{1} in Duellen · Legs {2}:{3}"
+ },
+ "{0} pobjeđuje u dvoboju {1} protiv {2}{3}": {
+  "en": "{0} wins the duel {1} versus {2}{3}",
+  "de": "{0} gewinnt das Duell {1} gegen {2}{3}"
+ },
+ ", koeficijent {0}": {
+  "en": ", odds {0}",
+  "de": ", Quote {0}"
+ },
+ "Mogući povrat: {0} bodova (s ulogom).": {
+  "en": "Potential return: {0} points (including stake).",
+  "de": "Mögliche Rückzahlung: {0} Punkte (inklusive Einsatz)."
+ },
+ "{wins} pobjeda / {losses} poraza · legovi {won}:{lost}": {
+  "en": "Wins: {wins} / losses: {losses} · legs {won}:{lost}",
+  "de": "Siege: {wins} / Niederlagen: {losses} · Legs {won}:{lost}"
+ },
+ "Istraži kolekciju": {
+  "en": "Explore the collection",
+  "de": "Kollektion entdecken"
+ },
+ "Koncept kolekcije · još nije u prodaji": {
+  "en": "Concept collection · not yet for sale",
+  "de": "Konzeptkollektion · noch nicht im Verkauf"
+ },
+ "Moj izbor": {
+  "en": "My favourites",
+  "de": "Meine Favoriten"
+ },
+ "KOLEKCIJA U NASTAJANJU / 001": {
+  "en": "COLLECTION IN THE MAKING / 001",
+  "de": "KOLLEKTION IN ENTSTEHUNG / 001"
+ },
+ "SASVIM": {
+  "en": "PERFECTLY",
+  "de": "VÖLLIG"
+ },
+ "NENORMALAN.": {
+  "en": "ABNORMAL.",
+  "de": "UNNORMAL."
+ },
+ "Klupski duh koji ne ostaje u klubu.": {
+  "en": "Club spirit that comes home with you.",
+  "de": "Vereinsgeist, der mit nach Hause kommt."
+ },
+ "Double out — koncept crnog klupskog ogrtača i papuča": {
+  "en": "Double out — black club bathrobe and slippers concept",
+  "de": "Double out — Konzept eines schwarzen Vereinsbademantels mit Hausschuhen"
+ },
+ "Iz igre. U ogrtač.": {
+  "en": "Out of the game. Into the robe.",
+  "de": "Raus aus dem Spiel. Rein in den Bademantel."
+ },
+ "DOBRE IDEJE. JOŠ NE PROIZVODI.": {
+  "en": "GOOD IDEAS. NOT PRODUCTS YET.",
+  "de": "GUTE IDEEN. NOCH KEINE PRODUKTE."
+ },
+ "Ovo je koncept službenog PK Normal merchshopa. Svi prikazi su AI mockupovi; artikli, materijali i izvedbe su prijedlozi. Cijene, zalihe i datum prodaje još nisu određeni. Nema naručivanja ni naplate.": {
+  "en": "This is a concept for the official PK Normal merchshop. All images are AI mockups; products, materials and designs are proposals. Prices, stock and launch date are undecided. No orders or payments.",
+  "de": "Dies ist ein Konzept für den offiziellen PK Normal Merchshop. Alle Bilder sind KI-Mockups; Artikel, Materialien und Ausführungen sind Vorschläge. Preise, Bestand und Verkaufsstart stehen noch nicht fest. Keine Bestellungen oder Zahlungen."
+ },
+ "DOBAR ĐIR.": {
+  "en": "YOUR OWN STYLE.",
+  "de": "DEIN EIGENER STIL."
+ },
+ "OD GLAVE DO PETE.": {
+  "en": "FROM HEAD TO TOE.",
+  "de": "VON KOPF BIS FUSS."
+ },
+ "IDEJA / JEDNA EKIPA": {
+  "en": "IDEAS / ONE TEAM",
+  "de": "IDEEN / EIN TEAM"
+ },
+ "Kategorije proizvoda": {
+  "en": "Product categories",
+  "de": "Produktkategorien"
+ },
+ "Za nositi": {
+  "en": "To wear",
+  "de": "Zum Tragen"
+ },
+ "Izvan igre": {
+  "en": "Off duty",
+  "de": "Nach dem Spiel"
+ },
+ "Tvoj izbor ostaje samo u ovom pregledniku. Nije narudžba niti rezervacija.": {
+  "en": "Your favourites stay in this browser. This is not an order or reservation.",
+  "de": "Deine Favoriten bleiben in diesem Browser. Dies ist keine Bestellung oder Reservierung."
+ },
+ "Pogledaj koncept": {
+  "en": "View concept",
+  "de": "Konzept ansehen"
+ },
+ "KONCEPT": {
+  "en": "CONCEPT",
+  "de": "KONZEPT"
+ },
+ "Ukloni iz izbora": {
+  "en": "Remove from favourites",
+  "de": "Aus Favoriten entfernen"
+ },
+ "Spremi u izbor": {
+  "en": "Save to favourites",
+  "de": "Zu Favoriten hinzufügen"
+ },
+ "Ovdje još nema favorita. Spremi ideju srcem ili odaberi drugu kategoriju.": {
+  "en": "No favourites here yet. Save an idea using the heart or choose another category.",
+  "de": "Hier gibt es noch keine Favoriten. Speichere eine Idee mit dem Herz oder wähle eine andere Kategorie."
+ },
+ "KLUB SE NE NOSI": {
+  "en": "CLUB SPIRIT GOES",
+  "de": "VEREINSGEIST TRÄGT MAN"
+ },
+ "SAMO NA DRESU.": {
+  "en": "BEYOND THE JERSEY.",
+  "de": "AUCH OHNE TRIKOT."
+ },
+ "Normal uniforma": {
+  "en": "Normal uniform",
+  "de": "Normal-Uniform"
+ },
+ "Oversized majica": {
+  "en": "Oversized T-shirt",
+  "de": "Oversize-T-Shirt"
+ },
+ "Dress code: svoj đir.": {
+  "en": "Dress code: be yourself.",
+  "de": "Dresscode: dein eigener Stil."
+ },
+ "Ogrtač + papuče": {
+  "en": "Bathrobe + slippers",
+  "de": "Bademantel + Hausschuhe"
+ },
+ "Vruća sezona / 2027": {
+  "en": "Hot season / 2027",
+  "de": "Heiße Saison / 2027"
+ },
+ "Godišnji kalendar": {
+  "en": "Yearly calendar",
+  "de": "Jahreskalender"
+ },
+ "Dvanaest mjeseci. Malo manje dresa.": {
+  "en": "Twelve months. A little less jersey.",
+  "de": "Zwölf Monate. Etwas weniger Trikot."
+ },
+ "Produžeci": {
+  "en": "Extra time",
+  "de": "Verlängerung"
+ },
+ "Još jednu. Pa doma.": {
+  "en": "One more. Then home.",
+  "de": "Noch eine. Dann nach Hause."
+ },
+ "Tri razloga": {
+  "en": "Three reasons",
+  "de": "Drei Gründe"
+ },
+ "Pikado putni set": {
+  "en": "Darts travel set",
+  "de": "Darts-Reiseset"
+ },
+ "Tvoj mali arsenal.": {
+  "en": "Your little arsenal.",
+  "de": "Dein kleines Arsenal."
+ },
+ "Prva runda": {
+  "en": "First round",
+  "de": "Erste Runde"
+ },
+ "Šalica + podmetač": {
+  "en": "Mug + coaster",
+  "de": "Tasse + Untersetzer"
+ },
+ "Prvo kava. Onda preciznost.": {
+  "en": "Coffee first. Precision next.",
+  "de": "Erst Kaffee. Dann Präzision."
+ },
+ "Sve nosim": {
+  "en": "Carry it all",
+  "de": "Alles dabei"
+ },
+ "Platnena torba": {
+  "en": "Canvas tote",
+  "de": "Stofftasche"
+ },
+ "Za opremu. I usputni kruh.": {
+  "en": "For your gear. And groceries.",
+  "de": "Für die Ausrüstung. Und den Einkauf."
+ },
+ "Mirna ruka": {
+  "en": "Steady hand",
+  "de": "Ruhige Hand"
+ },
+ "Mirisna svijeća": {
+  "en": "Scented candle",
+  "de": "Duftkerze"
+ },
+ "Upali fokus. Ugasi dramu.": {
+  "en": "Light up focus. Put out drama.",
+  "de": "Fokus an. Drama aus."
+ },
+ "Čvrst stav": {
+  "en": "Firm footing",
+  "de": "Fester Stand"
+ },
+ "Sportske čarape": {
+  "en": "Sports socks",
+  "de": "Sportsocken"
+ },
+ "Glava u igri": {
+  "en": "Head in the game",
+  "de": "Kopf im Spiel"
+ },
+ "Šilterica": {
+  "en": "Baseball cap",
+  "de": "Baseballkappe"
+ },
+ "Fokus pod šiltom.": {
+  "en": "Focus under the brim.",
+  "de": "Fokus unter dem Schirm."
+ },
+ "Kiša? Normalno.": {
+  "en": "Rain? Normal.",
+  "de": "Regen? Normal."
+ },
+ "Kišobran": {
+  "en": "Umbrella",
+  "de": "Regenschirm"
+ },
+ "Promaši lokvu.": {
+  "en": "Miss the puddle.",
+  "de": "Verfehl die Pfütze."
+ },
+ "Otirač": {
+  "en": "Doormat",
+  "de": "Fußmatte"
+ },
+ "Kućni teren počinje ovdje.": {
+  "en": "Home advantage starts here.",
+  "de": "Hier beginnt der Heimvorteil."
+ },
+ "Isprana crna, veliki natpis i mali crveni cilj. Ideja za majicu koja ide na trening i ostaje na tebi poslije.": {
+  "en": "Washed black, bold lettering and a small red target. A T-shirt idea for training and everything afterwards.",
+  "de": "Verwaschenes Schwarz, große Schrift und ein kleines rotes Ziel. Eine T-Shirt-Idee fürs Training und alles danach."
+ },
+ "Crni frotir, crveni rub i klupski vez. Koncept kompleta za ozbiljno neozbiljan oporavak na kauču.": {
+  "en": "Black terry, red trim and club embroidery. A set concept for seriously unserious recovery on the sofa.",
+  "de": "Schwarzer Frottee, rote Kanten und Vereinsstickerei. Ein Set-Konzept für herrlich unernsthafte Erholung auf dem Sofa."
+ },
+ "Razigran, seksi kalendar u sportskom editorijalnom stilu. AI prikaz izmišljenog odraslog modela, ne člana kluba. Stvarno izdanje tražilo bi dobrovoljne modele i njihovu suglasnost.": {
+  "en": "A playful, sexy calendar with a sports editorial look. AI depiction of a fictional adult model, not a club member. A real edition would require volunteer models and their consent.",
+  "de": "Ein verspielter, sexy Kalender im Sport-Editorial-Stil. KI-Darstellung eines fiktiven erwachsenen Models, keines Vereinsmitglieds. Eine echte Ausgabe würde freiwillige Models und deren Einwilligung erfordern."
+ },
+ "Crna majica s kapuljačom i diskretnim klupskim potpisom. Za hladan put kući nakon vrućeg meča.": {
+  "en": "A black hoodie with subtle club branding. For the cold trip home after a heated match.",
+  "de": "Ein schwarzer Hoodie mit dezentem Vereinsbranding. Für den kalten Heimweg nach einem heißen Match."
+ },
+ "Vizija putne kutije sa strelicama, rezervnim perima i ručnikom. Oblik, težina i sadržaj tek bi se definirali za proizvodnju.": {
+  "en": "A travel case concept with darts, spare flights and a towel. Shape, weight and contents would be defined before production.",
+  "de": "Ein Reisekoffer-Konzept mit Darts, Ersatzflights und Handtuch. Form, Gewicht und Inhalt würden vor der Produktion festgelegt."
+ },
+ "Crna šalica, crvena unutrašnjost i podmetač u obliku mete. Mali jutarnji ritual s velikim klupskim slovima.": {
+  "en": "A black mug, red interior and a target-shaped coaster. A small morning ritual with bold club lettering.",
+  "de": "Eine schwarze Tasse, rote Innenseite und ein Untersetzer in Zielscheibenform. Ein kleines Morgenritual mit großer Vereinsschrift."
+ },
+ "Prirodno platno, crne ručke i tipografija koju ne možeš promašiti. Klupska torba za sasvim normalne obaveze.": {
+  "en": "Natural canvas, black handles and lettering you cannot miss. A club tote for perfectly normal errands.",
+  "de": "Naturfarbenes Canvas, schwarze Griffe und unübersehbare Schrift. Eine Vereinstasche für ganz normale Erledigungen."
+ },
+ "Koncept svijeće u crnom staklu za atmosferu nakon meča. Zamišljeni miris: cedar i crni papar. Miris i sastav nisu potvrđeni.": {
+  "en": "A candle concept in black glass for the post-match mood. Imagined scent: cedar and black pepper. Fragrance and ingredients are unconfirmed.",
+  "de": "Ein Kerzenkonzept im schwarzen Glas für die Stimmung nach dem Match. Duftidee: Zeder und schwarzer Pfeffer. Duft und Inhaltsstoffe stehen noch nicht fest."
+ },
+ "Svijetle rebraste čarape s crvenom linijom i klupskim natpisom. Diskretan znak da i stopala igraju za ekipu.": {
+  "en": "Light ribbed socks with a red stripe and club lettering. A subtle sign that your feet play for the team too.",
+  "de": "Helle Rippensocken mit rotem Streifen und Vereinsschrift. Ein dezentes Zeichen, dass auch die Füße fürs Team spielen."
+ },
+ "Isprana crna šilterica s bijelim vezom i crvenim detaljem. Minimalan dizajn za maksimalno često nošenje.": {
+  "en": "A washed-black cap with white embroidery and a red detail. Minimal design for maximum everyday wear.",
+  "de": "Eine verwaschen schwarze Kappe mit weißer Stickerei und rotem Detail. Minimales Design für den täglichen Einsatz."
+ },
+ "Crna kupola, radijalne linije i klupski potpis. Ideja za gostovanja na kojima prognoza nije na našoj strani.": {
+  "en": "A black canopy, radial lines and club branding. An idea for away days when the forecast is not on our side.",
+  "de": "Ein schwarzer Schirm, radiale Linien und Vereinsbranding. Eine Idee für Auswärtsspiele, wenn die Wettervorhersage gegen uns ist."
+ },
+ "Otirač zamišljen kao linija bacanja. Za ulaz koji odmah daje do znanja kakva ekipa živi unutra.": {
+  "en": "A doormat imagined as a throwing line. An entrance that immediately tells visitors what kind of team lives inside.",
+  "de": "Eine Fußmatte als Abwurflinie. Ein Eingang, der sofort zeigt, welches Team hier wohnt."
+ },
+ "Za igru. Za kauč. Za sve između.": {
+  "en": "For the game. For the sofa. For everything in between.",
+  "de": "Fürs Spiel. Fürs Sofa. Für alles dazwischen."
+ },
+ "Za igru": {
+  "en": "For the game",
+  "de": "Fürs Spiel"
+ },
+ "Stabilno do zadnjeg bacanja.": {
+  "en": "Steady until the final throw.",
+  "de": "Standfest bis zum letzten Wurf."
+ },
+ "Dobro došli u ekipu": {
+  "en": "Welcome to the team",
+  "de": "Willkommen im Team"
+ },
+ "Broj bodova prelazi podržanu preciznost.": {
+  "en": "The points total exceeds supported precision.",
+  "de": "Die Punktzahl überschreitet die unterstützte Genauigkeit."
+ },
+ "NORMAL JE IMATI SVOJ ĐIR.": {
+  "en": "NORMAL IS HAVING YOUR OWN STYLE.",
+  "de": "NORMAL IST, SEINEN EIGENEN STIL ZU HABEN."
+ },
+ "Ulog u bodovima": {
+  "en": "Stake in points",
+  "de": "Einsatz in Punkten"
+ },
+ "Unesi pozitivan cijeli broj, najviše do svog salda.": {
+  "en": "Enter a positive whole number, up to your balance.",
+  "de": "Gib eine positive ganze Zahl bis zu deinem Guthaben ein."
+ },
+ "Ulog mora biti pozitivan cijeli broj unutar tvog salda.": {
+  "en": "The stake must be a positive whole number within your balance.",
+  "de": "Der Einsatz muss eine positive ganze Zahl innerhalb deines Guthabens sein."
+ },
+ "Reset je dostupan jednom dnevno, prema vremenu u Zagrebu. Bodovi su spremljeni samo na ovom uređaju.": {
+  "en": "Reset is available once per calendar day in Zagreb time. Points are saved only on this device.",
+  "de": "Ein Reset ist einmal pro Kalendertag nach Zagreber Zeit möglich. Punkte bleiben auf diesem Gerät."
+ },
+ "Bodove možeš resetirati jednom dnevno. Novi reset dostupan je nakon ponoći u Zagrebu.": {
+  "en": "You can reset once per day. A new reset is available after midnight in Zagreb.",
+  "de": "Ein Reset ist einmal täglich möglich. Ab Mitternacht in Zagreb ist er wieder verfügbar."
+ },
+ "Ekipni i pojedinačni zbrojevi u izvoru nisu svugdje usklađeni. Prikazujemo objavljene vrijednosti bez prepravljanja.": {
+  "en": "Team and individual totals in the source do not always reconcile. Published values are shown without alterations.",
+  "de": "Team- und Einzelwerte der Quelle stimmen nicht überall überein. Wir zeigen die veröffentlichten Werte unverändert."
+ },
+ "{wins} pobjeda / {draws} remija / {losses} poraza · susreti {won}:{lost}": {
+  "en": "{wins} wins / {draws} draws / {losses} losses · duels {won}:{lost}",
+  "de": "{wins} Siege / {draws} Remis / {losses} Niederlagen · Duelle {won}:{lost}"
+ },
+ "PSGZ: rezultati ekipa i učinak igrača": {
+  "en": "PSGZ: team results and player performance",
+  "de": "PSGZ: Teamergebnisse und Spielerleistung"
+ },
+ "HPS: registrirana ekipa Normal": {
+  "en": "HPS: registered Normal team",
+  "de": "HPS: registriertes Team Normal"
+ }
+}

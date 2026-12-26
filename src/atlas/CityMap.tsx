@@ -8,19 +8,19 @@ import { venues } from '../data/atlas';
 setWorkerUrl(workerUrl);
 setWorkerCount(2);
 
-type Props = { selected: string | null; visibleVenues: string[]; onSelect: (id: string) => void };
-export default function CityMap({ selected, visibleVenues, onSelect }: Props) {
+type Props = { selected: string; onSelect: (id: string) => void };
+export default function CityMap({ selected, onSelect }: Props) {
   const { t, language } = useLanguage();
 
  const host=useRef<HTMLDivElement>(null), map=useRef<Map|null>(null);
  const pins=useRef<{id:string; marker:Marker; button:HTMLButtonElement}[]>([]);
- const latest=useRef({selected,visibleVenues,onSelect}); latest.current={selected,visibleVenues,onSelect};
+ const latest=useRef({selected,onSelect}); latest.current={selected,onSelect};
  const [status,setStatus]=useState<'loading'|'ready'|'error'>('loading');
  const [threeD,setThreeD]=useState(true), [attempt,setAttempt]=useState(0);
  const [overview,setOverview]=useState(false);
  const overviewRef=useRef(false);
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
- function focusVenue(id: string | null) {
+ function focusVenue(id: string) {
    const venue=venues.find(v=>v.id===id); if(!venue || !map.current)return;
    setOverview(false); overviewRef.current=false;
    map.current.flyTo({ center:venue.coordinates, padding:0, zoom:15.7, pitch:threeD?45:0, bearing:threeD?-15:0, duration:reduced()?0:1400, essential:false });
@@ -70,10 +70,8 @@ export default function CityMap({ selected, visibleVenues, onSelect }: Props) {
        const button=document.createElement('button');button.type='button';button.className='atlas-pin';
        button.setAttribute('aria-label',t(v.name)+' · '+v.address);button.title=t(v.name);
        const dart=document.createElement('img');dart.src=import.meta.env.BASE_URL+'dart-marker.svg';dart.alt='';dart.width=64;dart.height=80;button.append(dart);
-       const num=document.createElement('span');num.textContent=v.number;button.append(num);
        const label=document.createElement('small');label.textContent=t(v.name);button.append(label);
        button.addEventListener('click',()=>latest.current.onSelect(v.id));
-       button.hidden=!latest.current.visibleVenues.includes(v.id);
        button.classList.toggle('selected',v.id===latest.current.selected);
        button.setAttribute('aria-pressed',String(v.id===latest.current.selected));
        const marker=new Marker({element:button,anchor:'bottom',offset:[0,4]}).setLngLat(v.coordinates).addTo(instance);
@@ -88,23 +86,19 @@ export default function CityMap({ selected, visibleVenues, onSelect }: Props) {
  },[attempt, language]);
  useEffect(()=>{
    for(const pin of pins.current) {
-     pin.button.hidden=!visibleVenues.includes(pin.id);
      pin.button.classList.toggle('selected',pin.id===selected);
      pin.button.setAttribute('aria-pressed',String(pin.id===selected));
    }
-   if(status==='ready') { if(selected)focusVenue(selected); else showCity(); }
- },[selected,status,visibleVenues.join(',')]);
+   if(status==='ready')focusVenue(selected);
+ },[selected,status]);
  return <div className="city-map-frame" data-map-status={status}>
    <div ref={host} className="city-map-canvas" />
-   <div className="atlas-map-caption"><span className="mono">ZAGREB / SESVETE</span><strong>{overview?t("GRAD JE TEREN."):t("NA MJESTU IGRE.")}</strong></div>
-   {status==='ready' && <><label className="atlas-venue-picker"><span>{t('Odaberi igralište')}</span><select aria-label={t('Odaberi igralište')} value={selected||''} onChange={e=>{onSelect(e.target.value);focusVenue(e.target.value);}}><option value="" disabled>{t('Odaberi igralište')}</option>{venues.filter(v=>visibleVenues.includes(v.id)).map(v=><option value={v.id} key={v.id}>{v.number} / {t(v.name)}</option>)}</select></label><div className="atlas-map-controls" aria-label={t("Kontrole karte")}>
-     <button onClick={showCity}>{t("Cijeli grad")}</button><button disabled={!selected} onClick={()=>focusVenue(selected)}>{t("Lokacija")}</button>
+   {status==='ready' && <><div className="atlas-map-controls" aria-label={t("Kontrole karte")}>
+     {overview?<button onClick={()=>focusVenue(selected)}>{t("Odabrano igralište")}</button>:<button onClick={showCity}>{t("Cijeli grad")}</button>}
      <button aria-pressed={threeD} onClick={()=>{const value=!threeD;setThreeD(value);map.current?.easeTo({pitch:value?45:0,bearing:value?-15:0,duration:reduced()?0:650});}}>{threeD?t("2D prikaz"):t("3D prikaz")}</button>
-     <button aria-label={t('Sjever gore')} onClick={()=>map.current?.easeTo({bearing:0,duration:reduced()?0:500})}><span aria-hidden="true">↑ N</span></button>
      <button aria-label={t("Približi kartu")} onClick={()=>map.current?.zoomIn({duration:reduced()?0:250})}>+</button><button aria-label={t("Udalji kartu")} onClick={()=>map.current?.zoomOut({duration:reduced()?0:250})}>−</button>
    </div></>}
-   {status==='loading' && <div className="atlas-map-message" role="status"><span className="atlas-calibration" aria-hidden="true"/><p>{t("Postavljamo Zagreb na kartu.")}</p><small>{t("Raspored i detalji dostupni su odmah.")}</small></div>}
-   {status==='error' && <div className="atlas-map-message" role="status"><p>{t("Karta trenutačno nije dostupna.")}</p><small>{t("Utakmice, adrese i upute za dolazak i dalje su dostupne u rasporedu.")}</small><button onClick={()=>setAttempt(n=>n+1)}>{t("Pokušaj ponovno")}</button></div>}
-   <p className="atlas-map-help">{t("Dva prsta za pomicanje na mobitelu. 3D zgrade vidljive su izbliza.")}</p>
+   {status==='loading' && <div className="atlas-map-message" role="status"><p>{t("Učitavamo kartu…")}</p></div>}
+   {status==='error' && <div className="atlas-map-message" role="status"><p>{t("Karta trenutačno nije dostupna.")}</p><small>{t("Adrese i upute za dolazak rade i bez nje.")}</small><button onClick={()=>setAttempt(n=>n+1)}>{t("Pokušaj ponovno")}</button></div>}
  </div>;
 }

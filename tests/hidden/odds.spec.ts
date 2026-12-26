@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { newGame, play, quote, restore, SAVE_KEY } from '../src/odds/engine';
-import { oddsSnapshot } from '../src/data/club';
+import { newGame, play, quote, restore, SAVE_KEY } from '../../src/hidden/odds/engine';
+import { oddsSnapshot } from '../../src/data/club';
 const neutral = {duelsWon:0,duelsLost:0,legsWon:0,legsLost:0};
 const good = {wins:4,losses:0,legsWon:8,legsLost:0};
 const poor = {wins:0,losses:4,legsWon:0,legsLost:8};
@@ -70,9 +70,6 @@ test('all nine players, selection, play, refresh persistence, empty data and res
  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Vrati početnih'}).click();
  await expect(page.locator('.odds-history')).toHaveCount(0);
  expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).balance,SAVE_KEY)).toBe(1000);
- await page.getByRole('link',{name:'Natrag u klub'}).click();
- await expect(page.locator('#prognoze')).toBeVisible();
- await expect.poll(()=>page.locator('#prognoze').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(150);
 });
 test('storage blocked still allows virtual play',async({page})=>{
  await page.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('blocked');};});
@@ -97,7 +94,7 @@ test('odds layouts, keyboard access and accessibility',async({page})=>{
 });
 
 test('daily reset survives play and storage, unlocks at Zagreb midnight and migrates v1',async()=>{
- const {resetDaily,canReset,localDay}=await import('../src/odds/engine');
+ const {resetDaily,canReset,localDay}=await import('../../src/hidden/odds/engine');
  const now=Date.parse('2026-10-07T21:59:00Z');
  const g=resetDaily(newGame(),now);
  expect(localDay(now)).toBe('2026-10-07');expect(canReset(g,now)).toBe(false);
@@ -116,4 +113,15 @@ test('daily reset is shared between open tabs and survives refresh',async({page,
  page.once('dialog',d=>d.accept());await reset.click();
  await expect(reset).toBeDisabled();await expect(second.getByRole('button',{name:'Vrati početnih'})).toBeDisabled();
  await second.reload();await expect(second.getByRole('button',{name:'Vrati početnih'})).toBeDisabled();
+});
+test('virtual duel messages and history follow language without resetting points',async({page})=>{
+ await page.goto('/#dvoboji');await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.locator('.odds-row button').nth(2).click();await page.getByRole('button',{name:'Simulate duel',exact:true}).click();
+ await expect(page.getByRole('status')).toContainText('Simulation:');
+ const saved=await page.evaluate(()=>localStorage.getItem('pk-normal-virtual-duels-v2'));
+ await page.getByRole('button',{name:'Deutsch',exact:true}).click();await expect(page.getByRole('status')).toContainText('Simulation:');
+ await expect(page.getByRole('status')).not.toContainText('points');await expect(page.locator('.odds-history')).toContainText('Deine Simulationen.');
+ expect(await page.evaluate(()=>localStorage.getItem('pk-normal-virtual-duels-v2'))).toBe(saved);
+ page.once('dialog',async dialog=>{expect(dialog.message()).toContain('Simulationsverlauf');await dialog.dismiss();});
+ await page.getByRole('button',{name:'Auf 1.000 Startpunkte zurücksetzen'}).click();await expect(page.locator('.odds-history li')).toHaveCount(1);
 });

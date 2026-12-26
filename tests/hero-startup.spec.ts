@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 
 test("slow scene loading shows the opening image and early skip cannot restart the flight", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -16,7 +15,7 @@ test("slow scene loading shows the opening image and early skip cannot restart t
   await page.screenshot({ path: "test-results/hero-loading-desktop.png" });
   await page.getByRole("button", { name: "Preskoči uvod" }).click();
   await expect(page.locator(".scene-poster")).toBeVisible();
-  await expect(page.locator(".hero-caption")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hero-lead")).toHaveCSS("opacity", "1");
   const phases: string[] = [];
   await page.exposeFunction("recordHeroPhase", (phase: string) => phases.push(phase));
   await page.evaluate(() => {
@@ -49,7 +48,7 @@ test("desktop startup loads reflections in parallel and reaches the first frame 
       sceneStartMs: Math.round(scene.startTime),
       reflectionStartMs: Math.round(reflections[0].startTime),
       reflectionRequests: reflections.length,
-      mapRequested: resources.some((entry) => /CityMap-|maplibre/.test(entry.name)),
+      mapRequested: resources.some((entry) => /VenueMap-|maplibre/.test(entry.name)),
     };
   });
   console.log("Hero startup (local software-rendered Chromium):", timing);
@@ -100,25 +99,4 @@ test("missing reflections still allow the flight and context loss preserves the 
   await expect(page.locator(".hero")).toHaveAttribute("data-static", "false");
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
   await expect(page.locator(".scene-frame canvas")).toBeVisible();
-});
-
-test("desktop tools disclosure supports keyboard, escape, focus exit and navigation", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const trigger = page.locator(".nav-tools summary");
-  await trigger.focus();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await expect(page.locator(".nav-tools a").first()).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
-  await expect(page.locator(".nav-tools")).not.toHaveAttribute("open", "");
-  await trigger.click();
-  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
-  await page.locator(".nav-shop").focus();
-  await expect(page.locator(".nav-tools")).not.toHaveAttribute("open", "");
-  await trigger.click();
-  await page.locator(".nav-tools a").first().click();
-  await expect(page.locator(".counter")).toBeVisible();
 });

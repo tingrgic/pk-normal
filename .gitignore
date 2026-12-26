@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-hidden/
 .sites-runtime/
 .env*
 !.env.example
@@ -7,3 +8,5 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 .prerender/
+.feel/
+.done/

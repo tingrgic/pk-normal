@@ -1,18 +1,20 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { translate } from '../src/i18n/translate';
+import { registerTranslations, translate } from '../src/i18n/translate';
 import catalog from '../src/i18n/catalog.json' with {type:'json'};
 import { calendarText } from '../src/atlas/calendar';
 import { fixtures } from '../src/data/atlas';
+import hidden from '../src/hidden/catalog.json' with {type:'json'};
 const key='pk-normal-language-v1';
+registerTranslations(catalog);
 test('translation catalogue and calendar exports preserve data and placeholders',()=>{
- for(const [source,entry] of Object.entries(catalog))for(const language of ['en','de'] as const){
+ for(const [source,entry] of Object.entries({...hidden,...catalog}))for(const language of ['en','de'] as const){
   expect(entry[language].trim(),source).not.toBe('');
   expect((entry[language].match(/\{\w+\}/g)||[]).sort(),source).toEqual((source.match(/\{\w+\}/g)||[]).sort());
  }
  expect(translate('Pomakni {name} gore','de',{name:'Tin Grgić'})).toBe('Tin Grgić nach oben verschieben');
  expect(translate('Tin Grgić','en')).toBe('Tin Grgić');
- expect(translate(' Natrag u klub ','en')).toBe(' Back to the club ');
+ expect(translate(' Otvori kartu ','en')).toBe(' Open map ');
  // Keep unknown-location coverage even when every live fixture has a verified venue.
  const unknown={...fixtures[0],venueId:null};
  for(const [language,label] of [['en','Venue awaiting confirmation'],['de','Spielort noch unbestätigt']] as const){
@@ -20,27 +22,33 @@ test('translation catalogue and calendar exports preserve data and placeholders'
   expect(calendar).toContain('LOCATION:'+label);expect(calendar).toContain(unknown.id+'@pk-normal-calendar');expect(calendar).toContain(unknown.source);
  }
 });
-test('language toggle covers all routes, metadata, refresh, menus and sponsor labels',async({page})=>{
+test('language covers the page, the menu, the tools, metadata and refresh',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://tiles.openfreemap.org/**',r=>r.abort());
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
- await page.goto('/');await page.getByRole('button',{name:'English',exact:true}).click();
- await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page).toHaveTitle('Normal darts club — Zagreb');
- await page.getByRole('button',{name:'MENU — open'}).click();await expect(page.getByRole('dialog')).toContainText('Sponsors');
- await page.getByRole('button',{name:'Close menu'}).click();
- await expect(page.locator('#sponzori')).toContainText('Become a sponsor');
+ const choose=async(open:string,language:string)=>{await page.getByRole('button',{name:open,exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:language,exact:true}).click();await page.keyboard.press('Escape');};
+ await page.goto('/');await choose('Izbornik','English');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page).toHaveTitle('Normal Darts Club, Zagreb');
+ await expect(page.locator('#utakmice h2')).toHaveText('Matches');await expect(page.locator('#sponzori')).toContainText('looking for a sponsor');
  await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','en');
- for(const [route,selector,english,german] of [
-  ['#brojac','.counter','Game rules','Spielregeln'],['#karta','.atlas','MATCH ATLAS','SPIELATLAS'],['#dvoboji','.odds-page','How do we calculate?','Wie rechnen wir?']]){
+ for(const [route,selector,english,german] of [['#brojac','.counter','Game rules','Spielregeln'],['#karta','.venue-map','Our matches here','Unsere Spiele hier']]){
   await page.goto('/'+route);await expect(page.locator(selector)).toContainText(english);
-  await page.getByRole('button',{name:'Deutsch',exact:true}).click();await expect(page.locator(selector)).toContainText(german);
-  await expect(page.locator('html')).toHaveAttribute('lang','de');await expect(page.getByRole('button',{name:'Deutsch',exact:true})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:'English',exact:true}).click();
+  await choose('Menu','Deutsch');await expect(page.locator(selector)).toContainText(german);await expect(page.locator('html')).toHaveAttribute('lang','de');
+  await choose('Menü','English');
  }
  expect(errors).toEqual([]);
 });
+test('no Croatian sentence is left behind in English or German',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const language of ['English','Deutsch']){
+  await page.goto('/');await page.locator('.header-languages').getByRole('button',{name:language,exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang',language==='English'?'en':'de');
+  const text=await page.locator('body').innerText();
+  for(const word of ['Utakmic','Sljedeć','Domać','Klub traži','igramo','Otvori','Rezultat na','sezona','karti'])expect(text,language).not.toContain(word);
+ }
+});
 test('counter language switch preserves names, entered darts, rules and saved session',async({page})=>{
- await page.goto('/#brojac');await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.goto('/#brojac');await page.locator('.header-languages').getByRole('button',{name:'English',exact:true}).click();
  await expect(page.getByLabel('Player name 1',{exact:true})).toHaveValue('Player 1');
  await page.getByLabel('Player name 1',{exact:true}).fill('Tin Grgić');
  await page.getByRole('button',{name:'Set the order'}).click();await page.getByRole('button',{name:'Start game'}).click();
@@ -53,27 +61,16 @@ test('counter language switch preserves names, entered darts, rules and saved se
  await page.reload();await page.getByRole('button',{name:'Spiel fortsetzen'}).click();await expect(page.locator('.current-total strong')).toHaveText('481');
  await page.getByRole('button',{name:'Hrvatski',exact:true}).click();await expect(page.locator('.current-player h2')).toHaveText('Tin Grgić');await expect(page.locator('.score-list')).toContainText('Igrač 2');
 });
-test('virtual duel messages and history follow language without resetting points',async({page})=>{
- await page.goto('/#dvoboji');await page.getByRole('button',{name:'English',exact:true}).click();
- await page.locator('.odds-row button').nth(2).click();await page.getByRole('button',{name:'Simulate duel',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('Simulation:');
- const saved=await page.evaluate(()=>localStorage.getItem('pk-normal-virtual-duels-v2'));
- await page.getByRole('button',{name:'Deutsch',exact:true}).click();await expect(page.getByRole('status')).toContainText('Simulation:');
- await expect(page.getByRole('status')).not.toContainText('points');await expect(page.locator('.odds-history')).toContainText('Deine Simulationen.');
- expect(await page.evaluate(()=>localStorage.getItem('pk-normal-virtual-duels-v2'))).toBe(saved);
- page.once('dialog',async dialog=>{expect(dialog.message()).toContain('Simulationsverlauf');await dialog.dismiss();});
- await page.getByRole('button',{name:'Auf 1.000 Startpunkte zurücksetzen'}).click();await expect(page.locator('.odds-history li')).toHaveCount(1);
-});
 test('blocked preference storage leaves language selection functional',async({page})=>{
  await page.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new Error('blocked');};Storage.prototype.setItem=()=>{throw new Error('blocked');};});
- await page.goto('/');await page.getByRole('button',{name:'Deutsch',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','de');await expect(page.locator('#about-title')).toContainText('NEUER NAME.');
+ await page.goto('/');await page.getByRole('button',{name:'Deutsch',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','de');await expect(page.locator('#utakmice h2')).toHaveText('Spiele');
 });
 for(const language of ['en','de'] as const)test(`all translated views: nine viewports and accessibility ${language}`,async({page})=>{
  await page.addInitScript(({key,language})=>localStorage.setItem(key,language),{key,language});await page.emulateMedia({reducedMotion:'reduce'});
  await page.route('https://tiles.openfreemap.org/**',r=>r.abort());
- for(const route of ['','#brojac','#karta','#dvoboji']){
+ for(const route of ['','#brojac','#karta']){
   await page.goto('/'+route);await expect(page.locator('html')).toHaveAttribute('lang',language);
-  if(route)await expect(page.locator({'#brojac':'.counter','#karta':'.atlas','#dvoboji':'.odds-page'}[route]!)).toBeVisible();
+  if(route)await expect(page.locator({'#brojac':'.counter','#karta':'.venue-map'}[route]!)).toBeVisible();
   for(const [width,height] of [[390,844],[430,932],[844,390],[932,430],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]){
    await page.setViewportSize({width,height});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${route} ${width}`).toBe(true);
   }

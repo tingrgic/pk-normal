@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="hr">
+<html lang="hr" data-feel-tone="crisp">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" content="#0d0d0c" />
     <link
       rel="preload"
       href="/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2"
@@ -16,54 +16,39 @@
     />
     <link
       rel="preload"
-      href="/node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2"
+      href="/node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <title>Pikado klub Normal | Zagreb</title>
+    <title>Pikado klub Normal, Zagreb</title>
     <meta
       name="description"
-      content="Normalno ime. Sve ostalo je stvar preciznosti. Upoznaj PK Normal, zagrebački pikado klub, ekipu i mjesto igranja u Sesvetama."
+      content="PK Normal, pikado klub iz Sesveta: raspored i rezultati u 4. ligi PSGZ-a, ekipa, dvorane na karti i brojač za pikado."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hr_HR" />
-    <meta property="og:title" content="Pikado klub Normal | Zagreb" />
+    <meta property="og:site_name" content="Pikado klub Normal" />
+    <meta property="og:title" content="Pikado klub Normal, Zagreb" />
     <meta
       property="og:description"
-      content="Normalno ime. Sve ostalo je stvar preciznosti. Upoznaj ekipu PK Normal."
+      content="Raspored i rezultati u 4. ligi PSGZ-a, ekipa, dvorane na karti i brojač za pikado."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <div id="root"></div>
-    <noscript
-      ><style>
-        .hero-title,
-        .hero-caption {
-          opacity: 1 !important;
-        }
-        .scene-frame canvas,
-        .scene-opening,
-        .cinema-controls,
-        .menu-toggle {
-          display: none !important;
-        }
-        .scene-poster {
-          display: block !important;
-          visibility: visible !important;
-        }
-        .desktop-nav {
-          display: flex !important;
-          flex-wrap: wrap;
-          gap: 14px;
-        }
-        .nav {
-          flex-wrap: wrap;
-          gap: 20px;
-        }
-      </style></noscript
-    >
+    <noscript>
+      <style>
+        .scene-frame canvas, .scene-opening, .throw-again, .menu-open, .languages { display: none !important; }
+        .scene-poster { visibility: visible !important; }
+        .header { flex-wrap: wrap; }
+        .header-nav { display: flex !important; flex-wrap: wrap; }
+      </style>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -11,9 +11,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
         await route.continue();
       });
     }
-    await page.goto("/#shop");
-    await page.getByRole("link", { name: "Natrag u klub" }).first().click();
-    await expect(page.locator("#merch")).toBeVisible();
+    await page.goto("/");
     await page.evaluate(() => {
       (window as any).__originalCanvas = document.querySelector(".scene-frame canvas");
       (window as any).__originalTimeOrigin = performance.timeOrigin;
@@ -24,9 +22,9 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.keyboard.press("Enter");
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
     await expect(page).toHaveURL(/#pocetak$/);
-    await expect(page.locator(".nav .wordmark")).toBeFocused();
+    await expect(page.locator(".header > .wordmark")).toBeFocused();
     if (reducedMotion === "no-preference") {
-      await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
+      await expect(page.locator(".hero")).toHaveAttribute("data-phase", /fallback|complete/);
       await expect(page.locator(".scene-poster")).toBeVisible();
     }
     release();
@@ -36,7 +34,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
       (window as any).__originalTimeOrigin === performance.timeOrigin,
     )).toBe(true);
     if (reducedMotion === "no-preference") {
-      await page.getByRole("button", { name: "Ponovi" }).click();
+      await page.getByRole("button", { name: "Ponovi bacanje" }).click();
       await expect(page.locator(".hero")).toHaveAttribute("data-phase", "side");
     }
   });

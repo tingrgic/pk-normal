@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Stranica ne postoji | PK Normal</title>
+    <style>
+      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 24px clamp(20px, 6vw, 96px); box-sizing: border-box; background: #ed382b; color: #12120f; font: 1.125rem/1.5 system-ui, sans-serif; }
+      h1 { margin: 0 0 16px; font: 700 clamp(3rem, 12vw, 8rem)/0.95 "Arial Narrow", Impact, sans-serif; }
+      a { color: inherit; font-weight: 600; display: inline-block; padding: 10px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Promašaj</h1>
+    <p>Ova stranica ne postoji ili je premještena.</p>
+    <p><a id="home" href="/">Na početnu PK Normal</a></p>
+    <script>
+      // On GitHub Pages the site can live in a subfolder; on its own domain it is the root.
+      if (location.hostname.endsWith(".github.io")) document.getElementById("home").href = "/" + location.pathname.split("/")[1] + "/";
+    </script>
+  </body>
+</html>

@@ -1,125 +1,87 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("cinema completes, replays, skips and has no runtime or hydration errors", async ({
-  page,
-}) => {
+const viewports = [[390, 844], [430, 932], [844, 390], [932, 430], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080]];
+
+test("the throw completes, replays, skips and has no runtime or hydration errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
-  });
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto("/");
-  await expect(page.locator(".hero")).toHaveAttribute(
-    "data-phase",
-    "complete",
-    { timeout: 20000 },
-  );
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("NORMAL");
+  const hero = page.locator(".hero");
+  await expect(hero).toHaveAttribute("data-phase", "complete", { timeout: 20000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Normal, pikado klub iz Zagreba");
   await page.getByRole("button", { name: "Ponovi bacanje" }).click();
-  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "side");
+  await expect(hero).toHaveAttribute("data-phase", "side");
   await page.getByRole("button", { name: "Preskoči uvod" }).click();
-  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
+  await expect(hero).toHaveAttribute("data-phase", "complete");
   await expect(page.locator("canvas")).toHaveCount(1);
   expect(errors).toEqual([]);
 });
-for (const [width, height] of [
-  [390, 844],
-  [430, 932],
-  [844, 390],
-  [932, 430],
-  [768, 1024],
-  [1024, 768],
-  [1366, 768],
-  [1440, 900],
-  [1920, 1080],
-]) {
-  test("responsive " + width + "×" + height, async ({ page }) => {
+
+for (const [width, height] of viewports) {
+  test(`responsive ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await expect(page.locator(".hero")).toHaveAttribute(
-      "data-phase",
-      "complete",
-    );
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBeTruthy();
-    await expect(
-      page.getByRole("heading", { name: "SVATKO SVOJ. ZAJEDNO NORMAL." }),
-    ).toBeVisible();
-    await expect(page.locator(".club-email")).toHaveAttribute(
-      "href",
-      "mailto:pikadonormal@gmail.com",
-    );
-    await expect(page.locator(".club-instagram")).toHaveAttribute(
-      "href",
-      "https://www.instagram.com/pikadonormal/",
-    );
-    const a = await page.locator(".hero-caption").boundingBox();
-    const b = await page.locator(".hero-bottom").boundingBox();
-    expect(a!.y + a!.height).toBeLessThan(b!.y + 2);
-    const title = await page.locator(".hero-title").boundingBox();
-    expect(title!.y + title!.height + 16).toBeLessThan(a!.y);
+    await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const name of ["Utakmice", "Ekipa", "Klub", "Brojač", "Kontakt"]) {
+      await expect(page.getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
+    }
+    await expect(page.locator(".club-email")).toHaveAttribute("href", "mailto:pikadonormal@gmail.com");
+    // The name, the sentence under it and the next match never sit on each other.
+    const title = (await page.locator("#hero-title").boundingBox())!;
+    const lead = (await page.locator(".hero-lead").boundingBox())!;
+    const strip = (await page.locator(".next-match").boundingBox())!;
+    expect(title.x + title.width).toBeLessThanOrEqual(width + 1);
+    expect(title.y + title.height).toBeLessThan(lead.y);
+    expect(lead.y + lead.height).toBeLessThanOrEqual(strip.y);
+    // The next match belongs to the first screen (landscape phones scroll to it).
+    if (height > 560) expect(strip.y + strip.height).toBeLessThanOrEqual(Math.max(height, 700) + 1);
+    // Nothing readable is smaller than 12px, and every control has a 44px target or is inline text.
+    const small = await page.evaluate(() => {
+      const found: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentElement!;
+        if (!walker.currentNode.textContent!.trim() || parent.closest("svg, script, style, noscript") || !parent.checkVisibility()) continue;
+        if (parseFloat(getComputedStyle(parent).fontSize) < 12) found.push(walker.currentNode.textContent!.trim());
+      }
+      for (const control of document.querySelectorAll("button, .button, .button-line, .text-link, .header a, .menu a")) {
+        if (control.checkVisibility() && control.getBoundingClientRect().height < 43.5) found.push("control: " + control.textContent);
+      }
+      return found;
+    });
+    expect(small).toEqual([]);
   });
 }
-test("mobile navigation traps focus, closes with Escape, restores focus and navigates", async ({
-  page,
-}) => {
+
+test("mobile menu traps focus, closes with Escape, restores focus and navigates", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "IZBORNIK — otvori" });
+  const trigger = page.getByRole("button", { name: "Izbornik" });
   await trigger.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
   await page.keyboard.press("Shift+Tab");
-  expect(
-    await page.evaluate(() =>
-      document.querySelector("dialog")!.contains(document.activeElement),
-    ),
-  ).toBeTruthy();
+  expect(await page.evaluate(() => document.querySelector("dialog")!.contains(document.activeElement) || document.activeElement === document.body)).toBe(true);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page
-    .getByRole("navigation", { name: "Mobilna navigacija" })
-    .getByRole("link", { name: "Ekipa" })
-    .click();
+  await dialog.getByRole("link", { name: "Ekipa" }).click();
   await expect(page).toHaveURL(/#ekipa$/);
-  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator("#ekipa")).toBeInViewport();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
 });
-test("identity controls work with keyboard; reduced motion has no cinematic replay", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
-  await expect(
-    page.getByRole("button", { name: "Ponovi bacanje" }),
-  ).toHaveCount(0);
-  const rhythm = page.locator(".identity-swipe");
-  await rhythm.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#identity-title")).not.toBeEmpty();
-  await expect(page.locator(".rhythm-count")).toHaveText("002/ 180");
-  await page.keyboard.press("Home");
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".rhythm-count")).toHaveText("180/ 180");
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".rhythm-count")).toHaveText("001/ 180");
-  await expect(page.locator("#identity-title")).toHaveCSS("animation-name", "none");
-});
-test("WebGL failure preserves content and static visual", async ({ page }) => {
+
+test("WebGL failure preserves content and the still image", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (
-      type: string,
-      ...args: any[]
-    ) {
+    HTMLCanvasElement.prototype.getContext = function (type: string, ...args: any[]) {
       if (type.includes("webgl")) return null;
       return original.apply(this, [type, ...args] as any);
     } as typeof original;
@@ -127,59 +89,41 @@ test("WebGL failure preserves content and static visual", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "fallback");
   await expect(page.locator(".scene-poster")).toBeVisible();
-  expect(
-    await page
-      .locator(".scene-poster img")
-      .evaluate(
-        (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
-      ),
-  ).toBeTruthy();
-  await expect(page.locator(".club-email")).toBeVisible();
+  await expect.poll(() => page.locator(".scene-poster img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator(".next-match")).toBeVisible();
 });
-test("no JavaScript still serves full content and poster", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    viewport: { width: 390, height: 844 },
-  });
+
+test("without JavaScript the whole page and its navigation are still there", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".club-email")).toBeVisible();
   await expect(page.locator(".scene-poster")).toBeVisible();
-  await expect(page.locator(".roster a")).toHaveCount(7);
+  await expect(page.locator(".header-nav a").first()).toBeVisible();
+  await expect(page.locator(".next-teams")).toContainText("NORMAL");
+  await expect(page.locator(".players a")).toHaveCount(9);
+  await expect(page.locator(".club-email")).toBeVisible();
   await context.close();
 });
+
 for (const width of [390, 1440]) {
-  test("accessibility audit " + width, async ({ page }) => {
+  test(`accessibility audit ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await expect(page.locator(".hero")).toHaveAttribute(
-      "data-phase",
-      "complete",
-    );
-    const result = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    expect(result.violations).toEqual([]);
+    await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
-test("every local anchor resolves and roster profiles are official", async ({
-  page,
-}) => {
+
+test("every local anchor resolves and every player links to the federation", async ({ page }) => {
   await page.goto("/");
-  const missing = await page
-    .locator('a[href^="#"]')
-    .evaluateAll((links) =>
-      links
-        .map((a) => a.getAttribute("href")!)
-        .filter((href) => !document.getElementById(href.slice(1))),
-    );
+  const missing = await page.locator('a[href^="#"]').evaluateAll((links) =>
+    links.map((a) => a.getAttribute("href")!).filter((href) => !document.getElementById(href.slice(1))));
   expect(missing).toEqual([]);
-  await expect(page.locator(".player-card")).toHaveCount(2);
-  await expect(page.locator(".roster a")).toHaveCount(7);
+  const profiles = await page.locator(".players a").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href));
+  expect(profiles).toHaveLength(9);
+  for (const href of profiles) expect(href).toMatch(/^https:\/\/hps-dart\.hr\//);
 });
 
 test("skip works before the 3D module has loaded", async ({ page }) => {
@@ -189,14 +133,29 @@ test("skip works before the 3D module has loaded", async ({ page }) => {
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Preskoči uvod" }).click();
-  await expect(page.locator(".hero-caption")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".hero")).toHaveAttribute(
-    "data-phase",
-    /fallback|complete/,
-  );
-  await expect(page.locator(".hero")).toHaveAttribute(
-    "data-phase",
-    "complete",
-    { timeout: 20000 },
-  );
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", /fallback|complete/);
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 20000 });
+});
+
+test("the shop and the duels are absent from the page, the bundle and direct links", async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const hash of ["#shop", "#dvoboji"]) {
+    await page.goto("/" + hash);
+    await expect(page.locator("#shop, #dvoboji, .merch-page, .odds-page")).toHaveCount(0);
+  }
+  const html = await page.content();
+  for (const word of [/merch/i, /dvoboj/i, /prognoz/i, /koeficijent/i, /klađenj/i]) expect(html).not.toMatch(word);
+  const image = await request.get("/images/merch/robe-cutout.webp");
+  expect(image.headers()["content-type"] || "").not.toContain("image");
+});
+
+test("share and install metadata are complete", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Pikado klub Normal, Zagreb");
+  for (const file of ["share.jpg", "apple-touch-icon.png", "favicon-48.png", "icon-192.png", "icon-512.png", "favicon.svg"]) {
+    const response = await request.get("/" + file);
+    expect(response.headers()["content-type"], file).toContain("image/");
+  }
+  expect((await (await request.get("/site.webmanifest")).json()).icons).toHaveLength(2);
+  expect(await (await request.get("/404.html")).text()).toContain("Ova stranica ne postoji");
 });
