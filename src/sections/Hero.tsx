@@ -144,7 +144,7 @@ export default function Hero() {
           <Still name="hero-opening" className="scene-opening" hidden={still || (phase !== "loading" && phase !== "side")} />
         </div>
         <div className="hero-lead">
-          <p>{t("Pikado klub iz Zagreba. Domaće utakmice igramo petkom u 19 sati u CB Quattro u Sesvetama.")}</p>
+          <p>{t("Pikado klub iz Zagreba. Domaće utakmice igramo petkom u\u00a019\u00a0sati u CB Quattro u Sesvetama.")}</p>
           {!reduced && !broken && (
             <button className="throw-again" data-feel="press" onClick={toggleThrow}>
               {settled ? t("Ponovi bacanje") : t("Preskoči uvod")}

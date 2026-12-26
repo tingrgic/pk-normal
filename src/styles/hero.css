@@ -52,15 +52,17 @@
   .next-match .button { margin-top: 4px; }
   .next-match h2 { display: inline; }
 }
+@media (max-width: 699px) and (max-height: 740px) and (orientation: portrait) { .scene-frame { height: 130%; top: 47%; } }
 /* Laptops: there is less room under the name, so the text runs wide instead of up into it. */
 @media (min-width: 1101px) and (max-height: 860px) {
   .hero-lead { bottom: 12px; }
   .hero-lead p { max-width: 560px; }
 }
-@media (min-width: 1101px) and (max-width: 1400px) and (max-height: 860px) { .scene-frame { left: -3%; right: 3%; } }
+@media (min-width: 1101px) and (max-width: 1400px) and (max-height: 860px) { .scene-frame { left: -1%; right: 1%; } }
 @media (min-width: 1101px) and (min-height: 561px) and (max-height: 660px) {
   .hero { min-height: 500px; }
   .hero h1 { font-size: min(32.4vw, 62svh); }
+  .hero-lead { font-size: 1.25rem; }
   /* Small enough to leave the foot of the L visible. */
   .scene-frame { left: -3%; right: 3%; height: 700px; }
 }
