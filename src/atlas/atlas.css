@@ -6,6 +6,7 @@
 .city-map-canvas { position: absolute; inset: 0; }
 .venue-map .city-map-canvas { width: 100%; height: 100%; }
 .venue-map .maplibregl-ctrl-attrib { font: 12px var(--body); }
+.venue-map .maplibregl-ctrl-attrib a { padding-block: 5px; }
 .atlas-map-controls { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 1px; background: #c9c3b2; border: 1px solid #c9c3b2; }
 .atlas-map-controls button { min-width: 44px; min-height: 44px; padding: 8px 14px; background: #fffdf6; font-size: var(--text-s); font-weight: 600; }
 .atlas-map-message { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: #eeece4; }

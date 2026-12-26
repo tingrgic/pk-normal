@@ -136,7 +136,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .map-preview .is-home { fill: var(--color-accent); }
 .venues-copy { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; padding: 24px clamp(20px, 2.6vw, 40px) clamp(24px, 2.6vw, 40px); }
 .venues-copy p { margin-top: 8px; }
-.map-credit { position: absolute; right: 12px; top: 8px; color: var(--color-muted); font-size: var(--text-s); }
+.map-credit { position: absolute; right: 12px; top: -3px; padding-block: 11px; color: var(--color-muted); font-size: var(--text-s); }
 .matches .venues-copy .button-line:hover { background: var(--color-text); color: var(--color-ink); border-color: var(--color-text); }
 
 /* Team: ring green */
@@ -184,17 +184,17 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .contact-grid p { margin: 8px 0 4px; max-width: 32ch; }
 
 .footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px clamp(32px, 6vw, 112px); align-items: start; padding: 48px var(--gutter) max(48px, env(safe-area-inset-bottom)); }
-.footer .wordmark { min-height: 30px; }
+.footer .wordmark { margin-block: -7px; }
 .footer p, .footer li { font-size: var(--text-s); color: var(--color-muted); }
-.footer li a { display: inline-block; padding: 6px 0; }
-.footer li:first-child { padding: 6px 0; }
-.footer ul { margin-top: -4px; }
+.footer li a { display: inline-block; padding: 11px 0; }
+.footer li:first-child { padding: 11px 0 6px; }
+.footer ul { margin-top: -11px; }
 
 @media (max-width: 1100px) {
   .matches-lists { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1279px) {
-  .map-credit { position: static; display: inline-block; margin: 0 20px 16px; }
+  .map-credit { position: static; display: inline-block; margin: -11px 20px 5px; }
   .map-preview text { font-size: 11px; }
 }
 @media (max-width: 760px) {
@@ -215,6 +215,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .players { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .map-preview text { font-size: 23px; }
 }
+
+/* Links within text keep their place on the page but offer a 44px target. Padding on an inline
+   element does not move the lines around it; inline blocks take the same amount back as margin. */
+.team-source a, .club dd a { padding-block: 13px; }
+.match-opponent a { padding-block: 8px; }
+.club-email { padding-block: 4px; }
+.players a { padding-block: 4px; margin-block: -4px; }
 
 /* High Contrast drops backgrounds; keep the controls recognisable. */
 @media (forced-colors: active) {

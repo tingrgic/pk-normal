@@ -212,3 +212,16 @@ test("share and install metadata are complete", async ({ page, request }) => {
   expect((await (await request.get("/site.webmanifest")).json()).icons).toHaveLength(2);
   expect(await (await request.get("/404.html")).text()).toContain("Ova stranica ne postoji");
 });
+
+test("on a phone every control outside the map's own credits is at least 44px tall", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["/", "/#brojac"]) {
+    await page.goto(route);
+    if (route !== "/") await expect(page.locator(".counter")).toBeVisible();
+    const small = await page.locator("a, button, summary, select, input").evaluateAll((elements) =>
+      elements.filter((element) => element.checkVisibility() && Math.round(element.getBoundingClientRect().height) < 44)
+        .map((element) => element.textContent));
+    expect(small, route).toEqual([]);
+  }
+});
