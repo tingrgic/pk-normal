@@ -104,8 +104,25 @@ for (const [width, height] of [[390, 844], [390, 664], [375, 667], [360, 640], [
     // The board spans 37% of the frame's height, centred a little above its middle.
     const middle = frame.y + frame.height / 2, radius = frame.height * 0.185;
     expect(middle + radius).toBeLessThan(lead.y + 8);
-    expect(middle - radius).toBeGreaterThan(title.y + title.height * 0.35);
+    expect(middle - radius).toBeGreaterThan(title.y + title.height * 0.45);
     expect(next.y + (height < 600 ? 40 : 90)).toBeLessThan(height);
+  });
+}
+
+for (const [width, height] of [[1280, 610], [1366, 657], [1536, 730], [1600, 820], [1440, 900]]) {
+  test(`laptop ${width}x${height}: the text stays under the name and the next match is on screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    for (const language of ["Hrvatski", "English", "Deutsch"]) {
+      await page.locator(".header-languages").getByRole("button", { name: language, exact: true }).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", language.slice(0, 2).toLowerCase());
+      const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+      const title = await box(".hero h1"), lead = await box(".hero-lead p"), next = await box(".next-match");
+      // The letters fill 0.73em of the 0.8em line, so the box ends just below them.
+      expect(lead.y, language).toBeGreaterThan(title.y + title.height);
+      expect(next.y + next.height, language).toBeLessThanOrEqual(height + 1);
+    }
   });
 }
 

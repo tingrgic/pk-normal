@@ -45,7 +45,7 @@ function MapPreview() {
         return <circle key={venue.id} cx={x} cy={y} r={home ? 8 : 5} className={home ? "is-home" : undefined} />;
       })}
       <text x="204" y="140" textAnchor="middle" className="is-place">Zagreb</text>
-      <text x="214" y="212" textAnchor="middle" className="is-place">Sava</text>
+      <text x="214" y="226" textAnchor="middle" className="is-place">Sava</text>
       <text x="462" y="51" textAnchor="middle">CB Quattro, {t("doma")}</text>
     </svg>
   );
