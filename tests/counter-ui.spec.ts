@@ -10,7 +10,6 @@ test("phone: name customization, bull order, score, undo, handover, refresh, res
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await page.getByLabel("Ime igrača 1", { exact: true }).fill("Ana");
   await page.getByLabel("Ime igrača 2", { exact: true }).fill("Tin");
-  await page.getByLabel("Oznaka igrača 2", { exact: true }).fill("TG");
   await page.getByRole("button", { name: "Dogovori redoslijed" }).click();
   await page.getByRole("button", { name: "Pomakni Tin gore" }).click();
   await page.getByRole("button", { name: "Počni igru" }).click();
@@ -30,7 +29,6 @@ test("phone: name customization, bull order, score, undo, handover, refresh, res
   await page.getByRole("button", { name: "Zatvori brojač" }).click();
   await expect(page.locator(".scorer-intro")).toBeInViewport();
   await page.getByRole("link", { name: "Otvori brojač" }).click();
-  await page.getByRole("button", { name: "Nastavi igru" }).click();
   await expect(page.locator(".counter")).toBeVisible();
   await expect(page.locator(".current-player h2")).toHaveText("Ana");
   expect(errors).toEqual([]);
@@ -102,4 +100,39 @@ test("one player starts straight away and the screen stays awake during the game
   await expect.poll(() => page.evaluate(() => (window as any).__locks.filter((lock: any) => !lock.released).length)).toBe(1);
   await page.getByRole("button", { name: "Zatvori brojač" }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__locks.filter((lock: any) => !lock.released).length)).toBe(0);
+});
+test("a whole turn works from the keyboard without focus falling off the page", async ({ page }) => {
+  const focused = () => page.evaluate(() => document.activeElement?.textContent);
+  await page.getByRole("button", { name: "Dogovori redoslijed" }).press("Enter");
+  await expect(page.locator(".counter-heading h2")).toBeFocused();
+  await page.getByRole("button", { name: "Počni igru" }).press("Enter");
+  await expect(page.locator(".counter-heading h2")).toBeFocused();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "20", exact: true }).press("Enter");
+  await expect(page.locator(".next-player")).toBeFocused();
+  await expect(page.locator(".score-list li").first()).toContainText("3 strelice · AVG 60,00");
+  await expect(page.locator(".counter-visits tbody td").first()).toContainText("60 bodova");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".current-player h2")).toHaveText("Igrač 2");
+  expect(await focused()).toBe("20");
+  await page.getByRole("button", { name: "Nova igra" }).first().press("Enter");
+  await page.locator(".counter-confirm").getByRole("button", { name: "Nova igra" }).press("Enter");
+  await expect(page.locator(".counter-heading h2")).toBeFocused();
+});
+test("a removed player's number is reused, so two players never share a name", async ({ page }) => {
+  await page.getByRole("button", { name: /Dodaj igrača/ }).click();
+  await page.getByRole("button", { name: "Ukloni igrača 1" }).click();
+  await page.getByRole("button", { name: /Dodaj igrača/ }).click();
+  expect(await page.locator(".player-edit input").evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value)))
+    .toEqual(["Igrač 2", "Igrač 3", "Igrač 1"]);
+});
+test("with storage blocked the game survives closing the scorer and the page says how long it lasts", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } }));
+  await page.reload();
+  await page.getByRole("button", { name: "Dogovori redoslijed" }).click();
+  await page.getByRole("button", { name: "Počni igru" }).click();
+  await page.getByRole("button", { name: "20", exact: true }).click();
+  await expect(page.locator(".match-scoreboard")).toContainText("Igra traje dok je ova stranica otvorena.");
+  await page.getByRole("button", { name: "Zatvori brojač" }).click();
+  await page.getByRole("link", { name: "Otvori brojač" }).click();
+  await expect(page.locator(".current-total strong")).toHaveText("481");
 });

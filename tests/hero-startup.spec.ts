@@ -89,6 +89,11 @@ test("missing reflections still allow the flight and context loss preserves the 
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "fallback");
   await expect(page.locator(".scene-poster")).toBeVisible();
   await expect(page.locator(".scene-frame canvas")).toBeHidden();
+  // Nothing is left to replay, and going back to the top must not swap the still for a dead canvas.
+  await expect(page.locator(".throw-again")).toHaveCount(0);
+  await page.locator(".header > .wordmark").click();
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "fallback");
+  await expect(page.locator(".scene-poster")).toBeVisible();
   await page.locator(".scene-frame canvas").evaluate((canvas: HTMLCanvasElement) => new Promise<void>((resolve) => {
     canvas.addEventListener("webglcontextrestored", () => resolve(), { once: true });
     (window as any).__contextExtension.restoreContext();

@@ -119,17 +119,9 @@
   "en": "Number of rounds",
   "de": "Anzahl der Runden"
  },
- "Ime i oznaka po želji. Za trening je dovoljan jedan igrač.": {
-  "en": "Choose a name and optional tag. One player is enough for practice.",
-  "de": "Name und Kürzel frei wählbar. Zum Trainieren reicht ein Spieler."
- },
  "Ime igrača": {
   "en": "Player name",
   "de": "Spielername"
- },
- "Oznaka igrača": {
-  "en": "Player tag",
-  "de": "Spielerkürzel"
  },
  "Ukloni igrača": {
   "en": "Remove player",
@@ -219,14 +211,6 @@
   "en": "Turn complete. Retrieve your darts, then continue.",
   "de": "Aufnahme beendet. Darts herausnehmen und weiterspielen."
  },
- "Unesi": {
-  "en": "Enter dart",
-  "de": "Dart eingeben:"
- },
- ". strelicu ·": {
-  "en": "·",
-  "de": "·"
- },
  "preostalo": {
   "en": "remaining",
   "de": "Rest"
@@ -267,13 +251,9 @@
   "en": "Player scores",
   "de": "Spielergebnisse"
  },
- "strelica": {
-  "en": "darts",
-  "de": "Darts"
- },
  "· na redu": {
-  "en": "· up next",
-  "de": "· am Zug"
+  "en": "· throwing",
+  "de": "· am Wurf"
  },
  "Cricket oznake, tablica se može pomicati vodoravno": {
   "en": "Cricket marks, table scrolls horizontally",
@@ -286,14 +266,6 @@
  "Cilj": {
   "en": "Target",
   "de": "Ziel"
- },
- "Igra trenutačno nije spremljena.": {
-  "en": "The game is not currently saved.",
-  "de": "Das Spiel ist derzeit nicht gespeichert."
- },
- "Automatski spremljeno na ovom uređaju.": {
-  "en": "Automatically saved on this device.",
-  "de": "Automatisch auf diesem Gerät gespeichert."
  },
  "Trenutni rezultat bit će zamijenjen. Želiš li nastaviti?": {
   "en": "The current score will be replaced. Do you want to continue?",
@@ -415,21 +387,13 @@
   "en": "Try again",
   "de": "Erneut versuchen"
  },
- "PSGZ kup A · 1. krug.": {
-  "en": "PSGZ Cup A · Round 1.",
-  "de": "PSGZ Pokal A · 1. Runde."
- },
  ". kolo.": {
   "en": ". round.",
   "de": ". Runde."
  },
- "bodova": {
-  "en": "points",
-  "de": "Punkte"
- },
  "Promašaj": {
-  "en": "Incorrect pick",
-  "de": "Falscher Tipp"
+  "en": "Miss",
+  "de": "Fehlwurf"
  },
  "4. liga · skupina B": {
   "en": "Division 4 · Group B",
@@ -2148,8 +2112,8 @@
   "de": "Alle {count} anzeigen"
  },
  "Podaci su s PSGZ-a, provjereni {date} Termini se mogu promijeniti.": {
-  "en": "Data from the PSGZ, checked on {date}. Dates may change.",
-  "de": "Daten vom PSGZ, geprüft am {date}. Termine können sich ändern."
+  "en": "Data from the PSGZ, checked on {date} Dates may change.",
+  "de": "Daten vom PSGZ, geprüft am {date} Termine können sich ändern."
  },
  "Službeni raspored i tablica": {
   "en": "Official schedule and table",
@@ -2247,10 +2211,6 @@
   "en": "Score",
   "de": "Spielstand"
  },
- "Možeš zatvoriti brojač i nastaviti kasnije.": {
-  "en": "You can close the scorer and carry on later.",
-  "de": "Du kannst den Zähler schließen und später weiterspielen."
- },
  "Nova igra?": {
   "en": "New game?",
   "de": "Neues Spiel?"
@@ -2314,5 +2274,53 @@
  "Neriješeno": {
   "en": "Draw",
   "de": "Unentschieden"
+ },
+ "Unesi {number}. strelicu": {
+  "en": "Enter dart {number}",
+  "de": "Dart {number} eingeben"
+ },
+ "Ime po želji. Za trening je dovoljan jedan igrač.": {
+  "en": "Any name will do. One player is enough for practice.",
+  "de": "Name frei wählbar. Zum Trainieren reicht ein Spieler."
+ },
+ "Igra traje dok je ova stranica otvorena.": {
+  "en": "The game lasts as long as this page stays open.",
+  "de": "Das Spiel läuft, solange diese Seite geöffnet ist."
+ },
+ "Automatski spremljeno na ovom uređaju. Možeš zatvoriti brojač i nastaviti kasnije.": {
+  "en": "Saved automatically on this device. You can close the scorer and carry on later.",
+  "de": "Automatisch auf diesem Gerät gespeichert. Du kannst den Zähler schließen und später weiterspielen."
+ },
+ "PSGZ kup A.": {
+  "en": "PSGZ Cup A.",
+  "de": "PSGZ-Pokal A."
+ },
+ "Od početnog rezultata do nule": {
+  "en": "From the starting score down to zero",
+  "de": "Vom Startwert bis auf null"
+ },
+ "Zatvori brojeve, skupljaj bodove": {
+  "en": "Close numbers, collect points",
+  "de": "Zahlen schließen, Punkte sammeln"
+ },
+ "Višak bodova ide suparnicima": {
+  "en": "Extra points go to your opponents",
+  "de": "Überzählige Punkte gehen an die Gegner"
+ },
+ "Samo zatvaranje brojeva": {
+  "en": "Closing numbers only",
+  "de": "Nur Zahlen schließen"
+ },
+ "Pobjeđuje najveći zbroj": {
+  "en": "Highest total wins",
+  "de": "Die höchste Summe gewinnt"
+ },
+ "Od 1 do 20, zatim bull": {
+  "en": "1 to 20, then bull",
+  "de": "Von 1 bis 20, dann Bull"
+ },
+ "U svakom krugu jedan broj": {
+  "en": "One number per round",
+  "de": "Eine Zahl pro Runde"
  }
 }

@@ -1,6 +1,7 @@
 import { useLanguage } from "../../i18n/Language";
 import { useEffect, useState } from 'react';
-import { club, oddsSnapshot as data, players } from '../../data/club';
+import { club, players } from '../../data/club';
+import { oddsSnapshot as data } from './snapshot';
 import Arrow from '../../components/Arrow';
 import { canReset, resetDaily, LEGACY_SAVE_KEY, normalizeName, play, quote, restore, SAVE_KEY, type Game, type Pick } from './engine';
 import './odds.css';

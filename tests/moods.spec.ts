@@ -13,7 +13,15 @@ test("all 180 descriptions are distinct, translated and fit on the narrowest and
     await page.setViewportSize({ width, height: 900 });
     const clipped = await page.locator(".mood-name").evaluate((element, names) => {
       const original = element.textContent;
-      const wide = names.filter((name) => { element.textContent = name; return element.scrollWidth > element.clientWidth + 1; });
+      const wide = names.filter((name) => { element.textContent = name; 
+        // One line box per word: a second one means that the word was broken to fit.
+        const node = element.firstChild!;
+        return [...name.matchAll(/\S+/g)].some(({ 0: word, index }) => {
+          const range = document.createRange();
+          range.setStart(node, index); range.setEnd(node, index + word.length);
+          return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size > (word.includes("-") ? 2 : 1);
+        });
+      });
       element.textContent = original;
       return wide;
     }, names);

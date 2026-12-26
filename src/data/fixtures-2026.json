@@ -12,7 +12,7 @@
       9,
       7
     ],
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "pepuycnd",
@@ -27,7 +27,7 @@
       4,
       12
     ],
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "sshhukuq",
@@ -42,7 +42,7 @@
       13,
       3
     ],
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "lfxviryk",
@@ -57,7 +57,7 @@
       4,
       12
     ],
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "ijotufns",
@@ -68,11 +68,14 @@
     "round": 5,
     "venueId": "hollywood",
     "source": "https://psgz.hr/event/ijotufns",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      14,
+      2
+    ],
+    "checked": "2026-12-26"
   },
   {
-    "id": "cup-a-2026",
+    "id": "tvenzbdm",
     "startsAt": "2026-10-11T10:00:00+02:00",
     "home": "A1 THRILLER",
     "away": "NORMAL",
@@ -80,20 +83,41 @@
     "round": 1,
     "venueId": "pivana",
     "source": "https://psgz.hr/event/mrwtxbao/bracket",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      3,
+      1
+    ],
+    "checked": "2026-12-26"
+  },
+  {
+    "id": "fxytrzaj",
+    "startsAt": "2026-10-11T11:55:00+02:00",
+    "home": "DARTS ANGELS",
+    "away": "NORMAL",
+    "kind": "cup",
+    "round": 2,
+    "venueId": "pivana",
+    "source": "https://psgz.hr/event/mrwtxbao/bracket",
+    "result": [
+      3,
+      0
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "ylqiwagm",
-    "startsAt": "2026-10-30T19:00:00+01:00",
+    "startsAt": "2026-11-02T19:00:00+01:00",
     "home": "NORMAL",
     "away": "MOZART DIAMANTI",
     "kind": "league",
     "round": 7,
     "venueId": "quattro",
     "source": "https://psgz.hr/event/ylqiwagm",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      3,
+      13
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "xgjjijwm",
@@ -104,8 +128,11 @@
     "round": 8,
     "venueId": "degusto",
     "source": "https://psgz.hr/event/xgjjijwm",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      9,
+      8
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "sujvmldw",
@@ -116,8 +143,11 @@
     "round": 9,
     "venueId": "quattro",
     "source": "https://psgz.hr/event/sujvmldw",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      7,
+      9
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "hgswlsez",
@@ -128,8 +158,11 @@
     "round": 10,
     "venueId": "exterium",
     "source": "https://psgz.hr/event/hgswlsez",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      12,
+      4
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "kqzcxvqs",
@@ -140,8 +173,11 @@
     "round": 11,
     "venueId": "quattro",
     "source": "https://psgz.hr/event/kqzcxvqs",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      4,
+      12
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "uazauxvk",
@@ -152,8 +188,11 @@
     "round": 12,
     "venueId": "quattro",
     "source": "https://psgz.hr/event/uazauxvk",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      4,
+      12
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "sfeuffca",
@@ -164,8 +203,11 @@
     "round": 13,
     "venueId": "zapad",
     "source": "https://psgz.hr/event/sfeuffca",
-    "result": null,
-    "checked": "2026-10-07"
+    "result": [
+      12,
+      4
+    ],
+    "checked": "2026-12-26"
   },
   {
     "id": "sxsqhfyb",
@@ -177,7 +219,7 @@
     "venueId": "quattro",
     "source": "https://psgz.hr/event/sxsqhfyb",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "gjxtnmhg",
@@ -189,7 +231,7 @@
     "venueId": "vrapce",
     "source": "https://psgz.hr/event/gjxtnmhg",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "yyhbitkp",
@@ -201,7 +243,7 @@
     "venueId": "quattro",
     "source": "https://psgz.hr/event/yyhbitkp",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "enahsvtu",
@@ -213,7 +255,7 @@
     "venueId": "mozart",
     "source": "https://psgz.hr/event/enahsvtu",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "cueftkil",
@@ -225,7 +267,7 @@
     "venueId": "quattro",
     "source": "https://psgz.hr/event/cueftkil",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "zkhsykyx",
@@ -237,7 +279,7 @@
     "venueId": "black-m",
     "source": "https://psgz.hr/event/zkhsykyx",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "akyoyblz",
@@ -249,7 +291,7 @@
     "venueId": "quattro",
     "source": "https://psgz.hr/event/akyoyblz",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   },
   {
     "id": "shweeipr",
@@ -261,6 +303,6 @@
     "venueId": "bulldog",
     "source": "https://psgz.hr/event/shweeipr",
     "result": null,
-    "checked": "2026-10-07"
+    "checked": "2026-12-26"
   }
 ]

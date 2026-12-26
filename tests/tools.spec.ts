@@ -11,7 +11,7 @@ test('scorer and map open inside the page and an active game survives',async({pa
  await page.locator('.header-nav a[href="#brojac"]').click();await expect(page.locator('.current-total strong')).toHaveText('481');
  await expect.poll(()=>page.locator('#brojac').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(60);
  await page.getByRole('button',{name:'Zatvori brojač'}).click();await expect(page.locator('.counter')).toHaveCount(0);await expect(page).not.toHaveURL(/#brojac/);
- await page.getByRole('link',{name:'Otvori brojač'}).click();await page.getByRole('button',{name:'Nastavi igru'}).click();await expect(page.locator('.current-total strong')).toHaveText('481');
+ await page.getByRole('link',{name:'Otvori brojač'}).click();await expect(page.locator('.current-total strong')).toHaveText('481');
  expect(await page.evaluate(()=>performance.timeOrigin)).toBe(origin);
 });
 test('the board adds up three darts and starts over with the fourth',async({page})=>{
@@ -39,4 +39,19 @@ test('mobile menu opens the scorer in place and closing returns to its introduct
  await page.getByRole('button',{name:'Izbornik'}).click();await page.getByRole('dialog').getByRole('link',{name:'Brojač'}).click();
  await expect(page.locator('.counter-heading h2')).toBeInViewport();
  await page.getByRole('button',{name:'Zatvori brojač'}).click();await expect(page.locator('.scorer-intro')).toBeInViewport();
+});
+
+for(const [hash,link,panel] of [['#karta','Otvori kartu','.venue-map'],['#brojac','Otvori brojač','.counter']])test(`the browser's Back closes ${hash} and the title follows`,async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.route('https://tiles.openfreemap.org/**',r=>r.abort());
+ await page.goto('/');const title=await page.title();
+ await page.getByRole('link',{name:link}).click();await expect(page.locator(panel)).toBeVisible();
+ if(hash==='#brojac')await expect(page).toHaveTitle('Brojač pikada | PK Normal');
+ await page.goBack();await expect(page.locator(panel)).toHaveCount(0);await expect(page).toHaveTitle(title);
+ await expect(page.getByRole('link',{name:link})).toBeInViewport();
+ await page.goForward();await expect(page.locator(panel)).toBeVisible();
+ await page.getByRole('button',{name:/^Zatvori/}).first().click();await expect(page.locator(panel)).toHaveCount(0);await expect(page).toHaveTitle(title);
+ // Leaving through the menu lands on the chosen section, not where it was before the panel folded.
+ await page.getByRole('link',{name:link}).click();await expect(page.locator(panel)).toBeVisible();
+ await page.locator('.header-nav a[href="#kontakt"]').click();await expect(page.locator(panel)).toHaveCount(0);
+ await expect(page.locator('#kontakt')).toBeInViewport();
 });

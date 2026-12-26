@@ -1,5 +1,5 @@
 .counter { background: var(--color-bg); }
-.counter-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.counter-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 36px; }
 .counter-heading h2 { font-size: var(--text-title); }
 .counter:has(.match-grid) .counter-heading { margin-bottom: 12px; }
 .counter:has(.match-grid) .counter-heading h2 { font-size: var(--text-row); }
@@ -35,9 +35,8 @@
 .counter-rules p { margin: 0 0 16px; line-height: 1.7; max-width: 65ch; }
 .counter-muted { color: var(--color-muted); font-size: 14px; line-height: 1.6; margin-top: 16px; }
 .player-edit-list { margin-top: 24px; }
-.player-edit { display: grid; grid-template-columns: 24px minmax(0,1fr) 58px 44px; align-items: center; gap: 8px; margin-bottom: 12px; }
+.player-edit { display: grid; grid-template-columns: 24px minmax(0,1fr) 44px; align-items: center; gap: 8px; margin-bottom: 12px; }
 .counter-player-number { color: var(--color-muted); font-size: 14px; }
-.tag-input input { text-align: center; padding: 8px 4px; text-transform: uppercase; font-size: 14px; }
 .remove-player { font-size: 26px; min-height: 48px; }
 .add-player { width: 100%; border-block: 1px solid #41413a; text-align: left; min-height: 56px; margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
 .add-player small { color: var(--color-muted); font-size: 14px; }
@@ -129,7 +128,7 @@
   .counter:has(.match-grid) .counter-main { padding-top: 14px; }
   .mode-option { padding-left: 14px; }
   .mode-option small { font-size: 14px; }
-  .player-edit { grid-template-columns: 20px minmax(0, 1fr) 50px 44px; gap: 6px; }
+  .player-edit { grid-template-columns: 20px minmax(0, 1fr) 44px; gap: 6px; }
   .player-edit input { padding-inline: 8px; }
   .order-list li { grid-template-columns: 22px 1fr 44px 44px; gap: 6px; }
   .order-list button { width: 44px; }

@@ -39,10 +39,12 @@
   .next-match .button { grid-column: 2; grid-row: 2; }
 }
 @media (max-width: 699px) {
-  .hero { min-height: 600px; max-height: 860px; }
+  .hero { height: auto; min-height: min(calc(100svh - var(--header)), 860px); max-height: none; }
+  /* Everything scales with the stage, so on short phones the board still clears the name and the text. */
+  .hero-stage { min-height: 460px; }
   .hero h1 { font-size: 31.8vw; top: 8px; }
-  .scene-frame { height: 820px; top: 44%; }
-  .hero-lead { bottom: 20px; max-width: 24ch; font-size: 1.125rem; }
+  .scene-frame { height: min(151%, 195vw); top: 42%; }
+  .hero-lead { right: var(--gutter); bottom: 16px; max-width: none; font-size: 1.125rem; }
   .next-match { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 16px 20px; }
   .next-when, .next-teams, .next-where, .next-match .button { grid-column: 1; grid-row: auto; text-align: left; }
   .next-match .button { margin-top: 4px; }

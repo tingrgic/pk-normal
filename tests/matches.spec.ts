@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { fixtures, venues, ground, isAhead, localTime, nextFixture, venueFor } from '../src/data/atlas';
+import { atlasMeta, fixtures, venues, ground, isAhead, localTime, nextFixture, venueFor } from '../src/data/atlas';
 import addresses from '../src/data/club-addresses.json' with { type: 'json' };
 import { calendarText } from '../src/atlas/calendar';
 
 test('verified fixture integrity and timezone-correct, folded calendar export',()=>{
- expect(fixtures).toHaveLength(21);
+ expect(fixtures).toHaveLength(22);
  expect(new Set(fixtures.map(f=>f.id)).size).toBe(fixtures.length);
  expect(fixtures.filter(f=>f.kind==='league')).toHaveLength(20);
- expect(fixtures.filter(f=>f.kind==='cup')).toHaveLength(1);
+ expect(fixtures.filter(f=>f.kind==='cup')).toHaveLength(2);
  for(const f of fixtures){expect(/^202[67]-/.test(f.startsAt)).toBe(true);expect([f.home,f.away]).toContain('NORMAL');expect(f.source.startsWith('https://psgz.hr/')).toBe(true);if(f.venueId)expect(venueFor(f)).toBeDefined();}
  expect(fixtures.filter(f=>!f.venueId)).toEqual([]);
  expect(ground(fixtures.find(f=>f.kind==='cup')!)).toBe('neutral');
@@ -17,15 +17,16 @@ test('verified fixture integrity and timezone-correct, folded calendar export',(
  expect(calendar).toContain('DTSTART:20260918T170000Z');
  expect(calendar).toContain('DTSTART:20261106T180000Z');
  expect(calendar).toContain('DTSTART:20261011T080000Z');
- expect(calendar.match(/BEGIN:VEVENT/g)).toHaveLength(21);
+ expect(calendar.match(/BEGIN:VEVENT/g)).toHaveLength(22);
  expect(calendar).not.toContain('DTEND:');
  for(const line of calendar.split('\r\n'))expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
  for(const v of venues){expect(v.coordinates[0]).toBeGreaterThan(15.8);expect(v.coordinates[0]).toBeLessThan(16.2);expect(v.coordinates[1]).toBeGreaterThan(45.7);expect(v.coordinates[1]).toBeLessThan(45.9);}
 });
 
 test('every opponent has dated federation evidence and home fixtures use the host ground', () => {
- const opponents = new Set(fixtures.map(f => f.home === 'NORMAL' ? f.away : f.home));
- expect(opponents.size).toBe(11);
+ // A cup opponent met on neutral ground needs no address of its own; every league host does.
+ const opponents = new Set(fixtures.filter(f => f.kind === 'league').map(f => f.home === 'NORMAL' ? f.away : f.home));
+ expect(opponents.size).toBe(10);
  for (const name of opponents) {
   const record = addresses.find(a => a.name === name);
   expect(record, name).toBeDefined();
@@ -41,7 +42,11 @@ test('every opponent has dated federation evidence and home fixtures use the hos
    expect(venue?.checked).toBe(host.checked);
   } else expect(venue).toBeUndefined();
  }
- expect(venueFor(fixtures.find(f => f.kind === 'cup')!)?.id).toBe('pivana');
+ for (const cup of fixtures.filter(f => f.kind === 'cup')) expect(venueFor(cup)?.id).toBe('pivana');
+});
+
+test('every match played before the check date carries its official score, and no later one does', () => {
+ for (const f of fixtures) expect(Boolean(f.result), f.home + ' - ' + f.away).toBe(f.startsAt.slice(0, 10) < atlasMeta.checked);
 });
 
 const at = (iso: string) => ({ time: new Date(iso) });

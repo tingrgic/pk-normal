@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/metadata.mjs && node scripts/check-budgets.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "build:hidden": "SHOW_SHOP=1 SHOW_DUELS=1 OUT_DIR=dist-hidden pnpm build",
-    "test": "playwright test"
+    "test": "pnpm build && pnpm build:hidden && playwright test"
   },
   "dependencies": {
     "gsap": "^3.14.2",

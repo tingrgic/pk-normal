@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { newGame, play, quote, restore, SAVE_KEY } from '../../src/hidden/odds/engine';
-import { oddsSnapshot } from '../../src/data/club';
+import { oddsSnapshot } from '../../src/hidden/odds/snapshot';
 const neutral = {duelsWon:0,duelsLost:0,legsWon:0,legsLost:0};
 const good = {wins:4,losses:0,legsWon:8,legsLost:0};
 const poor = {wins:0,losses:4,legsWon:0,legsLost:8};

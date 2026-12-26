@@ -51,6 +51,8 @@ export default function Hero() {
   const [phase, setPhase] = useState<CinemaPhase>("loading");
   const [reduced, setReduced] = useState(false);
   const [still, setStill] = useState(false);
+  // No WebGL here, or its context was lost: the still image is final and there is nothing to replay.
+  const [broken, setBroken] = useState(false);
   // Direct visits to a tool start without the scene; "replay" asks for it later.
   const [requested, setRequested] = useState(false);
 
@@ -65,6 +67,7 @@ export default function Hero() {
     let cancelled = false;
     let generation = 0;
     const fail = () => {
+      setBroken(true);
       setStill(true);
       setPhase("fallback");
     };
@@ -72,6 +75,7 @@ export default function Hero() {
       const current = ++generation;
       cinema.current?.dispose();
       cinema.current = null;
+      setBroken(false);
       setReduced(media.matches);
       if (media.matches) {
         setStill(true);
@@ -89,6 +93,7 @@ export default function Hero() {
             if (!live()) return;
             setPhase(next);
             setStill(next === "fallback");
+            if (cinema.current?.failed) setBroken(true);
           }, () => {});
           if (skipRequested.current) cinema.current.skip();
         })
@@ -140,7 +145,7 @@ export default function Hero() {
         </div>
         <div className="hero-lead">
           <p>{t("Pikado klub iz Zagreba. Domaće utakmice igramo petkom u 19 sati u CB Quattro u Sesvetama.")}</p>
-          {!reduced && (
+          {!reduced && !broken && (
             <button className="throw-again" data-feel="press" onClick={toggleThrow}>
               {settled ? t("Ponovi bacanje") : t("Preskoči uvod")}
             </button>

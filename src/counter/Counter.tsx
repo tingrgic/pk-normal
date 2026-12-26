@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n/Language";
+import { counted } from "../i18n/translate";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Arrow from "../components/Arrow";
 import { shut } from "../lib/feel/presence";
@@ -12,17 +13,32 @@ const defaultConfig: Config = {
   mode: "x01", start: 501, entry: "open", out: "double", rounds: 8,
   players: [{ id: "p1", name: "Igrač 1", tag: "", generatedName: true }, { id: "p2", name: "Igrač 2", tag: "", generatedName: true }],
 };
-const initials = (p: Player) => p.tag || p.name.trim().split(/\s+/).map(s => s[0]).join("").slice(0, 2).toLocaleUpperCase("hr");
 const modeName = (c: Config) => c.mode === "x01" ? String(c.start) : MODES.find(m => m.id === c.mode)!.name;
-function readSaved() { try { return parseSession(localStorage.getItem(SAVE_KEY)); } catch { return null; } }
+// For this visit only: the setup in progress, and the game itself where storage is blocked.
+const visit: { config?: Config; session?: Session | null } = {};
+function readSaved() {
+  if (visit.session !== undefined) return visit.session;
+  try { return parseSession(localStorage.getItem(SAVE_KEY)); } catch { return null; }
+}
+/** The lowest "Igrač N" nobody at the table has. */
+function nextNumber(players: Player[]) {
+  const taken = new Set(players.filter(p => p.generatedName).map(p => Number(p.name.split(" ").at(-1))));
+  let number = 1;
+  while (taken.has(number)) number++;
+  return number;
+}
 
 export default function Counter({ onClose }: { onClose: () => void }) {
-  const { t } = useLanguage();
+  const { t, language, locale } = useLanguage();
   const playerName = (p: Player) => p.generatedName ? t("Igrač") + " " + p.name.split(" ").at(-1) : p.name;
 
   const [session, setSession] = useState<Session | null>(readSaved);
-  const [resume, setResume] = useState(() => !!readSaved());
-  const [config, setConfig] = useState<Config>(() => readSaved()?.config || defaultConfig);
+  const [resume, setResume] = useState(() => {
+    // Coming back from the map or the menu goes straight on; a new visit asks first.
+    const saved = readSaved();
+    return !!saved && (visit.session === undefined || replay(saved).winners.length > 0);
+  });
+  const [config, setConfig] = useState<Config>(() => readSaved()?.config || visit.config || defaultConfig);
   const [step, setStep] = useState<"setup" | "order">("setup");
   const [order, setOrder] = useState<"bull" | "random" | "list">("bull");
   const [ordered, setOrdered] = useState<Player[]>([]);
@@ -30,18 +46,41 @@ export default function Counter({ onClose }: { onClose: () => void }) {
   const [storageError, setStorageError] = useState(false);
   const confirm = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const pad = useRef<HTMLDivElement>(null);
+  const handover = useRef<HTMLButtonElement>(null);
   const stats = useMemo(() => session ? statistics(session) : [], [session]);
   const game = useMemo(() => session ? replay(session) : null, [session]);
 
+  useEffect(() => { visit.config = config; }, [config]);
+  // The third dart disables the pad and the handover button disables itself, which would drop
+  // keyboard focus on the page body. Hand it to the control that comes next.
+  const waiting = !!game?.turnOver && !game.winners.length;
+  const waited = useRef(waiting);
   useEffect(() => {
+    if (waited.current === waiting) return;
+    waited.current = waiting;
+    const lost = !document.activeElement || document.activeElement === document.body || document.activeElement.matches(":disabled, :disabled *");
+    if (!lost || resume) return;
+    if (waiting) handover.current?.focus({ preventScroll: true });
+    else pad.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [waiting, resume]);
+  /** A new step starts at the top, for the eyes and for the keyboard. */
+  function toTop() {
+    requestAnimationFrame(() => {
+      heading.current?.scrollIntoView({ block: "start" });
+      heading.current?.focus({ preventScroll: true });
+    });
+  }
+  useEffect(() => {
+    visit.session = session;
     if (!session) return;
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(session)); setStorageError(false); }
     catch { setStorageError(true); }
   }, [session]);
   function begin(players = ordered) {
-    const clean = players.map(p => ({ ...p, name: p.name.trim(), tag: p.tag.trim().toLocaleUpperCase("hr") }));
+    const clean = players.map(p => ({ ...p, name: p.name.trim(), tag: "" }));
     setSession({ version: 1, config: { ...config, players: clean }, actions: [] });
-    setResume(false); setMultiplier(1); heading.current?.scrollIntoView({block: "start"});
+    setResume(false); setMultiplier(1); toTop();
   }
   function updatePlayer(id: string, change: Partial<Player>) {
     setConfig(c => ({ ...c, players: c.players.map(p => p.id === id ? { ...p, ...change } : p) }));
@@ -60,11 +99,13 @@ export default function Counter({ onClose }: { onClose: () => void }) {
     setSession({ ...session, actions: [...session.actions, action] });
     setMultiplier(1);
   }
-  function newGame() {
+  async function newGame() {
     if (session) setConfig(session.config);
     setSession(null); setResume(false); setStep("setup"); setMultiplier(1);
     try { localStorage.removeItem(SAVE_KEY); } catch { setStorageError(true); }
-    confirm.current && void shut(confirm.current); heading.current?.scrollIntoView({block: "start"}); heading.current?.focus();
+    // Until the dialog has left, the page under it cannot take focus.
+    if (confirm.current) await shut(confirm.current);
+    toTop();
   }
   // One player, or an order the group already agreed on, needs no extra step.
   const needsOrder = config.players.length > 1 && order !== "list";
@@ -92,13 +133,13 @@ export default function Counter({ onClose }: { onClose: () => void }) {
         <h2 id="resume-title">{t("Imaš započetu igru")}</h2>
         <p>{t(modeName(session.config))} · {session.config.players.map(p => playerName(p)).join(", ")}</p>
         <p>{game.winners.length ? t("Završena igra") : t("Krug ") + game.round + t(" · Na redu: ") + playerName(game.players[game.active])}</p>
-        <div className="counter-actions"><button data-feel="press" className="counter-primary" onClick={() => { setResume(false); heading.current?.scrollIntoView({block: "start"}); }}>{t("Nastavi igru")}</button><button data-feel="press" className="counter-secondary" onClick={() => confirm.current?.showModal()}>{t("Nova igra")}</button></div>
+        <div className="counter-actions"><button data-feel="press" className="counter-primary" onClick={() => { setResume(false); toTop(); }}>{t("Nastavi igru")}</button><button data-feel="press" className="counter-secondary" onClick={() => confirm.current?.showModal()}>{t("Nova igra")}</button></div>
       </section> : !playing ? <>
         {step === "setup" ? <form onSubmit={e => {
           e.preventDefault();
           setOrdered(order === "random" ? shuffled(config.players) : [...config.players]);
           if (!needsOrder) { begin(config.players); return; }
-          setStep("order"); heading.current?.scrollIntoView({block: "start"});
+          setStep("order"); toTop();
         }}>
           <div className="counter-setup-grid">
             <section className="setup-mode">
@@ -117,14 +158,13 @@ export default function Counter({ onClose }: { onClose: () => void }) {
             </section>
             <section className="setup-players">
               <h2 className="counter-section-title">{t("Igrači")}<small>{config.players.length} / 10</small></h2>
-              <p className="counter-muted">{t("Ime i oznaka po želji. Za trening je dovoljan jedan igrač.")}</p>
+              <p className="counter-muted">{t("Ime po želji. Za trening je dovoljan jedan igrač.")}</p>
               <div className="player-edit-list">{config.players.map((p, i) => <div className="player-edit" key={p.id}>
                 <span className="counter-player-number">{(i + 1) + "."}</span>
                 <label><span className="sr-only">{t("Ime igrača ")}{i + 1}</span><input required maxLength={24} pattern=".*\S.*" value={playerName(p)} onChange={e => updatePlayer(p.id, { name: e.target.value, generatedName: false })} autoComplete="off" /></label>
-                <label className="tag-input"><span className="sr-only">{t("Oznaka igrača ")}{i + 1}</span><input maxLength={3} value={p.tag} placeholder={initials({...p,name:playerName(p)})} onChange={e => updatePlayer(p.id, { tag: e.target.value })} autoComplete="off" /></label>
                 <button type="button" className="remove-player" aria-label={t("Ukloni igrača ") + (i + 1)} disabled={config.players.length === 1} onClick={() => setConfig(c => ({ ...c, players: c.players.filter(q => q.id !== p.id) }))}>×</button>
               </div>)}</div>
-              <button data-feel="press" type="button" className="add-player" disabled={config.players.length === 10} onClick={() => setConfig(c => ({ ...c, players: [...c.players, { id: "p" + Date.now(), name: "Igrač " + (c.players.length + 1), tag: "", generatedName: true }] }))}>{t("+ Dodaj igrača ")}<small>{config.players.length === 10 ? t("Popis je pun") : t("Do 10 igrača")}</small></button>
+              <button data-feel="press" type="button" className="add-player" disabled={config.players.length === 10} onClick={() => setConfig(c => ({ ...c, players: [...c.players, { id: "p" + Date.now(), name: "Igrač " + nextNumber(c.players), tag: "", generatedName: true }] }))}>{t("+ Dodaj igrača ")}<small>{config.players.length === 10 ? t("Popis je pun") : t("Do 10 igrača")}</small></button>
               {config.players.length > 1 && <label className="order-label">{t("Tko prvi baca?")}<select value={order} onChange={e => setOrder(e.target.value as typeof order)}><option value="bull">{t("Najbliži bullu")}</option><option value="random">{t("Nasumični redoslijed")}</option><option value="list">{t("Redoslijed s popisa")}</option></select></label>}
               <button data-feel="press" className="counter-primary setup-submit" type="submit">{needsOrder ? t("Dogovori redoslijed") : t("Počni igru")}</button>
             </section>
@@ -133,7 +173,7 @@ export default function Counter({ onClose }: { onClose: () => void }) {
           <h2>{order === "bull" ? t("Tko je najbliže bullu?") : order === "random" ? t("Izvučeni redoslijed") : t("Redoslijed")}</h2>
           <p>{order === "bull" ? t("Svatko baca jednu strelicu prema bullu. Strelicama uz imena složite poredak od najbližeg prema najdaljem. Izjednačeni igrači bacaju ponovno.") : t("Prvi na popisu prvi baca. Redoslijed možete prilagoditi prije početka.")}</p>
           <ol className="order-list">{ordered.map((p, i) => <li key={p.id}><span className="counter-small">{(i + 1) + "."}</span><strong>{playerName(p)}</strong><button disabled={i === 0} onClick={() => move(i, -1)} aria-label={t("Pomakni {name} gore", {name:playerName(p)})}><Arrow direction="up" /></button><button disabled={i === ordered.length - 1} onClick={() => move(i, 1)} aria-label={t("Pomakni {name} dolje", {name:playerName(p)})}><Arrow direction="down" /></button></li>)}</ol>
-          <div className="counter-actions"><button data-feel="press" className="counter-primary" onClick={() => begin()}>{t("Počni igru")}</button>{order === "random" && <button data-feel="press" className="counter-secondary" onClick={() => setOrdered(shuffled(ordered))}>{t("Ponovno izvuci")}</button>}<button data-feel="press" className="counter-secondary" onClick={() => setStep("setup")}>{t("Uredi postavke")}</button></div>
+          <div className="counter-actions"><button data-feel="press" className="counter-primary" onClick={() => begin()}>{t("Počni igru")}</button>{order === "random" && <button data-feel="press" className="counter-secondary" onClick={() => setOrdered(shuffled(ordered))}>{t("Ponovno izvuci")}</button>}<button data-feel="press" className="counter-secondary" onClick={() => { setStep("setup"); toTop(); }}>{t("Uredi postavke")}</button></div>
         </section>}
         <p className="counter-footnote">{t("Bez prijave. Igra se sprema samo u ovom pregledniku. Nazive i rezultate ne šaljemo na poslužitelj.")}</p>
       </> : <>
@@ -151,15 +191,15 @@ export default function Counter({ onClose }: { onClose: () => void }) {
               {session.config.mode === "x01" && !current!.opened && <p className="round-target">{t("Za početak pogodi double.")}</p>}
             </div>}
             <div className="dart-slots" aria-label={t("Strelice u ovom potezu")}>{[0, 1, 2].map(i => <div key={i} className={game.hits[i] ? "filled" : ""}><small>{i + 1}.</small><span>{game.hits[i] ? t(hitLabel(game.hits[i])) : "—"}</span></div>)}</div>
-            <p className="throw-status" role="status" aria-live="polite">{t(game.notice) || (game.turnOver ? t("Potez završen. Izvadite strelice pa nastavite.") : t("Unesi ") + (game.hits.length + 1) + t(". strelicu · ") + playerName(current!) + (session.config.mode === "x01" ? " · " + current!.score + t(" preostalo") : ""))}</p>
+            <p className="throw-status" role="status" aria-live="polite">{t(game.notice) || (game.turnOver ? t("Potez završen. Izvadite strelice pa nastavite.") : t("Unesi {number}. strelicu", { number: game.hits.length + 1 }) + " · " + playerName(current!) + (session.config.mode === "x01" ? " · " + current!.score + t(" preostalo") : ""))}</p>
             {!game.winners.length && <>
               {isCricket(session.config.mode) && <div className="current-marks" role="group" aria-label={t("Cricket oznake: ") + playerName(current!)}>{TARGETS.map((n, i) => <div key={n} role="img" className={current!.marks[i] === 3 ? "closed" : ""} aria-label={(n === 25 ? "Bull" : n) + ": " + current!.marks[i] + t(" od 3 oznake")}><small aria-hidden="true">{n === 25 ? "BULL" : n}</small><strong aria-hidden="true">{["—", "/", "×", "⊗"][current!.marks[i]]}</strong></div>)}</div>}
               <fieldset className="score-pad" disabled={game.turnOver}><legend className="sr-only">{t("Pogođeno polje")}</legend>
                 <div className="multipliers">{([1, 2, 3] as const).map(m => <button key={m} data-feel="press" type="button" aria-pressed={multiplier === m} onClick={() => setMultiplier(m)}>{["", "Single ×1", "Double ×2", "Triple ×3"][m]}</button>)}</div>
-                <div className={"number-pad " + (isCricket(session.config.mode) ? "cricket-pad" : "")}>{(isCricket(session.config.mode) ? TARGETS.slice(0, 6) : Array.from({ length: 20 }, (_, i) => 20 - i)).map(n => <button key={n} data-feel="press" type="button" onClick={() => hit(n)} aria-label={t(hitLabel({ number: n, multiplier }))}>{n}</button>)}</div>
+                <div ref={pad} className={"number-pad " + (isCricket(session.config.mode) ? "cricket-pad" : "")}>{(isCricket(session.config.mode) ? TARGETS.slice(0, 6) : Array.from({ length: 20 }, (_, i) => 20 - i)).map(n => <button key={n} data-feel="press" type="button" onClick={() => hit(n)} aria-label={t(hitLabel({ number: n, multiplier }))}>{n}</button>)}</div>
                 <div className="bull-pad"><button type="button" data-feel="press" onClick={() => hit(25, 1)}>25 <small>BULL</small></button><button type="button" data-feel="press" onClick={() => hit(25, 2)}>50 <small>BULL</small></button><button type="button" data-feel="press" onClick={() => hit(0, 1)}>0 <small>{t("Promašaj")}</small></button></div>
               </fieldset>
-              <button data-feel="press" className="counter-primary next-player" disabled={!game.turnOver} onClick={() => { setSession({ ...session, actions: [...session.actions, { type: "next" }] }); setMultiplier(1); }}>
+              <button ref={handover} data-feel="press" className="counter-primary next-player" disabled={!game.turnOver} onClick={() => { setSession({ ...session, actions: [...session.actions, { type: "next" }] }); setMultiplier(1); }}>
                 {game.turnOver && game.active === game.players.length - 1 && ["countup", "shanghai"].includes(session.config.mode) && game.round === session.config.rounds ? t("Prikaži rezultat") : t("Sljedeći: ") + playerName(game.players[(game.active + 1) % game.players.length])}
               </button>
             </>}
@@ -169,11 +209,11 @@ export default function Counter({ onClose }: { onClose: () => void }) {
           <aside className="match-scoreboard" aria-label={t("Rezultati igrača")}>
             <h2 className="counter-section-title">{t("Rezultat")}</h2>
             <ol className="score-list">{game.players.map((p, i) => <li key={p.id} className={i === game.active ? "active" : ""} aria-current={i === game.active ? "true" : undefined}>
-              <span className="score-name">{playerName(p)}<small>{p.darts}{t(" strelica ")} · AVG {stats[i]?.average.toFixed(2)} {i === game.active && !game.winners.length ? t("· na redu") : ""}</small></span><strong>{session.config.mode === "clock" ? p.target > 20 ? p.target === 21 ? "BULL" : "✓" : p.target : p.score}</strong>
+              <span className="score-name">{playerName(p)}<small>{counted(p.darts, "dart", language)} · AVG {(stats[i]?.average ?? 0).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {i === game.active && !game.winners.length ? t("· na redu") : ""}</small></span><strong>{session.config.mode === "clock" ? p.target > 20 ? p.target === 21 ? "BULL" : "✓" : p.target : p.score}</strong>
             </li>)}</ol>
             {isCricket(session.config.mode) && <div className="cricket-table-wrap" role="region" aria-label={t("Cricket oznake, tablica se može pomicati vodoravno")} tabIndex={0}><table className="cricket-table"><caption>{t("Polja / tri oznake zatvaraju broj")}</caption><thead><tr><th scope="col">{t("Cilj")}</th>{game.players.map(p => <th key={p.id} scope="col">{playerName(p)}</th>)}</tr></thead><tbody>{TARGETS.map((n, j) => <tr key={n}><th scope="row">{n === 25 ? "BULL" : n}</th>{game.players.map(p => <td key={p.id} className={p.marks[j] === 3 ? "closed" : ""} aria-label={p.marks[j] + t(" od 3 oznake")}><span aria-hidden="true">{["—", "/", "×", "⊗"][p.marks[j]]}</span></td>)}</tr>)}</tbody></table></div>}
 
-            <p className="counter-footnote">{storageError ? t("Igra trenutačno nije spremljena.") : t("Automatski spremljeno na ovom uređaju.")}{t(" Možeš zatvoriti brojač i nastaviti kasnije.")}</p>
+            <p className="counter-footnote">{storageError ? t("Igra traje dok je ova stranica otvorena.") : t("Automatski spremljeno na ovom uređaju. Možeš zatvoriti brojač i nastaviti kasnije.")}</p>
           </aside>
         </div>
         <VisitTable session={session} stats={stats} playerName={playerName} />

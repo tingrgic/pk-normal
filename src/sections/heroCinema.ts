@@ -1,7 +1,8 @@
 let modulePromise: Promise<typeof import("../three/scene")> | undefined;
 
+const tools = ["#brojac", "#karta", ...(__SHOW_DUELS__ ? ["#dvoboji"] : []), ...(__SHOW_SHOP__ ? ["#shop"] : [])];
 export function isClubPage() {
-  return !["#brojac", "#karta", "#dvoboji", "#shop"].includes(location.hash);
+  return !tools.includes(location.hash);
 }
 
 export function loadCinema() {

@@ -21,9 +21,8 @@ try {
  if(data.teams.length!==11 || !data.players.length || data.players.some(p=>p.played!==p.wins+p.losses)) throw new Error('Snapshot structure changed; inspect source');
  const checked = new Date().toISOString();
  const snapshot = {source,api,checked,season:'2026/27',competition:'4. liga · skupina B',...data};
- const path = 'src/data/club.ts';
- const content = fs.readFileSync(path,'utf8').split('// Official league snapshot for the odds simulator.')[0];
- fs.writeFileSync(path,content+'// Official league snapshot for the odds simulator. Derived odds are not official.\nexport const oddsSnapshot = '+JSON.stringify(snapshot,null,2)+';\n');
+ const path = 'src/hidden/odds/snapshot.ts';
+ fs.writeFileSync(path,'// Official league snapshot for the odds simulator. Derived odds are not official.\nexport const oddsSnapshot = '+JSON.stringify(snapshot,null,2)+';\n');
  fs.mkdirSync('docs/qa',{recursive:true});
  fs.writeFileSync('docs/qa/odds-source.json',JSON.stringify(snapshot,null,2));
  console.log(`${data.teams.length} teams, ${data.players.length} players; ${checked}`);

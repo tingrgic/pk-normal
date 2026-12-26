@@ -7,6 +7,8 @@ import { createDart } from "./dart";
 export type CinemaPhase = "loading" | "side" | "orbit" | "follow" | "impact" | "complete" | "fallback";
 
 export type Cinema = {
+  /** The graphics context is gone; only the still image is left. */
+  readonly failed: boolean;
   replay: () => void;
   skip: () => void;
   dispose: () => void;
@@ -270,10 +272,12 @@ export function createCinema(
   resize();
 
   return {
+    get failed() { return failed; },
     replay,
     skip() {
       timeline?.kill();
-      if (!ready) {
+      if (failed) onPhase("fallback");
+      else if (!ready) {
         pendingSkip = true;
         onPhase("fallback");
         onFinish();

@@ -17,7 +17,7 @@ const HiddenTools = __SHOW_SHOP__ || __SHOW_DUELS__ ? lazy(() => import("./hidde
 
 export default function App() {
   const { t } = useLanguage();
-  const year = new Date(useNow()).getFullYear();
+  const year = new Intl.DateTimeFormat("en", { timeZone: "Europe/Zagreb", year: "numeric" }).format(useNow());
   return (
     <>
       <Navigation />

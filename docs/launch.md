@@ -4,8 +4,8 @@ Sve je pripremljeno za GitHub Pages: push na `main` gradi i objavljuje stranicu.
 
 ## 1. Prije objave
 
-- [ ] Osvježiti raspored i rezultate (`docs/atlas.md`) i datum provjere.
-- [ ] `pnpm install --frozen-lockfile && pnpm build && pnpm build:hidden && pnpm test`
+- [ ] Osvježiti raspored i rezultate: `node scripts/update-fixtures.mjs`, pa pregledati razlike (`docs/atlas.md`).
+- [ ] `pnpm install --frozen-lockfile && pnpm test`
 - [ ] Pregledati `pnpm preview` na mobitelu i računalu.
 
 ## 2. Domena
@@ -15,8 +15,9 @@ Sve je pripremljeno za GitHub Pages: push na `main` gradi i objavljuje stranicu.
    (<https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>):
    `CNAME` za `www` na `tingrgic.github.io`, a za domenu bez `www` `A` zapise navedene na toj stranici.
 3. Kad GitHub potvrdi DNS, uključiti **Enforce HTTPS**.
-4. Pokrenuti **Actions → Deploy PK Normal to GitHub Pages → Run workflow**. Tek tada stranica
-   dobiva kanonsku adresu, `sitemap.xml` i sliku za dijeljenje s novom domenom; adresu workflow uzima sam.
+4. **Odmah nakon promjene domene** pokrenuti **Actions → Deploy PK Normal to GitHub Pages → Run workflow**. Stara
+   objava traži datoteke u mapi `/pk-normal/`, pa na novoj domeni ne radi dok se ne objavi ponovno.
+   Tada stranica dobiva i kanonsku adresu, `sitemap.xml` i sliku za dijeljenje s novom domenom; adresu workflow uzima sam.
 5. Provjeriti `/`, `/#karta`, `/#brojac`, nepostojeću adresu (404) i kako izgleda link poslan u WhatsApp.
 
 Stara adresa `tingrgic.github.io/pk-normal` nakon toga preusmjerava na domenu.

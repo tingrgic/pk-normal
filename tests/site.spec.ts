@@ -91,6 +91,42 @@ test("WebGL failure preserves content and the still image", async ({ page }) => 
   await expect(page.locator(".scene-poster")).toBeVisible();
   await expect.poll(() => page.locator(".scene-poster img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   await expect(page.locator(".next-match")).toBeVisible();
+  await expect(page.locator(".throw-again")).toHaveCount(0);
+});
+
+for (const [width, height] of [[390, 844], [390, 664], [375, 667], [360, 640], [320, 568]]) {
+  test(`phone ${width}x${height}: the board clears the text and the next match starts on the first screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const frame = await box(".scene-frame"), title = await box(".hero h1"), lead = await box(".hero-lead p"), next = await box(".next-match");
+    // The board spans 37% of the frame's height, centred a little above its middle.
+    const middle = frame.y + frame.height / 2, radius = frame.height * 0.185;
+    expect(middle + radius).toBeLessThan(lead.y + 8);
+    expect(middle - radius).toBeGreaterThan(title.y + title.height * 0.35);
+    expect(next.y + (height < 600 ? 40 : 90)).toBeLessThan(height);
+  });
+}
+
+test("a visitor in another time zone gets the prerendered page without a rebuild", async ({ browser, baseURL }) => {
+  for (const timezoneId of ["Pacific/Auckland", "America/Los_Angeles"]) {
+    const context = await browser.newContext({ baseURL, timezoneId, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    // The hour in which the year differs between Zagreb and most of the world.
+    await page.route(baseURL + "/", async (route) => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace(/data-built="\d+"/, `data-built="${Date.parse("2026-12-31T23:30:00Z")}"`).replace(/(©\s*(?:<!-- -->)?)\d{4}/, (_, start) => start + "2027");
+      await route.fulfill({ response, body: html });
+    });
+    await page.clock.install({ time: new Date("2026-12-31T23:30:00Z") });
+    await page.goto("/");
+    await expect(page.locator(".footer")).toContainText("© 2027 PK Normal");
+    expect(errors, timezoneId).toEqual([]);
+    await context.close();
+  }
 });
 
 test("without JavaScript the whole page and its navigation are still there", async ({ browser, baseURL }) => {

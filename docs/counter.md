@@ -43,9 +43,8 @@ per game. Offline reload is not promised; no service worker is installed.
 Pure-engine tests cover legal checkouts, double entry, bust restoration, marks/overflow,
 closed opponents, cut-throat winner detection, equal turns, ties, Around the Clock,
 Shanghai, event replay/undo and malformed saves.
-Browser tests cover names/tags, bull ordering, 10 players, randomized ordering, Cricket
+Browser tests cover names, bull ordering, 10 players, randomized ordering, Cricket
 scores, undo, handover, refresh/resume, route return, reset cancellation and accessibility.
-Screenshot script: `scripts/counter-qa.mjs`; output: `docs/qa/counter-*`.
 
 ## Language support
 

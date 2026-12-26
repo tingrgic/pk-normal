@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { registerTranslations, translate } from '../src/i18n/translate';
+import { counted, registerTranslations, translate } from '../src/i18n/translate';
 import catalog from '../src/i18n/catalog.json' with {type:'json'};
 import { calendarText } from '../src/atlas/calendar';
-import { fixtures } from '../src/data/atlas';
+import { fixtures, venues } from '../src/data/atlas';
+import { MODES } from '../src/counter/engine';
 import hidden from '../src/hidden/catalog.json' with {type:'json'};
 const key='pk-normal-language-v1';
 registerTranslations(catalog);
@@ -37,6 +38,12 @@ test('language covers the page, the menu, the tools, metadata and refresh',async
   await choose('Menü','English');
  }
  expect(errors).toEqual([]);
+});
+test('texts chosen at run time are in the catalogue too',()=>{
+ const messages=catalog as Record<string,unknown>;
+ for(const text of ['doma','u gostima','kup','Pobjeda','Poraz','Neriješeno',...MODES.flatMap(m=>[m.subtitle,m.rule]),...venues.map(v=>v.name).filter(n=>/Igralište/.test(n))])expect(messages[text],text).toBeDefined();
+ expect([1,2,5,11,21,22,101].map(n=>counted(n,'dart','hr'))).toEqual(['1 strelica','2 strelice','5 strelica','11 strelica','21 strelica','22 strelice','101 strelica']);
+ expect([1,3,60].map(n=>counted(n,'point','hr'))).toEqual(['1 bod','3 boda','60 bodova']);expect(counted(1,'point','en')).toBe('1 point');
 });
 test('no Croatian sentence is left behind in English or German',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});

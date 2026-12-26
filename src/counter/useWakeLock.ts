@@ -5,15 +5,18 @@ export function useWakeLock(active: boolean) {
   useEffect(() => {
     if (!active || !("wakeLock" in navigator)) return;
     let lock: WakeLockSentinel | undefined;
+    let pending = false;
     let done = false;
     // The browser drops the lock whenever the tab is hidden, so ask again on return.
     const request = async () => {
-      if (document.hidden || (lock && !lock.released)) return;
+      if (pending || document.hidden || (lock && !lock.released)) return;
+      pending = true;
       try {
         const next = await navigator.wakeLock.request("screen");
         if (done) void next.release();
         else lock = next;
       } catch { /* Battery saver or an unsupported device: scoring still works. */ }
+      pending = false;
     };
     void request();
     document.addEventListener("visibilitychange", request);

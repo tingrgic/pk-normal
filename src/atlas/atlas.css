@@ -24,5 +24,7 @@
 .venue-panel li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; font-variant-numeric: tabular-nums; padding: 8px 0; border-top: 1px solid #12120f3d; }
 @media (max-width: 900px) {
   .venue-map { grid-template-columns: minmax(0, 1fr); }
+  /* The attribution opens over the whole bottom edge here. */
+  .atlas-map-controls { top: 12px; bottom: auto; }
   .city-map-frame { height: 440px; }
 }

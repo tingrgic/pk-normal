@@ -4,7 +4,7 @@ The match lists (`src/sections/Matches.tsx`) and the next match (`src/sections/H
 one dated snapshot. The venue map (`src/atlas/VenueMap.tsx`, `CityMap.tsx`) opens in place at
 `/#karta` and loads MapLibre only then.
 
-- `src/data/fixtures-2026.json`: the 2026/27 season, 20 league matches and one cup match, with source URLs.
+- `src/data/fixtures-2026.json`: the 2026/27 season, 20 league matches and two cup matches, with source URLs.
 - `src/data/atlas.ts`: venues, address and coordinate provenance, date helpers, freshness date.
 - `src/data/club-addresses.json`: the HPS team register, one checked record per team.
 - `src/atlas/calendar.ts`: UTF-8 folded iCalendar export with UTC timestamps.
@@ -21,15 +21,15 @@ publish the source's 0:0 placeholders for unplayed matches; use `null`.
 
 ## Updating the schedule
 
-1. Open the PSGZ league and cup links in `src/data/atlas.ts`. The public schedule also reads
-   `https://psgz.hr/site/uniondivision/UnionLeagueTable?unionId=2&seasonId=26&leagueId=831`
-   (league) and the same URL with `leagueId=859` (cup).
-2. Compare Normal's matches with the snapshot. Preserve event IDs, home/away order and event URLs.
-3. Start times carry the Zagreb offset: +02:00 in summer time, +01:00 in winter time.
-4. Venues come from the HPS team register's playing address (https://hps-dart.hr/hps-crews, filter
+Run `node scripts/update-fixtures.mjs` and read its report. It takes dates and scores from the
+federation's public schedule (league 831, cup 859), sets the check date and writes nothing when a
+match is missing, new or has changed teams; those need a person:
+
+1. Add or remove the match by hand. Use the official event ID and URL and keep the home/away order.
+2. Venues come from the HPS team register's playing address (https://hps-dart.hr/hps-crews, filter
    by exact team name), not a club's legal address. Use `null` for an unknown venue. Record new
    coordinates with source and precision.
-5. Update `atlasMeta.checked`, each fixture's `checked`, and `docs/sources.md`. Run `pnpm test`.
+3. Note what changed in `docs/sources.md`, then run `pnpm test`.
 
 This is a curated snapshot, not a live feed, and the page shows its date. Downloaded calendars are
 imports; later changes do not reach them. No end time is invented.

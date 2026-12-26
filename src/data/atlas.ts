@@ -2,7 +2,7 @@ import addresses from './club-addresses.json' with { type: 'json' };
 import data from './fixtures-2026.json' with { type: 'json' };
 export type Fixture = { id: string; startsAt: string; home: string; away: string; kind: 'league' | 'cup'; round: number; venueId: string | null; source: string; result: number[] | null; checked: string };
 export type Venue = { id: string; number: string; name: string; address: string; area: string; coordinates: [number, number]; source: string; coordinateSource: string; precision: 'address' | 'venue'; checked?: string };
-export const atlasMeta = { year: 2026, season: '2026/27', checked: '2026-10-07', league: '4. liga · skupina B', source: 'https://psgz.hr/ranking-table/831', cupSource: 'https://psgz.hr/ranking-table/859', venueNote: 'Igrališta lige prema registru HPS-a. Moguće promjene provjeri na službenoj stranici utakmice.' };
+export const atlasMeta = { year: 2026, season: '2026/27', checked: '2026-12-26', league: '4. liga · skupina B', source: 'https://psgz.hr/ranking-table/831', cupSource: 'https://psgz.hr/ranking-table/859', venueNote: 'Igrališta lige prema registru HPS-a. Moguće promjene provjeri na službenoj stranici utakmice.' };
 export const fixtures = data as Fixture[];
 export const venues: Venue[] = ([
  { id: 'quattro', number: '01', name: 'CB Quattro', address: 'Zagrebačka 26, Sesvete', area: 'Sesvete', coordinates: [16.1024289,45.8285209], source:'https://hps-dart.hr/normal', coordinateSource:'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Zagrebacka%20cesta%2026%2C%20Sesvete%2C%20Croatia&f=json', precision:'address' },

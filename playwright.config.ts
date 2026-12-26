@@ -3,7 +3,8 @@ const remote = process.env.QA_BASE_URL;
 const preview = (outDir: string, port: number) => ({
   command: `pnpm exec vite preview --outDir ${outDir} --port ${port} --strictPort`,
   port,
-  reuseExistingServer: true,
+  // Never silently test somebody else's build; PW_REUSE=1 opts in while developing.
+  reuseExistingServer: process.env.PW_REUSE === "1",
 });
 export default defineConfig({
   testDir: "./tests",

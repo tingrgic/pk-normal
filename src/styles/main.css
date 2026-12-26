@@ -21,7 +21,7 @@
   --text-2xl: 2rem;
   --text-row: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   --text-name: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
-  --text-big: clamp(2.05rem, 5.6vw, 5rem);
+  --text-big: clamp(1.95rem, 5.6vw, 5rem);
   --text-title: clamp(3.75rem, 2.4rem + 5.6vw, 7.5rem);
 
   --gutter: max(clamp(20px, 4.5vw, 88px), env(safe-area-inset-left), env(safe-area-inset-right));
@@ -155,7 +155,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .club dt { color: var(--color-muted); }
 .moods { display: flex; flex-direction: column; align-items: flex-start; }
 .moods h3 { font: 600 var(--text-m)/1.5 var(--body); letter-spacing: 0; color: var(--color-muted); }
-.mood-name { margin: 8px 0 16px; font: 700 clamp(3rem, 5.6vw, 5rem)/0.95 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.mood-name { margin: 8px 0 16px; font: 700 clamp(2rem, 4.4vw, 4.5rem)/0.95 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .mood-text { font-size: var(--text-l); }
 /* Longer descriptions grow into the space under the button, so the page below stays put. */
 .moods { min-height: 21rem; }
@@ -202,6 +202,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .map-preview { aspect-ratio: 560 / 320; }
   .map-preview text { font-size: 14px; }
   .moods { min-height: 17rem; }
+  .mood-name { font-size: min(10.6vw, 3.25rem); }
   .club-grid, .scorer-intro, .contact-grid, .footer { grid-template-columns: minmax(0, 1fr); }
   .map-credit { position: static; display: inline-block; margin: 0 20px 16px; }
   .club dl > div { grid-template-columns: 1fr; }

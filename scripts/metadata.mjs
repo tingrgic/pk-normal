@@ -5,7 +5,9 @@ const out = process.env.OUT_DIR || "dist";
 const origin = process.env.SITE_URL;
 if (origin) {
   const url = new URL(origin);
-  if (url.protocol !== "https:") throw Error("SITE_URL must use HTTPS");
+  // GitHub reports a new custom domain as http until its certificate is ready; the site is https.
+  if (url.protocol === "http:") url.protocol = "https:";
+  if (url.protocol !== "https:") throw Error("SITE_URL must be a web address");
   url.search = "";
   url.hash = "";
   const base = url.href.replace(/\/?$/, "/");

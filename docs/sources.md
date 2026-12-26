@@ -279,3 +279,15 @@ Source: owner instructions; high confidence, creative and product choices. Shop 
 are hidden from the public site. No club, fixture, result or venue fact was changed or added; the
 schedule snapshot is still the one checked on 2026-10-07. "Home matches on Fridays at 7 pm at CB
 Quattro" summarises the ten home fixtures in that snapshot, all of them Fridays at 19:00.
+
+## Results and schedule refresh — 2026-12-26
+
+Source: official PSGZ schedules, league https://psgz.hr/ranking-table/831 and cup
+https://psgz.hr/ranking-table/859, read through the site's own public table endpoint by
+`scripts/update-fixtures.mjs`; official primary source, high confidence. Seven league scores from
+9 October to 11 December were added. NORMAL – MOZART DIAMANTI was played on 2 November instead of
+30 October. The cup now lists two matches on 11 October: A1 THRILLER – NORMAL 3:1 and
+DARTS ANGELS – NORMAL 3:0 (second round of the losers' bracket). Both are shown at the venue PSGZ
+announced for that cup day, Pivana; the event pages themselves do not repeat the venue.
+The roster and playing address on https://hps-dart.hr/normal were compared on the same day: the
+same nine players, captain and address as on the site.

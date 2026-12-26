@@ -22,9 +22,10 @@ pnpm dev            # http://localhost:5173
 ```sh
 pnpm build          # dist/, prerendered and checked against size budgets
 pnpm build:hidden   # dist-hidden/, with the shop and duels switched on, for their tests
-pnpm test           # serves both builds and runs Playwright with axe
+pnpm test           # makes both builds and runs Playwright with axe against them
 ```
 
+`pnpm exec playwright test tests/site.spec.ts` runs one file against builds that already exist.
 Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing Chromium; `QA_BASE_URL` points the site
 tests at another address.
 
@@ -50,6 +51,9 @@ without it those tags are left out.
 | `src/i18n/` | translations; Croatian is the source text |
 | `src/hidden/` | shop and duels, not in the public build |
 | `scripts/` | prerendering, metadata, budgets, still images |
+
+`node scripts/update-fixtures.mjs` brings in new match results and moved dates; see
+[docs/atlas.md](docs/atlas.md).
 
 After changing the 3D scene run `pnpm dev` and `node scripts/posters.mjs` to regenerate the still
 images, the share image and the icons.
