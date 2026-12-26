@@ -14,16 +14,16 @@
 .scene-opening { transition: opacity 180ms ease-out; }
 .hero[data-phase="side"] .scene-opening { opacity: 0; }
 .hero[data-phase="loading"] canvas, .hero[data-static="true"] canvas { visibility: hidden; }
-.hero-lead { position: absolute; left: var(--gutter); bottom: clamp(24px, 4svh, 48px); max-width: 27ch; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); line-height: 1.3; }
+.hero-lead { position: absolute; left: var(--gutter); bottom: clamp(24px, 4svh, 48px); max-width: 27ch; font-size: var(--text-xl); line-height: 1.3; }
 .hero-lead .throw-again { min-height: 44px; margin-top: 8px; font-size: var(--text-m); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
 /* The board fills the frame for the half second around impact; the text steps aside. */
 .hero-lead { transition: opacity 180ms ease-out; }
 .hero:is([data-phase="follow"], [data-phase="impact"]) .hero-lead:not(:focus-within) { opacity: 0; }
 
-.next-match { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px clamp(24px, 3.4vw, 64px); padding: 20px var(--gutter); background: var(--color-accent); color: var(--color-ink); }
+.next-match { --focus: var(--color-ink); display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px clamp(24px, 3.4vw, 64px); padding: 20px var(--gutter); background: var(--color-accent); color: var(--color-ink); }
 .next-match h2 { font: 600 var(--text-m)/1.4 var(--body); letter-spacing: 0; }
 .next-when time { font-weight: 600; font-size: var(--text-l); }
-.next-teams { max-width: none; font: 700 clamp(1.875rem, 3.5vw, 3.5rem)/1 var(--display); letter-spacing: -0.01em; }
+.next-teams { max-width: none; font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
 .next-where { font-size: var(--text-m); line-height: 1.4; }
 .next-match .button { background: var(--color-ink); color: var(--color-text); }
 .next-match.is-over { display: flex; flex-wrap: wrap; justify-content: space-between; }
@@ -38,7 +38,7 @@
 }
 @media (max-width: 699px) {
   .hero { min-height: 600px; max-height: 860px; }
-  .hero h1 { font-size: 32.5vw; top: 8px; }
+  .hero h1 { font-size: 31.8vw; top: 8px; }
   .scene-frame { height: 820px; top: 46%; }
   .hero-lead { bottom: 20px; max-width: 24ch; font-size: 1.125rem; }
   .next-match { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 16px 20px; }

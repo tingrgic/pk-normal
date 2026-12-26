@@ -11,16 +11,15 @@
 .counter button:disabled { opacity: .45; cursor: not-allowed; }
 .counter .counter-primary:disabled { opacity: 1; background: transparent; color: var(--color-muted); box-shadow: inset 0 0 0 1px #505049; }
 .counter input, .counter select { font: 16px var(--body); color: var(--color-text); background: #1c1c19; border: 1px solid #505049; border-radius: 0; min-height: 48px; padding: 12px; width: 100%; }
-.counter input:focus-visible, .counter select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .counter label { display: block; font-size: 14px; }
 .counter select { margin-top: 8px; color-scheme: dark; }
-.counter-section-title { display: flex; gap: 12px; align-items: baseline; font: 700 17px var(--body); letter-spacing: .015em; padding-bottom: 20px; border-bottom: 1px solid #41413a; }
+.counter-section-title { display: flex; gap: 12px; align-items: baseline; font: 700 16px var(--body); padding-bottom: 20px; border-bottom: 1px solid #41413a; }
 .counter-section-title small { font-size: 14px; color: var(--color-muted); margin-left: auto; }
 .counter-setup-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(36px, 6vw, 100px); }
 .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #3a3a34; margin-top: 24px; border: 1px solid #3a3a34; }
 .mode-option { position: relative; text-align: left; padding: 21px 36px 21px 20px; background: #171715; min-height: 94px; }
 .mode-option:first-child { grid-column: span 2; }
-.mode-option > span:first-child { font: 700 clamp(24px, 2.3vw, 34px)/1.05 var(--display); display: block; }
+.mode-option > span:first-child { font: 700 24px/1.1 var(--display); display: block; }
 .mode-option small { display: block; margin-top: 7px; font-size: 14px; color: #adada3; }
 .mode-option:hover { background: #25251f; }
 .mode-option.selected { background: var(--color-text); color: #10100f; }
@@ -73,7 +72,7 @@
 .dart-slots { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 24px; }
 .dart-slots > div { border: 1px solid #41413a; min-height: 62px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .dart-slots small { font-size: 14px; color: var(--color-muted); }
-.dart-slots span { font: 700 22px var(--display); }
+.dart-slots span { font: 700 24px var(--display); }
 .dart-slots .filled { background: #24241f; }
 .throw-status { min-height: 42px; font-size: 14px; color: #bbbbae; margin: 12px 0 6px; }
 .score-pad { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -81,12 +80,12 @@
 .multipliers button { min-height: 46px; border: 1px solid #53534a; font-size: 14px; padding: 5px; }
 .multipliers button[aria-pressed=true] { background: var(--color-text); color: #10100f; border-color: var(--color-text); }
 .number-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.number-pad button { background: #252520; border: 1px solid #3b3b34; min-height: 54px; font: 700 29px var(--display); }
+.number-pad button { background: #252520; border: 1px solid #3b3b34; min-height: 54px; font: 700 28px var(--display); }
 .number-pad button:hover:not(:disabled), .bull-pad button:hover:not(:disabled) { background: #414137; }
 .cricket-pad { grid-template-columns: repeat(3,1fr); }
 .cricket-pad button { min-height: 76px; font-size: 38px; }
 .bull-pad { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 6px; }
-.bull-pad button { min-height: 58px; background: #29251f; border: 1px solid #554237; font: 700 25px var(--display); }
+.bull-pad button { min-height: 58px; background: #29251f; border: 1px solid #554237; font: 700 24px var(--display); }
 .bull-pad small { font: 14px var(--body); margin-left: 6px; }
 .next-player { width: 100%; margin-top: 16px; overflow-wrap: anywhere; }
 .undo-score { width: 100%; margin-top: 10px; min-height: 46px; }
@@ -94,9 +93,9 @@
 .score-list { list-style: none; margin: 0; padding: 0; }
 .score-list li { display: flex; align-items: center; gap: 14px; padding: 18px 12px; border-bottom: 1px solid #3a3a34; border-left: 2px solid transparent; }
 .score-list li.active { background: #22221d; border-left-color: var(--color-accent); }
-.score-name { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: 15px; }
+.score-name { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: 16px; }
 .score-name small { display: block; font-size: 14px; margin-top: 4px; color: var(--color-muted); }
-.score-list li > strong { font: 700 35px var(--display); }
+.score-list li > strong { font: 700 32px var(--display); }
 .cricket-table-wrap { max-width: 100%; overflow-x: auto; margin-top: 28px; }
 .cricket-table { width: 100%; border-collapse: collapse; text-align: center; }
 .cricket-table caption { text-align: left; font-size: 14px; color: var(--color-muted); padding-bottom: 12px; }
@@ -124,11 +123,9 @@
 @media (max-width: 520px) {
   .counter:has(.match-grid) .counter-main { padding-top: 14px; }
   .mode-option { padding-left: 14px; }
-  .mode-option > span:first-child { font-size: 25px; }
   .mode-option small { font-size: 14px; }
   .player-edit { grid-template-columns: 20px minmax(0, 1fr) 50px 44px; gap: 6px; }
   .player-edit input { padding-inline: 8px; }
-  .counter-section-title { font-size: 15px; }
   .order-list li { grid-template-columns: 22px 1fr 44px 44px; gap: 6px; }
   .order-list button { width: 44px; }
   .counter-actions > button { flex: 1 1 100%; }
@@ -194,7 +191,7 @@
 .counter-player-summary dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:16px; }
 .counter-player-summary dt { color:#b0afa8; font-size: 14px; }
 .counter-player-summary dd { margin:8px 0; font:700 28px var(--display); }
-.counter-player-summary dd small { font-size:14px; }
+.counter-player-summary dd small { font-size: 14px; }
 .counter-player-summary table { border-collapse:collapse; width:100%; margin-top:20px; text-align:left; }
 .counter-player-summary th,.counter-player-summary td { border-bottom:1px solid #45453e; padding:10px 5px; }
 .counter-player-summary caption { text-align:left; color:#b0afa8; padding-bottom:12px; }

@@ -13,13 +13,14 @@
   --color-ink-muted: #55524a;
   --color-green: #174430;
 
-  /* Type scale: 14 16 18 24 32, then two display sizes. */
+  /* Type scale: 14 16 18 24 32, then three display sizes under the hero's own. */
   --text-s: 0.875rem;
   --text-m: 1rem;
   --text-l: 1.125rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
   --text-row: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --text-big: clamp(2.05rem, 5.6vw, 5rem);
   --text-title: clamp(3.75rem, 2.4rem + 5.6vw, 7.5rem);
 
   --gutter: max(clamp(20px, 4.5vw, 88px), env(safe-area-inset-left), env(safe-area-inset-right));
@@ -27,6 +28,7 @@
   --header: 72px;
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
   --body: "Barlow", "Segoe UI", Arial, sans-serif;
+  --focus: var(--color-text);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -52,7 +54,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22e
 button, input, select { font: inherit; color: inherit; }
 button { padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; }
 a, button { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 [tabindex="-1"]:focus { outline: none; }
 
 .arrow { width: 0.8em; height: 0.8em; margin-left: 0.4em; vertical-align: -0.04em; flex: none; }
@@ -77,7 +79,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Header */
 .header { position: relative; z-index: 5; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); min-height: var(--header); padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font: 700 1.625rem/1 var(--display); letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font: 700 var(--text-xl)/1 var(--display); text-decoration: none; white-space: nowrap; }
 .mark { width: 30px; height: 30px; }
 .header-nav { display: flex; gap: clamp(16px, 2.2vw, 36px); }
 .header-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
@@ -104,7 +106,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .loading { min-height: 60svh; display: grid; place-items: center; }
 
 /* Matches: sisal, like the board's light segments */
-.matches { background: var(--color-sisal); color: var(--color-ink); color-scheme: light; }
+.matches { --focus: var(--color-ink); background: var(--color-sisal); color: var(--color-ink); color-scheme: light; }
 .matches-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 6vw, 112px); align-items: start; }
 .matches h3 { margin-bottom: 12px; }
 .match { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid #12120f3d; }
@@ -126,7 +128,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .map-preview circle { fill: var(--color-sisal); stroke: var(--color-bg); stroke-width: 2; }
 .map-preview .is-home { fill: var(--color-accent); }
 .venues-copy p { margin: 12px 0 24px; max-width: 36ch; }
-.map-credit { position: absolute; left: 12px; bottom: 8px; color: var(--color-sisal); font-size: 0.75rem; }
+.map-credit { --focus: var(--color-text); position: absolute; left: 12px; bottom: 8px; color: var(--color-sisal); font-size: var(--text-s); }
 
 /* Team: ring green */
 .team { background: var(--color-green); }
@@ -144,9 +146,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .club dt { color: var(--color-muted); }
 .moods { display: flex; flex-direction: column; align-items: flex-start; }
 .moods h3 { font: 600 var(--text-m)/1.5 var(--body); letter-spacing: 0; color: var(--color-muted); }
-.mood-name { min-height: 2em; display: flex; align-items: flex-end; margin: 8px 0 16px; font: 700 clamp(3rem, 5.4vw, 5.5rem)/0.95 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.mood-text { font-size: var(--text-l); min-height: 3.2em; }
-.moods .button-line { margin-top: 20px; }
+.mood-name { margin: 8px 0 16px; font: 700 clamp(3rem, 5.6vw, 5rem)/0.95 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.mood-text { font-size: var(--text-l); }
+.moods > div { min-height: 14rem; }
+.moods .button-line { margin-top: 12px; }
 
 /* Scorer */
 .scorer { background: var(--color-raised); }
@@ -168,9 +171,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .board-score strong { font: 700 var(--text-row)/1 var(--display); font-variant-numeric: tabular-nums; }
 
 /* Contact: the red field */
-.contact { background: var(--color-accent); color: var(--color-ink); }
+.contact { --focus: var(--color-ink); background: var(--color-accent); color: var(--color-ink); }
 .contact-mail { max-width: none; margin: clamp(24px, 3vw, 48px) 0 clamp(40px, 5vw, 80px); }
-.club-email { font: 700 clamp(2.05rem, 5.6vw, 5.5rem)/1.05 var(--display); letter-spacing: -0.015em; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+.club-email { font: 700 var(--text-big)/1.05 var(--display); letter-spacing: -0.015em; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
 .contact-grid p { margin: 8px 0 4px; max-width: 32ch; }
 
@@ -193,7 +196,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .match-end a { padding: 11px 0; }
   .venues, .club-grid, .scorer-intro, .contact-grid, .footer { grid-template-columns: minmax(0, 1fr); }
   .venues { gap: 24px; }
-  .map-credit { position: static; justify-self: start; margin-top: -8px; color: var(--color-ink-muted); }
+  .map-credit { --focus: var(--color-ink); position: static; justify-self: start; margin-top: -8px; color: var(--color-ink-muted); }
   .club dl > div { grid-template-columns: 1fr; }
   .footer .wordmark { justify-self: start; }
 }
