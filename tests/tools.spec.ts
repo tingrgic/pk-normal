@@ -29,6 +29,9 @@ test('X01 winning modal, visit table, averages, undo and keyboard focus',async({
  const hit=async(n:number,m=1)=>{if(m>1)await page.getByRole('button',{name:m===3?'Triple ×3':'Double ×2'}).click();await page.getByRole('button',{name:(m===3?'T':m===2?'D':'')+n,exact:true}).click();};
  await hit(20,3);await hit(20,3);await hit(20,3);await page.locator('.next-player').click();await hit(20,3);await hit(19);await hit(2);await page.locator('.next-player').click();await hit(20,2);
  const dialog=page.locator('.counter-summary');await expect(dialog).toBeVisible();await expect(dialog).toContainText('129');await expect(dialog).toContainText('1/1');await expect(page.locator('.counter-table-scroll tbody tr')).toHaveCount(3);
+ // Contrast counts once the window has finished fading in.
+ await dialog.evaluate(async element=>{await Promise.allSettled(document.getAnimations().filter(animation=>element.contains((animation.effect as KeyframeEffect|null)?.target??null)).map(animation=>animation.finished));});
+ await expect(dialog).toHaveCSS('opacity','1');
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await page.getByRole('button',{name:'Poništi zadnji unos'}).click();await expect(page.locator('.score-name')).toContainText('6 strelica');
  await page.getByRole('button',{name:'Statistika partije'}).click();await expect(dialog).toContainText('0/0');
