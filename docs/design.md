@@ -18,8 +18,6 @@ real dartboard do the showing.
 
 **Words.** Headings are the plain name of the thing: Utakmice, Ekipa, Klub, Brojač, Kontakt.
 Buttons say what happens. No slogans, no numbered labels, no text that only decorates.
-The exception is on purpose: the club's own line and the 180 self-descriptions in Klub,
-kept from the previous site. Whether the club still stands behind them is the owner's call.
 
 **Signature.** A dart is thrown from the side, the camera swings behind it and follows it
 into the bull. Regulation proportions (`src/three/board.ts` works in millimetres), pressed
@@ -32,7 +30,7 @@ WebGL and without JavaScript.
 what people come for, most wanted first.
 
 **Changed from the first version.** Numbered labels, outline type, monogram portraits, cards,
-the crosshairs, slogans and the pages-inside-a-page are gone. The scorer and the map open in
-place with the site's own header. Month and home/away filters were dropped: 22 matches fit in
+the crosshairs, slogans, the 180 self-descriptions and the pages-inside-a-page are gone. The
+scorer and the map open in place with the site's own header. Month and home/away filters were dropped: 22 matches fit in
 two short lists. Dart-shaped arrows became plain arrows, because they were not readable at
 text size; the dart markers stay on the map, where they work.

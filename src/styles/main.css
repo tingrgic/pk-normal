@@ -149,18 +149,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .team-source { margin-top: clamp(40px, 5vw, 72px); }
 
 /* Club */
-.club-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px clamp(40px, 8vw, 144px); }
-.club dl { display: grid; gap: 20px; margin-top: 40px; }
-.club dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 4px 20px; }
+.club dl { border-bottom: 1px solid #f0eee83d; }
+.club dl > div { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.4fr) 12rem; align-items: baseline; gap: 4px clamp(20px, 3vw, 48px); padding: 24px 0; border-top: 1px solid #f0eee83d; }
 .club dt { color: var(--color-muted); }
-.moods { display: flex; flex-direction: column; align-items: flex-start; }
-.moods h3 { font: 600 var(--text-m)/1.5 var(--body); letter-spacing: 0; color: var(--color-muted); }
-.mood-name { margin: 8px 0 16px; font: 700 clamp(2rem, 4.4vw, 4.5rem)/0.95 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.mood-text { font-size: var(--text-l); }
-/* Longer descriptions grow into the space under the button, so the page below stays put. */
-.moods { min-height: 21rem; }
-.moods .button-line { margin-top: 32px; }
-.mood-error { margin-top: 12px; color: var(--color-muted); }
+.club dt + dd { font: 700 var(--text-row)/1.1 var(--display); letter-spacing: -0.01em; }
+.club dd + dd { text-align: right; }
+.club dd span { display: block; margin-top: 6px; font: 400 var(--text-l)/1.4 var(--body); letter-spacing: 0; }
 
 /* Scorer */
 .scorer { background: var(--color-raised); }
@@ -206,10 +200,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .match-end a { padding: 11px 0; }
   .map-preview { aspect-ratio: 560 / 320; }
   .map-preview text { font-size: 14px; }
-  .moods { min-height: 17rem; }
-  .mood-name { font-size: min(10.6vw, 3.25rem); }
-  .club-grid, .scorer-intro, .contact-grid, .footer { grid-template-columns: minmax(0, 1fr); }
-  .club dl > div { grid-template-columns: 1fr; }
+  .scorer-intro, .contact-grid, .footer { grid-template-columns: minmax(0, 1fr); }
+  .club dl > div { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .club dd + dd { text-align: left; }
   .footer .wordmark { justify-self: start; }
 }
 @media (max-width: 520px) {

@@ -225,3 +225,20 @@ test("on a phone every control outside the map's own credits is at least 44px ta
     expect(small, route).toEqual([]);
   }
 });
+
+test("Klub holds the plain facts and nothing else", async ({ page }) => {
+  await page.goto("/");
+  const facts = page.locator("#o-klubu");
+  await expect(facts.locator("dt")).toHaveText(["Domaće igralište", "Liga", "Član PSGZ-a"]);
+  await expect(facts).toContainText("Zagrebačka 26, Sesvete");
+  await expect(facts.getByRole("link")).toHaveCount(2);
+  await expect(facts.getByRole("button")).toHaveCount(0);
+  for (const width of [390, 768, 1440]) for (const language of ["Hrvatski", "English", "Deutsch"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.locator(".header-languages").getByRole("button", { name: language }).click();
+    await page.setViewportSize({ width, height: 900 });
+    const lefts = await facts.locator("dt + dd").evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().left)));
+    expect(new Set(lefts).size, `${language} ${width}`).toBe(1);
+    expect(await facts.getByRole("link").evaluateAll((links) => links.every((link) => link.getClientRects().length === 1)), `${language} ${width}`).toBe(true);
+  }
+});
