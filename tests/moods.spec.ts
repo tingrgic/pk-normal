@@ -29,6 +29,19 @@ test("all 180 descriptions are distinct, translated and fit on the narrowest and
   }
 });
 
+test("without a connection the button says so and works once it is back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.route(/rhythm/, (route) => route.abort());
+  await page.getByRole("button", { name: "Ipak nismo" }).click();
+  await expect(page.locator(".mood-error")).toContainText("Opis se nije učitao.");
+  await expect(page.locator(".mood-name")).toHaveText("Skoro precizni");
+  await page.unroute(/rhythm/);
+  await page.getByRole("button", { name: "Ipak nismo" }).click();
+  await expect(page.locator(".mood-error")).toHaveCount(0);
+  await expect(page.locator(".mood-name")).not.toHaveText("Skoro precizni");
+});
+
 test("the button deals every other description once before any repeats, and announces it", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

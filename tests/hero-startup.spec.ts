@@ -122,3 +122,26 @@ test("a screen that turns while the board is scrolled away does not leave an emp
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(() => page.evaluate(() => scrollY > innerHeight * 2 && Number(document.body.dataset.draws))).toBeGreaterThan(0);
 });
+
+for (const [width, height] of [[768, 1024], [820, 1180], [834, 1194], [1024, 1366]]) {
+  test(`tablet ${width}x${height}: the whole rim of the board stays on screen after the throw`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
+    const stage = (await page.locator(".hero-stage").boundingBox())!;
+    const strip = await page.screenshot({ clip: { x: width - 6, y: stage.y + stage.height * 0.35, width: 6, height: stage.height * 0.5 } });
+    const colours = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = "data:image/png;base64," + data;
+      await image.decode();
+      const context = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height }).getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, image.width, image.height).data;
+      let lightest = 0;
+      for (let i = 0; i < pixels.length; i += 4) lightest = Math.max(lightest, pixels[i], pixels[i + 1], pixels[i + 2]);
+      return lightest;
+    }, strip.toString("base64"));
+    // The page is #0d0d0c; the metal rim is lighter.
+    expect(colours).toBeLessThan(24);
+  });
+}

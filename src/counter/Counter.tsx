@@ -115,7 +115,7 @@ export default function Counter({ onClose }: { onClose: () => void }) {
   const mode = MODES.find(m => m.id === (playing ? session.config.mode : config.mode))!;
   const rules = <details className="counter-rules"><summary>{t("Pravila igre i objašnjenje izračuna ")}<span aria-hidden="true">+</span></summary>
     <p>{t(mode.rule)}</p><p>{t("Bull: vanjski 25, unutarnji 50. Promašaj ili ispala strelica: 0. Ovdje svi igraju pojedinačno; do 10 igrača. Nema vremenskog ograničenja.")}</p>
-    <p>{t("U X01 unosite stvarno pogođeno polje, čak i kad još niste otvorili igru. Brojač primjenjuje odabrani ulaz i izlaz.")}</p>
+    <p>{t("U X01 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.")}</p>
     <p>{t("AVG je broj priznatih bodova podijeljen brojem stvarno bačenih strelica, puta tri. Promašaji se broje; u X01 prebačaj poništava bodove cijele ruke, ali bačene strelice ostaju u nazivniku. Strelice prije double ulaza ne donose bodove.")}</p>
     <p>{t("AVG prvih 9 koristi samo prvih devet stvarno bačenih strelica; ako ih je manje, računa se dostupni broj prikazan uz prosjek. U igrama osim X01 prosjek prikazuje vrijednost pogođenih polja, ne Cricket kazne ili zatvaranja.")}</p>
     <p>{t("Najveći checkout je zbroj završne pobjedničke ruke u ovoj partiji. Checkout učinak je broj uspješnih izlaza / broj strelica bačenih kad je preostali rezultat bilo moguće završiti jednom strelicom, prema odabranom izlazu. Ne zaključujemo kamo je igrač ciljao.")}</p>
@@ -127,7 +127,7 @@ export default function Counter({ onClose }: { onClose: () => void }) {
         <h2 ref={heading} tabIndex={-1}>{playing ? t(modeName(session.config)) : t("Brojač")}</h2>
         <button className="button-line" data-feel="press" onClick={onClose}>{t("Zatvori brojač")}</button>
       </div>
-      {storageError && <p role="status" className="counter-alert">{t("Spremanje nije dostupno u ovom pregledniku. Ostavite ovu stranicu otvorenom kako biste sačuvali igru.")}</p>}
+      {storageError && <p role="status" className="counter-alert">{t("Spremanje nije dostupno u ovom pregledniku. Ostavi stranicu otvorenom da igra ostane sačuvana.")}</p>}
       {resume && session && game ? <section className="resume-panel" aria-labelledby="resume-title">
         <p className="counter-small">{t("Spremljeno na ovom uređaju")}</p>
         <h2 id="resume-title">{t("Imaš započetu igru")}</h2>
@@ -171,7 +171,7 @@ export default function Counter({ onClose }: { onClose: () => void }) {
           </div>
         </form> : <section className="order-panel">
           <h2>{order === "bull" ? t("Tko je najbliže bullu?") : order === "random" ? t("Izvučeni redoslijed") : t("Redoslijed")}</h2>
-          <p>{order === "bull" ? t("Svatko baca jednu strelicu prema bullu. Strelicama uz imena složite poredak od najbližeg prema najdaljem. Izjednačeni igrači bacaju ponovno.") : t("Prvi na popisu prvi baca. Redoslijed možete prilagoditi prije početka.")}</p>
+          <p>{order === "bull" ? t("Svatko baca jednu strelicu prema bullu. Strelicama uz imena složi poredak od najbližeg prema najdaljem. Izjednačeni igrači bacaju ponovno.") : t("Prvi na popisu prvi baca. Redoslijed možeš prilagoditi prije početka.")}</p>
           <ol className="order-list">{ordered.map((p, i) => <li key={p.id}><span className="counter-small">{(i + 1) + "."}</span><strong>{playerName(p)}</strong><button disabled={i === 0} onClick={() => move(i, -1)} aria-label={t("Pomakni {name} gore", {name:playerName(p)})}><Arrow direction="up" /></button><button disabled={i === ordered.length - 1} onClick={() => move(i, 1)} aria-label={t("Pomakni {name} dolje", {name:playerName(p)})}><Arrow direction="down" /></button></li>)}</ol>
           <div className="counter-actions"><button data-feel="press" className="counter-primary" onClick={() => begin()}>{t("Počni igru")}</button>{order === "random" && <button data-feel="press" className="counter-secondary" onClick={() => setOrdered(shuffled(ordered))}>{t("Ponovno izvuci")}</button>}<button data-feel="press" className="counter-secondary" onClick={() => { setStep("setup"); toTop(); }}>{t("Uredi postavke")}</button></div>
         </section>}
@@ -191,7 +191,7 @@ export default function Counter({ onClose }: { onClose: () => void }) {
               {session.config.mode === "x01" && !current!.opened && <p className="round-target">{t("Za početak pogodi double.")}</p>}
             </div>}
             <div className="dart-slots" aria-label={t("Strelice u ovom potezu")}>{[0, 1, 2].map(i => <div key={i} className={game.hits[i] ? "filled" : ""}><small>{i + 1}.</small><span>{game.hits[i] ? t(hitLabel(game.hits[i])) : "—"}</span></div>)}</div>
-            <p className="throw-status" role="status" aria-live="polite">{t(game.notice) || (game.turnOver ? t("Potez završen. Izvadite strelice pa nastavite.") : t("Unesi {number}. strelicu", { number: game.hits.length + 1 }) + " · " + playerName(current!) + (session.config.mode === "x01" ? " · " + current!.score + t(" preostalo") : ""))}</p>
+            <p className="throw-status" role="status" aria-live="polite">{t(game.notice) || (game.turnOver ? t("Potez završen. Izvadi strelice pa nastavi.") : t("Unesi {number}. strelicu", { number: game.hits.length + 1 }) + " · " + playerName(current!) + (session.config.mode === "x01" ? " · " + current!.score + t(" preostalo") : ""))}</p>
             {!game.winners.length && <>
               {isCricket(session.config.mode) && <div className="current-marks" role="group" aria-label={t("Cricket oznake: ") + playerName(current!)}>{TARGETS.map((n, i) => <div key={n} role="img" className={current!.marks[i] === 3 ? "closed" : ""} aria-label={(n === 25 ? "Bull" : n) + ": " + current!.marks[i] + t(" od 3 oznake")}><small aria-hidden="true">{n === 25 ? "BULL" : n}</small><strong aria-hidden="true">{["—", "/", "×", "⊗"][current!.marks[i]]}</strong></div>)}</div>}
               <fieldset className="score-pad" disabled={game.turnOver}><legend className="sr-only">{t("Pogođeno polje")}</legend>

@@ -37,10 +37,10 @@ Prije toga ih treba dizajnom uskladiti s novom stranicom; zadržale su stari izg
 
 ## 4. Povratak na staru verziju
 
-Stara stranica je tag `backup-before-launch-2026-12-25` (commit `5e49e9c`). Povratak bez brisanja povijesti:
+Stara stranica je commit `5e49e9c`; ostaje u povijesti grane `main` i nakon objave nove. Povratak bez brisanja povijesti:
 
 ```sh
 git switch main && git pull
-git restore --source=backup-before-launch-2026-12-25 --staged --worktree .
+git restore --source=5e49e9c --staged --worktree .
 git commit -m "Vrati verziju prije objave" && git push
 ```

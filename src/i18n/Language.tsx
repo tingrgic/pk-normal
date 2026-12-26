@@ -2,12 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { isLanguage, loadTranslations, locales, translate, type Language } from "./translate";
 
 export const LANGUAGE_KEY = "pk-normal-language-v1";
+/** Croatian one-letter words (u, s, i…) stay with the next word instead of ending a line. */
+const onScreen = (text: string, language: Language) =>
+  language === "hr" ? text.replace(/(^|\s)([aiosukvz]) (?=\S)/gi, "$1$2\u00a0") : text;
 type Translate = (text: string, values?: Record<string, string | number>) => string;
 const LanguageContext = createContext({
   language: "hr" as Language,
   locale: locales.hr,
   setLanguage: (_: Language) => {},
-  t: ((text, values) => translate(text, "hr", values)) as Translate,
+  t: ((text, values) => onScreen(translate(text, "hr", values), "hr")) as Translate,
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -32,7 +35,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     show(value);
     try { localStorage.setItem(LANGUAGE_KEY, value); } catch { /* As above. */ }
   }, [show]);
-  const t = useCallback<Translate>((text, values) => translate(text, language, values), [language]);
+  const t = useCallback<Translate>((text, values) => onScreen(translate(text, language, values), language), [language]);
   useEffect(() => {
     document.documentElement.lang = language;
     const metadata = () => {

@@ -39,6 +39,8 @@
   .next-where { grid-column: 2; grid-row: 1; text-align: right; }
   .next-match .button { grid-column: 2; grid-row: 2; }
 }
+/* Tablets held upright: the board follows the height, so cap it before its rim leaves the screen. */
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) { .scene-frame { height: min(max(900px, 116%), 122vw); } }
 @media (max-width: 699px) {
   .hero { height: auto; min-height: min(calc(100svh - var(--header)), 860px); max-height: none; }
   /* Everything scales with the stage, so on short phones the board still clears the name and the text. */

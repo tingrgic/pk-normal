@@ -63,14 +63,6 @@
   "en": "Bull: outer 25, inner 50. A miss or fallen dart scores 0. Everyone plays individually here, with up to 10 players. No time limit.",
   "de": "Bull: außen 25, innen 50. Fehlwürfe oder herausgefallene Darts zählen 0. Hier spielt jeder einzeln, mit bis zu 10 Spielern. Ohne Zeitlimit."
  },
- "U X01 unosite stvarno pogođeno polje, čak i kad još niste otvorili igru. Brojač primjenjuje odabrani ulaz i izlaz.": {
-  "en": "In X01, enter the field you actually hit, even before opening. The scorer applies your selected in and out rules.",
-  "de": "Gib bei X01 das tatsächlich getroffene Feld ein, auch vor dem Einstieg. Der Zähler wendet die gewählten Ein- und Ausstiegsregeln an."
- },
- "Spremanje nije dostupno u ovom pregledniku. Ostavite ovu stranicu otvorenom kako biste sačuvali igru.": {
-  "en": "Saving is unavailable in this browser. Keep this page open to preserve your game.",
-  "de": "Speichern ist in diesem Browser nicht möglich. Lass die Seite geöffnet, um dein Spiel zu behalten."
- },
  "Završena igra": {
   "en": "Game finished",
   "de": "Spiel beendet"
@@ -163,14 +155,6 @@
   "en": "Set the order",
   "de": "Reihenfolge festlegen"
  },
- "Svatko baca jednu strelicu prema bullu. Strelicama uz imena složite poredak od najbližeg prema najdaljem. Izjednačeni igrači bacaju ponovno.": {
-  "en": "Everyone throws one dart at the bull. Use the arrows beside the names to order players from closest to furthest. Tied players throw again.",
-  "de": "Jeder wirft einen Dart aufs Bull. Ordne die Spieler mit den Pfeilen vom nächsten zum weitesten Treffer. Bei Gleichstand wird erneut geworfen."
- },
- "Prvi na popisu prvi baca. Redoslijed možete prilagoditi prije početka.": {
-  "en": "The first player on the list throws first. You can adjust the order before starting.",
-  "de": "Der erste Spieler auf der Liste wirft zuerst. Vor dem Start kannst du die Reihenfolge anpassen."
- },
  "Počni igru": {
   "en": "Start game",
   "de": "Spiel starten"
@@ -206,10 +190,6 @@
  "Strelice u ovom potezu": {
   "en": "Darts in this turn",
   "de": "Darts in dieser Aufnahme"
- },
- "Potez završen. Izvadite strelice pa nastavite.": {
-  "en": "Turn complete. Retrieve your darts, then continue.",
-  "de": "Aufnahme beendet. Darts herausnehmen und weiterspielen."
  },
  "preostalo": {
   "en": "remaining",
@@ -2322,5 +2302,29 @@
  "U svakom krugu jedan broj": {
   "en": "One number per round",
   "de": "Eine Zahl pro Runde"
+ },
+ "Spremanje nije dostupno u ovom pregledniku. Ostavi stranicu otvorenom da igra ostane sačuvana.": {
+  "en": "Saving is unavailable in this browser. Keep this page open to preserve your game.",
+  "de": "Speichern ist in diesem Browser nicht möglich. Lass die Seite geöffnet, um dein Spiel zu behalten."
+ },
+ "Svatko baca jednu strelicu prema bullu. Strelicama uz imena složi poredak od najbližeg prema najdaljem. Izjednačeni igrači bacaju ponovno.": {
+  "en": "Everyone throws one dart at the bull. Use the arrows beside the names to order players from closest to furthest. Tied players throw again.",
+  "de": "Jeder wirft einen Dart aufs Bull. Ordne die Spieler mit den Pfeilen vom nächsten zum weitesten Treffer. Bei Gleichstand wird erneut geworfen."
+ },
+ "Prvi na popisu prvi baca. Redoslijed možeš prilagoditi prije početka.": {
+  "en": "The first player on the list throws first. You can adjust the order before starting.",
+  "de": "Der erste Spieler auf der Liste wirft zuerst. Vor dem Start kannst du die Reihenfolge anpassen."
+ },
+ "Potez završen. Izvadi strelice pa nastavi.": {
+  "en": "Turn complete. Retrieve your darts, then continue.",
+  "de": "Aufnahme beendet. Darts herausnehmen und weiterspielen."
+ },
+ "U X01 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.": {
+  "en": "In X01, enter the field you actually hit, even before opening. The scorer applies your selected in and out rules.",
+  "de": "Gib bei X01 das tatsächlich getroffene Feld ein, auch vor dem Einstieg. Der Zähler wendet die gewählten Ein- und Ausstiegsregeln an."
+ },
+ "Opis se nije učitao. Provjeri vezu i pokušaj ponovno.": {
+  "en": "That did not load. Check your connection and try again.",
+  "de": "Das wurde nicht geladen. Prüfe die Verbindung und versuche es erneut."
  }
 }

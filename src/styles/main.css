@@ -160,6 +160,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Longer descriptions grow into the space under the button, so the page below stays put. */
 .moods { min-height: 21rem; }
 .moods .button-line { margin-top: 32px; }
+.mood-error { margin-top: 12px; color: var(--color-muted); }
 
 /* Scorer */
 .scorer { background: var(--color-raised); }

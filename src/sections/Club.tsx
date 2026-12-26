@@ -11,6 +11,7 @@ const first: Mood = { name: "Skoro precizni", text: "Plan je bio dobar. Meta ima
 function Moods() {
   const { t } = useLanguage();
   const [mood, setMood] = useState(first);
+  const [offline, setOffline] = useState(false);
   const deck = useRef<Mood[]>([]);
   async function next() {
     if (!deck.current.length) {
@@ -23,6 +24,7 @@ function Moods() {
       deck.current = shuffled;
     }
     setMood(deck.current.pop()!);
+    setOffline(false);
   }
   return (
     <div className="moods">
@@ -30,8 +32,9 @@ function Moods() {
       <div aria-live="polite" aria-atomic="true">
         <p className="mood-name">{t(mood.name)}</p>
         <p className="mood-text">{t(mood.text)}</p>
+        {offline && <p className="mood-error">{t("Opis se nije učitao. Provjeri vezu i pokušaj ponovno.")}</p>}
       </div>
-      <button className="button-line" data-feel="press" onClick={() => void next().catch(() => {})}>{t("Ipak nismo")}</button>
+      <button className="button-line" data-feel="press" onClick={() => void next().catch(() => setOffline(true))}>{t("Ipak nismo")}</button>
     </div>
   );
 }
