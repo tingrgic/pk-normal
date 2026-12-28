@@ -4,8 +4,8 @@
 face, and lets one real dartboard do the showing.
 
 **Best of both (28 December 2026, the owner's request).** From the first version: the nerve,
-meaning huge type, black, white and red, short dry lines, the 180 descriptions, the big initials
-and the dart as a sign. From the second: the calm, meaning the real board, the next match on the
+meaning huge type, black, white and red, short dry lines, the 180 descriptions and
+the dart as a sign. From the second: the calm, meaning the real board, the next match on the
 first screen, open lists, sourced facts, and tools that open in place. Not brought back: the shop,
 the forecasts, numbered labels, outline type, cards and the plate joke.
 
@@ -35,6 +35,11 @@ sisal, raised wires, a wire number ring, one lamp and its shadow; the dart (`src
 is turned from one profile. It renders only while something moves. It can be skipped and
 replayed, never blocks scrolling, and is replaced by a still for reduced motion, for failed
 WebGL and without JavaScript.
+
+**Nine darts.** The team has nine players and a perfect leg of 501 takes nine darts, so the team's
+picture is that leg: treble 20, treble 19, bull, three times over. Going down the list throws them one
+by one and counts 501 down to 0. It shows an ideal leg, not anyone's result. If the squad is no longer
+nine, the picture has to go or change (a test says so).
 
 **Start.** The throw is the first thing the page does. The scene file is requested from the head,
 runs without React and warms the graphics card up before the first frame; React arrives when the
