@@ -26,7 +26,7 @@ for (const [width, height] of viewports) {
     await page.goto("/");
     await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const name of ["Utakmice", "Ekipa", "Klub", "Brojač", "Kontakt"]) {
+    for (const name of ["Danas smo", "Utakmice", "Svatko svoj. Zajedno Normal.", "Novo ime. Isti gušt.", "Ti bacaj. Mi brojimo.", "Tvoj sljedeći potez."]) {
       await expect(page.getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
     }
     await expect(page.locator(".club-email")).toHaveAttribute("href", "mailto:pikadonormal@gmail.com");
@@ -151,7 +151,7 @@ test("without JavaScript the whole page and its navigation are still there", asy
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".scene-poster")).toBeVisible();
+  await expect(page.locator(".scene-frame noscript img")).toBeVisible();
   await expect(page.locator(".header-nav a").first()).toBeVisible();
   await expect(page.locator(".next-teams")).toContainText("NORMAL");
   await expect(page.locator(".players a")).toHaveCount(9);
@@ -180,7 +180,7 @@ test("every local anchor resolves and every player links to the federation", asy
 });
 
 test("skip works before the 3D module has loaded", async ({ page }) => {
-  await page.route(/\/assets\/three-.*\.js/, async (route) => {
+  await page.route(/\/assets\/scene-.*\.js/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     await route.continue();
   });

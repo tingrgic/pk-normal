@@ -1,13 +1,7 @@
 import { useState } from "react";
+import { numbers, ring } from "./boardGeometry";
 import { useLanguage } from "../i18n/Language";
 
-const numbers = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
-const point = (radius: number, degrees: number) => {
-  const angle = (degrees * Math.PI) / 180;
-  return (radius * Math.sin(angle)).toFixed(1) + " " + (-radius * Math.cos(angle)).toFixed(1);
-};
-const ring = (inner: number, outer: number, from: number, to: number) =>
-  `M${point(outer, from)}A${outer} ${outer} 0 0 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 0 0 ${point(inner, from)}Z`;
 type Field = { label: string; points: number; path?: string; radius?: number };
 // Official board radii in millimetres: bulls 6.35 / 15.9, treble 99-107, double 162-170.
 const fields: Field[] = numbers.flatMap((n, i): Field[] => {
@@ -23,6 +17,7 @@ const fields: Field[] = numbers.flatMap((n, i): Field[] => {
   { label: "50", points: 50, radius: 6.35 },
 ]);
 
+const image = (name: string) => import.meta.env.BASE_URL + name + ".webp";
 type Dart = { x: number; y: number; label: string; points: number };
 /**
  * Three darts on a real board. Pointer-only by nature; the full counter beside it
@@ -42,13 +37,15 @@ export default function Board() {
   const total = darts.reduce((sum, dart) => sum + dart.points, 0);
   return (
     <div className="board">
+      <div className="board-face">
+      <img src={image("board-700")} srcSet={`${image("board-700")} 700w, ${image("board")} 1200w`} sizes="(max-width: 760px) 90vw, 640px" width="700" height="700" alt="" loading="lazy" />
       <svg viewBox="-230 -230 460 460" role="img" aria-label={t("Pikado ploča")} onClick={hit}>
-        <image href={import.meta.env.BASE_URL + "board.webp"} x="-230" y="-230" width="460" height="460" />
         {fields.map((field, i) => field.path
           ? <path key={i} data-field={i} d={field.path} />
           : <circle key={i} data-field={i} r={field.radius} />)}
         {darts.map((dart, i) => <g key={i} className="board-dart" transform={`translate(${dart.x} ${dart.y})`}><circle r="7" /><circle r="2.5" /></g>)}
       </svg>
+      </div>
       <p className="board-score" aria-live="polite">
         {darts.length ? <><span>{darts.map((dart) => dart.label).join(" + ")} = </span><strong>{total}</strong></> : t("Pogodi tri polja, zbroj je tu.")}
       </p>

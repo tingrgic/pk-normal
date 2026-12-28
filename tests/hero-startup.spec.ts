@@ -4,7 +4,7 @@ test("slow scene loading shows the opening image and early skip cannot restart t
   await page.setViewportSize({ width: 1440, height: 900 });
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
-  await page.route(/\/assets\/three-.*\.js/, async (route) => {
+  await page.route(/\/assets\/scene-.*\.js/, async (route) => {
     await gate;
     await route.continue();
   });
@@ -41,7 +41,7 @@ test("desktop startup loads reflections in parallel and reaches the first frame 
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
   const timing = await page.evaluate(() => {
     const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
-    const scene = resources.find((entry) => /\/assets\/three-.*\.js/.test(entry.name))!;
+    const scene = resources.find((entry) => /\/assets\/scene-.*\.js/.test(entry.name))!;
     const reflections = resources.filter((entry) => entry.name.endsWith("/studio-reflections.webp"));
     return {
       firstFrameMs: Math.round(performance.getEntriesByName("hero-first-frame")[0].startTime),
@@ -65,16 +65,16 @@ test("reduced motion and direct tool routes do not request the cinema", async ({
   await page.goto("/");
   await expect(page.locator(".scene-poster")).toBeVisible();
   await expect(page.locator(".scene-opening")).toBeHidden();
-  expect(requests.some((url) => /\/assets\/three-|studio-reflections/.test(url))).toBe(false);
+  expect(requests.some((url) => /\/assets\/scene-|studio-reflections/.test(url))).toBe(false);
   await page.goto("about:blank");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   requests.length = 0;
   await page.goto("/#brojac");
   await expect(page.locator(".counter")).toBeVisible();
-  expect(requests.some((url) => /\/assets\/three-|studio-reflections/.test(url))).toBe(false);
+  expect(requests.some((url) => /\/assets\/scene-|studio-reflections/.test(url))).toBe(false);
   await page.goto("/");
   await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
-  expect(requests.some((url) => /\/assets\/three-/.test(url))).toBe(true);
+  expect(requests.some((url) => /\/assets\/scene-/.test(url))).toBe(true);
 });
 
 test("missing reflections still allow the flight and context loss preserves the final poster", async ({ page }) => {
@@ -145,3 +145,27 @@ for (const [width, height] of [[768, 1024], [820, 1180], [834, 1194], [1024, 136
     expect(colours).toBeLessThan(24);
   });
 }
+
+test("the throw comes first: it needs nothing from the rest of the site and the rest waits for it", async ({ page }) => {
+  const order: string[] = [];
+  page.on("request", (request) => order.push(request.url().split("/").pop()!));
+  await page.route(/\/assets\/main-.*\.js/, (route) => route.abort());
+  await page.goto("/");
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
+  await expect(page.locator(".scene-frame canvas")).toBeVisible();
+  const at = (pattern: RegExp) => order.findIndex((name) => pattern.test(name));
+  expect(at(/^scene-/)).toBeGreaterThanOrEqual(0);
+  expect(at(/^scene-/)).toBeLessThan(at(/^main-/));
+  expect(order.filter((name) => /^(?:board|hero-poster|moods|maplibre|catalog)/.test(name))).toEqual([]);
+});
+
+test("a button pressed in mid-flight works as soon as the page can answer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", /side|orbit|follow/, { timeout: 15000 });
+  await page.getByRole("button", { name: "Izbornik" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  // Taking the running scene over must not start the throw again.
+  await expect(page.locator(".hero")).not.toHaveAttribute("data-phase", "loading");
+  await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete", { timeout: 15000 });
+});

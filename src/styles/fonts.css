@@ -1,0 +1,8 @@
+/* Barlow and Barlow Condensed (OFL), cut down to Western and Central European letters, one file per weight. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); }
+/* Stand-ins with the same width and height, so nothing moves when the real ones arrive. */
+@font-face { font-family: "Barlow stand-in"; font-weight: 400; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 93.4%; ascent-override: 107%; descent-override: 21.4%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow stand-in"; font-weight: 600; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 89.8%; ascent-override: 111.4%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed stand-in"; font-weight: 700; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 67.5%; ascent-override: 148%; descent-override: 29.6%; line-gap-override: 0%; }

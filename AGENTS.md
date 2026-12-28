@@ -6,19 +6,22 @@ An original Croatian one-page darts club website. Static-deployable, accurate an
 
 ## DESIGN PRINCIPLES
 
-Say normal things plainly and let one real dartboard do the showing. See `docs/design.md`. Preserve premium visual quality. No generic UI components without a documented reason.
+Say normal things plainly, in the club's own dry voice, and let one real dartboard do the showing. See `docs/design.md`. Preserve premium visual quality. No generic UI components without a documented reason.
 
 ## VISUAL RULES
 
-Flat full-width fields, hairline rules, square edges, open lists. No stock people, fake crests or portraits, cards, decorative dashboards, numbered or eyebrow labels, outline type or slogans.
+Flat full-width fields, hairline rules, square edges, open lists. No stock people, fake crests or portraits, cards, decorative dashboards, numbered or eyebrow labels, or outline type. The dart icon marks players and venues only.
 
 ## TYPOGRAPHY RULES
 
-Barlow Condensed 700 display; Barlow 400/600 body. Local font files, Croatian glyphs. Use the scale tokens in `src/styles/main.css`; no readable text under 14px. One semantic H1. Sentence case, except NORMAL and official team names.
+Barlow Condensed 700 display; Barlow 400/600 body. Local font files, Croatian glyphs. Use the scale tokens in `src/styles/main.css`; no readable text under 14px. One semantic H1. The big section headings are
+uppercase (`.shout`) and end in a full stop where they are sentences; everything else is sentence case, except NORMAL and
+official team names. The fonts in `src/fonts/` are cut to the characters in use: a new letter outside Croatian, English
+and German needs a new cut.
 
 ## COLOR RULES
 
-Dartboard colours: black #0d0d0c, sisal #e6dfcd (matches), ring green #174430 (team), signal red #ed382b (next match, main action, contact; dark text on it), warm white #f0eee8 text, muted #b0aea6.
+Dartboard colours: black #0d0d0c, sisal #e6dfcd (matches), signal red #ed382b (the full stop, next match, main action, contact; dark text on it), warm white #f0eee8 (text, and the team's field), muted #b0aea6. Green only on the dartboard itself.
 
 ## SPACING SYSTEM
 
@@ -26,7 +29,10 @@ Dartboard colours: black #0d0d0c, sisal #e6dfcd (matches), ring green #174430 (t
 
 ## MOTION RULES
 
-GSAP orchestrates a real Three.js side-to-rear dart flight and impact. Native scrolling. No scroll hijacking, no scroll-triggered reveals. Stop rendering after motion, pause hidden scenes, dispose resources. Replay and skip always accessible.
+GSAP orchestrates a real Three.js side-to-rear dart flight and impact. The throw starts before
+everything else: `src/boot.ts` runs the scene on the served page and brings React in only when the flight ends, the visitor
+touches something, or the scene is late. The scene must import nothing from the rest of the site and must be warmed up
+(textures, shaders, shadows) before the first frame. Native scrolling. No scroll hijacking, no scroll-triggered reveals. Stop rendering after motion, pause hidden scenes, dispose resources. Replay and skip always accessible.
 
 ## ACCESSIBILITY RULES
 
@@ -42,7 +48,7 @@ Facts live in `src/data/`, source records in docs/sources.md. Owner-provided mem
 
 ## PERFORMANCE RULES
 
-Budgets in `scripts/check-budgets.mjs`. Lazy Three.js chunk, capped DPR, procedural geometry, one shadow map, no postprocessing or continuous render loop. Fonts self-hosted. No analytics or tracking.
+Budgets in `scripts/check-budgets.mjs`. Three.js in its own file, asked for in the head; site script, posters and the board picture wait for it. The stylesheet and the display face travel inside the page. Capped DPR, procedural geometry, one shadow map, no postprocessing or continuous render loop. Fonts self-hosted. No analytics or tracking.
 
 ## CODE QUALITY RULES
 

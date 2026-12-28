@@ -1,7 +1,8 @@
-export type Language = "hr" | "en" | "de";
+import type { Language } from "./choice";
+export type { Language };
+export { isLanguage } from "./choice";
 export type Messages = Record<string, { en: string; de: string }>;
 export const locales: Record<Language, string> = { hr: "hr-HR", en: "en-GB", de: "de-DE" };
-export const isLanguage = (value: unknown): value is Language => value === "hr" || value === "en" || value === "de";
 
 // Croatian is the source text. The catalogue is fetched only when someone picks another language.
 const messages: Messages = {};

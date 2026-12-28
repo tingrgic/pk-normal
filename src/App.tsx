@@ -9,6 +9,7 @@ import { useLanguage } from "./i18n/Language";
 import Club from "./sections/Club";
 import Contact from "./sections/Contact";
 import Hero from "./sections/Hero";
+import Moods from "./sections/Moods";
 import Matches from "./sections/Matches";
 import Scorer from "./sections/Scorer";
 import Team from "./sections/Team";
@@ -23,6 +24,7 @@ export default function App() {
       <Navigation />
       <main id="main">
         <Hero />
+        <Moods />
         <Matches />
         <Team />
         <Club />

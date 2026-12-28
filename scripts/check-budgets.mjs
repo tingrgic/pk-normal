@@ -4,8 +4,9 @@ const out = process.env.OUT_DIR || "dist";
 
 const assets = readdirSync(out + "/assets");
 for (const [label, pattern, budget] of [
-  ["Initial JS (app + shared motion/runtime)", /^(?:index|motion|rolldown-runtime)-.*\.js$/, 160_000],
-  ["Deferred scene", /^three-.*\.js$/, 175_000],
+  ["Start script (runs before the throw)", /^(?:index|preload-helper|rolldown-runtime)-.*\.js$/, 6_000],
+  ["Site (interactive part)", /^main-.*\.js$/, 90_000],
+  ["Deferred scene", /^scene-.*\.js$/, 175_000],
 ]) {
   const files = assets.filter((name) => pattern.test(name));
   if (!files.length) throw new Error(`Missing ${label} JavaScript bundle`);
@@ -14,7 +15,7 @@ for (const [label, pattern, budget] of [
   if (bytes > budget) throw new Error(`${label} exceeds its compressed JavaScript budget`);
 }
 const html = readFileSync(out + "/index.html", "utf8");
-if (/<link[^>]+rel="modulepreload"[^>]+href="[^"]*(?:three-|CityMap-|VenueMap-|maplibre)/.test(html)) {
+if (/<link[^>]+rel="modulepreload"[^>]+href="[^"]*(?:scene-|CityMap-|VenueMap-|maplibre)/.test(html)) {
   throw new Error("Scene or map has leaked into the initial module preloads");
 }
 // The shop and the duels are switched off for launch: nothing of them may reach visitors.

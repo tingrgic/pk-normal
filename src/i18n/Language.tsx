@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { isLanguage, loadTranslations, locales, translate, type Language } from "./translate";
+import { isLanguage, LANGUAGE_KEY } from "./choice";
+import { loadTranslations, locales, translate, type Language } from "./translate";
 
-export const LANGUAGE_KEY = "pk-normal-language-v1";
 /** Croatian one-letter words (u, s, i…) stay with the next word instead of ending a line. */
 const onScreen = (text: string, language: Language) =>
   language === "hr" ? text.replace(/(^|\s)([aiosukvz]) (?=\S)/gi, "$1$2\u00a0") : text;

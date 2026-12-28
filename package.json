@@ -19,8 +19,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-condensed": "^5.2.8",
     "@playwright/test": "^1.58.2",
     "@types/node": "^26.6.2",
     "@types/react": "^19.2.0",

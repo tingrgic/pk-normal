@@ -15,7 +15,7 @@ export default function Scorer() {
       ) : (
         <div className="scorer-intro">
           <div>
-            <h2>{t("Brojač")}</h2>
+            <h2 className="shout">{t("Ti bacaj.")} <span>{t("Mi brojimo.")}</span></h2>
             <p className="lead">{t("Upisuješ pogotke, brojač računa ostatak, prosjek i izlaz. Za jednog do deset igrača.")}</p>
             <p>{t("X01 od 301 do 1001, Cricket, Cut-throat, Count Up, Around the Clock i Shanghai. Bez prijave, igra ostaje spremljena na tvom uređaju.")}</p>
             <a className="button" data-feel="press" href="#brojac">{t("Otvori brojač")}</a>

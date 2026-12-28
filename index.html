@@ -9,14 +9,7 @@
     <meta name="theme-color" content="#0d0d0c" />
     <link
       rel="preload"
-      href="/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2"
+      href="/src/fonts/barlow-400.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -44,12 +37,11 @@
     <div id="root"></div>
     <noscript>
       <style>
-        .scene-frame canvas, .scene-opening, .throw-again, .menu-open, .languages { display: none !important; }
-        .scene-poster { visibility: visible !important; }
+        .scene-frame canvas, .scene-poster, .scene-opening, .throw-again, .menu-open, .languages { display: none !important; }
         .header { flex-wrap: wrap; }
         .header-nav { display: flex !important; flex-wrap: wrap; }
       </style>
     </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/boot.ts"></script>
   </body>
 </html>

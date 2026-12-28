@@ -6,7 +6,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     let release!: () => void;
     const sceneReady = new Promise<void>((resolve) => { release = resolve; });
     if (reducedMotion === "no-preference") {
-      await page.route(/\/assets\/three-.*\.js/, async (route) => {
+      await page.route(/\/assets\/scene-.*\.js/, async (route) => {
         await sceneReady;
         await route.continue();
       });

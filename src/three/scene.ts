@@ -54,6 +54,7 @@ export function createCinema(
   scene.add(rim);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
 
   const small = Math.min(canvas.clientWidth, canvas.clientHeight) < 700;
   lamp.shadow.mapSize.setScalar(small ? 1024 : 2048);
@@ -123,6 +124,12 @@ export function createCinema(
       await renderer.compileAsync(scene, camera);
       if (disposed || failed) return;
       ready = true;
+      if (!(pendingSkip || reduced)) {
+        warmUp();
+        // The clock starts on a free frame, once the GPU has worked through all that.
+        await new Promise(requestAnimationFrame);
+        if (disposed || failed) return;
+      }
       if (pendingSkip || reduced) end();
       else replay();
     } catch {
@@ -132,13 +139,33 @@ export function createCinema(
       onFinish();
     }
   }
+  /** Draws the last and the first view once, unseen: textures and shadows reach the GPU now, not in mid-flight. */
+  function warmUp() {
+    Object.assign(state, { z: 0, blend: 1, angle: 0 });
+    render();
+    Object.assign(state, { z: 11, blend: 0, radius: composition.followRadius, targetZ: 11 });
+    render();
+    const gl = renderer.getContext();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  }
+  /** A slow GPU gets fewer pixels while things move and all of them back for the still. */
+  let slow = 0;
+  const watch = (_: number, delta: number) => {
+    slow = delta > 26 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow < 5) return;
+    gsap.ticker.remove(watch);
+    if (renderer.getPixelRatio() <= 1) return;
+    sharpness(1);
+    render();
+  };
+  function sharpness(limit: number) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, limit));
+  }
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
     if (width === 0 || height === 0) return;
     composition = compositionFor(width, height);
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, composition.dpr),
-    );
+    sharpness(composition.dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.fov = composition.fov;
@@ -186,10 +213,14 @@ export function createCinema(
     camera.position.copy(flightCamera).lerp(finalCamera, state.blend);
     target.lerp(finalTarget, state.blend);
     camera.lookAt(target);
+    // The dart is still far from the lamp's cone on the way in, so its shadow can wait.
+    renderer.shadowMap.needsUpdate = state.z < 15;
     renderer.render(scene, camera);
   }
   function end() {
     settled = true;
+    gsap.ticker.remove(watch);
+    sharpness(composition.dpr);
     state.z = 0;
     state.blend = 1;
     state.angle = 0;
@@ -224,6 +255,8 @@ export function createCinema(
       quiver: 1,
     });
     onPhase("side");
+    slow = 0;
+    gsap.ticker.add(watch);
     timeline = gsap.timeline({ onUpdate: render, onComplete: end });
     const rate = composition.rate;
     timeline
@@ -287,6 +320,7 @@ export function createCinema(
     },
     dispose() {
       disposed = true;
+      gsap.ticker.remove(watch);
       timeline?.kill();
       observer.disconnect();
       ro.disconnect();

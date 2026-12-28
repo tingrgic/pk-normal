@@ -37,17 +37,19 @@ const project = ([lng, lat]: [number, number]) => [(lng - 15.875) * 2000, (45.85
 function MapPreview() {
   const { t } = useLanguage();
   return (
-    <svg className="map-preview" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <image href={import.meta.env.BASE_URL + "maps/zagreb-context.svg"} width="560" height="320" />
+    <div className="map-preview" aria-hidden="true">
+      <img src={import.meta.env.BASE_URL + "maps/zagreb-context.svg"} width="560" height="320" alt="" loading="lazy" />
+      <svg viewBox="0 0 560 320">
       {[...venues].reverse().map((venue) => {
         const [x, y] = project(venue.coordinates);
         const home = venue.id === "quattro";
-        return <circle key={venue.id} cx={x} cy={y} r={home ? 8 : 5} className={home ? "is-home" : undefined} />;
+        return <image key={venue.id} className={home ? "is-home" : undefined} href={import.meta.env.BASE_URL + "dart-marker.svg"} x={x - (home ? 20 : 12)} y={y - (home ? 47.5 : 28.5)} width={home ? 40 : 24} height={home ? 50 : 30} />;
       })}
       <text x="204" y="140" textAnchor="middle" className="is-place">Zagreb</text>
       <text x="214" y="226" textAnchor="middle" className="is-place">Sava</text>
-      <text x="462" y="51" textAnchor="middle">CB Quattro, {t("doma")}</text>
-    </svg>
+      <text x="430" y="32" textAnchor="end">CB Quattro, {t("doma")}</text>
+      </svg>
+    </div>
   );
 }
 
@@ -62,7 +64,7 @@ export default function Matches() {
   return (
     <section className="section matches" id="utakmice" aria-labelledby="matches-title">
       <header className="section-head">
-        <h2 id="matches-title">{t("Utakmice")}</h2>
+        <h2 className="shout" id="matches-title">{t("Utakmice")}</h2>
         <p>{t("{league}, sezona {season}.", { league: t(atlasMeta.league), season: atlasMeta.season })}</p>
       </header>
       <div className="matches-lists">
@@ -102,7 +104,7 @@ export default function Matches() {
             <MapPreview />
             <div className="venues-copy">
               <div>
-                <h3 id="venues-title">{t("Igrališta na karti")}</h3>
+                <h3 className="shout" id="venues-title">{t("Grad je teren.")}</h3>
                 <p>{t("Sva igrališta na kojima igramo ove sezone, s adresama i uputama za dolazak.")}</p>
               </div>
               <a className="button-line" data-feel="press" href="#karta">{t("Otvori kartu")}</a>

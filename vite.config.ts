@@ -17,12 +17,6 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), keepHidden],
   build: {
     outDir: process.env.OUT_DIR || "dist",
-    rollupOptions: {
-      output: {
-        // Three.js, with the GSAP timeline that only the scene uses, loads after the page.
-        manualChunks: (id) => id.includes("/three/") ? "three" : undefined,
-      },
-    },
   },
   server: { port: 5173, strictPort: true },
 }));

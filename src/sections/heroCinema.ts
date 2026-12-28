@@ -1,29 +1,59 @@
-let modulePromise: Promise<typeof import("../three/scene")> | undefined;
+import type { Cinema, CinemaPhase } from "../three/scene";
 
 const tools = ["#brojac", "#karta", ...(__SHOW_DUELS__ ? ["#dvoboji"] : []), ...(__SHOW_SHOP__ ? ["#shop"] : [])];
 export function isClubPage() {
   return !tools.includes(location.hash);
 }
 
-export function loadCinema() {
-  // Share the early request with the hero, including React's development remount.
-  return (modulePromise ??= import("../three/scene").catch((error) => {
-    modulePromise = undefined;
-    throw error;
-  }));
+let modulePromise: Promise<typeof import("../three/scene")> | undefined;
+let arrived = false;
+/** The scene's code is here, so from now on the main thread belongs to the throw. */
+export const sceneArrived = () => arrived;
+function loadCinema() {
+  return (modulePromise ??= import("../three/scene").then(
+    (module) => {
+      arrived = true;
+      return module;
+    },
+    (error) => {
+      modulePromise = undefined;
+      throw error;
+    },
+  ));
 }
 
-export function prepareHero() {
-  if (!isClubPage() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!document.querySelector('link[data-hero-reflections]')) {
-    const preload = document.createElement("link");
-    preload.rel = "preload";
-    preload.as = "image";
-    preload.crossOrigin = "anonymous";
-    preload.href = import.meta.env.BASE_URL + "studio-reflections.webp";
-    preload.dataset.heroReflections = "";
-    document.head.append(preload);
-  }
-  // A failed speculative request must not become an unhandled rejection.
-  void loadCinema().catch(() => {});
+export type Throw = {
+  cinema: Cinema | null;
+  phase: CinemaPhase;
+  onPhase: (phase: CinemaPhase) => void;
+  /** Settles when the scene exists; the flight starts by itself soon after. */
+  ready: Promise<void>;
+};
+export function beginThrow(canvas: HTMLCanvasElement, onPhase: (phase: CinemaPhase) => void): Throw {
+  const started: Throw = {
+    cinema: null,
+    phase: "loading",
+    onPhase,
+    ready: loadCinema().then(({ createCinema }) => {
+      started.cinema = createCinema(canvas, false, (phase) => {
+        started.phase = phase;
+        started.onPhase(phase);
+      }, () => {});
+    }),
+  };
+  return started;
+}
+
+let early: Throw | undefined;
+/** Throws the dart on the served page, before React has arrived. The hero takes it over later. */
+export function throwEarly(onPhase: (phase: CinemaPhase) => void) {
+  const canvas = document.querySelector<HTMLCanvasElement>(".scene-frame canvas");
+  if (!canvas) return;
+  early = beginThrow(canvas, onPhase);
+  return early;
+}
+export function takeOver() {
+  const started = early;
+  early = undefined;
+  return started;
 }

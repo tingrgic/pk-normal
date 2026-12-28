@@ -9,15 +9,17 @@ const browser = await chromium.launch({
   args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
 });
 const converter = await browser.newPage();
-const webp = async (png, file, quality) => {
-  const data = await converter.evaluate(async ([source, quality]) => {
+const webp = async (png, file, quality, width) => {
+  const data = await converter.evaluate(async ([source, quality, width]) => {
     const image = new Image();
     image.src = "data:image/png;base64," + source;
     await image.decode();
-    const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
-    canvas.getContext("2d").drawImage(image, 0, 0);
+    const canvas = Object.assign(document.createElement("canvas"), { width: width || image.width, height: width ? Math.round(image.height * width / image.width) : image.height });
+    const context = canvas.getContext("2d");
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/webp", quality).split(",")[1];
-  }, [png.toString("base64"), quality]);
+  }, [png.toString("base64"), quality, width]);
   writeFileSync(file, Buffer.from(data, "base64"));
   console.log(file, Math.round(data.length * 0.75 / 1024) + " KB");
 };
@@ -59,20 +61,25 @@ for (const [width, height, suffix] of [[1440, 900, ""], [768, 1024, "-tablet"], 
     const png = await page.screenshot({ omitBackground: true });
     await webp(png, `public/hero-${name}${suffix}.webp`, name === "poster" ? 0.7 : 0.84);
   }
-  if (!suffix) await webp(Buffer.from(await page.evaluate(() => window.__face()), "base64"), "public/board.webp", 0.72);
+  if (!suffix) {
+    const face = Buffer.from(await page.evaluate(() => window.__face()), "base64");
+    await webp(face, "public/board.webp", 0.72);
+    await webp(face, "public/board-700.webp", 0.72, 700);
+  }
   await page.close();
 }
 
-const font = readFileSync("node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2").toString("base64");
+const font = readFileSync("src/fonts/barlow-condensed-700.woff2").toString("base64");
 const board = readFileSync("public/hero-poster.webp").toString("base64");
 const share = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await share.setContent(`<style>
   @font-face { font-family: B; src: url(data:font/woff2;base64,${font}); font-weight: 700; }
   body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0d0d0c; color: #f0eee8; font: 700 40px/1 B; }
   h1 { position: absolute; left: 52px; top: 40px; margin: 0; font-size: 300px; line-height: .8; letter-spacing: -.015em; }
-  img { position: absolute; height: 660px; left: 322px; top: 16px; }
+  h1 i { position: absolute; left: 862px; bottom: 0; width: 62px; height: 62px; border-radius: 50%; background: #ed382b; }
+  img { position: absolute; height: 660px; left: 340px; top: 34px; }
   p { position: absolute; left: 60px; bottom: 56px; margin: 0; font-size: 64px; }
-</style><h1>NORMAL</h1><img src="data:image/webp;base64,${board}"><p>Pikado klub iz Zagreba</p>`);
+</style><h1>NORMAL<i></i></h1><img src="data:image/webp;base64,${board}"><p>Pikado klub iz Zagreba</p>`);
 await share.evaluate(() => document.fonts.ready);
 await share.screenshot({ path: "public/share.jpg", type: "jpeg", quality: 86 });
 

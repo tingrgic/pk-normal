@@ -575,18 +575,6 @@
   "en": "Contact",
   "de": "Kontakt"
  },
- "Želiš igrati?": {
-  "en": "Want to play?",
-  "de": "Willst du spielen?"
- },
- "Javi se mailom ili porukom na Instagramu.": {
-  "en": "Send us an email or a message on Instagram.",
-  "de": "Schreib uns eine E-Mail oder eine Nachricht auf Instagram."
- },
- "Piši nam": {
-  "en": "Email us",
-  "de": "E-Mail schreiben"
- },
  "Klub traži sponzora. Javi se i dogovorit ćemo detalje.": {
   "en": "The club is looking for a sponsor. Get in touch and we will work out the details.",
   "de": "Der Klub sucht einen Sponsor. Melde dich, dann besprechen wir die Details."
@@ -870,5 +858,73 @@
  "U X01 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.": {
   "en": "In X01, enter the field you actually hit, even before opening. The scorer applies your selected in and out rules.",
   "de": "Gib bei X01 das tatsächlich getroffene Feld ein, auch vor dem Einstieg. Der Zähler wendet die gewählten Ein- und Ausstiegsregeln an."
+ },
+ "Danas smo": {
+  "en": "Today we are",
+  "de": "Heute sind wir"
+ },
+ "Normal je imati svoj đir.": {
+  "en": "Normal is having your own style.",
+  "de": "Normal ist, seinen eigenen Stil zu haben."
+ },
+ "Opis ekipe": {
+  "en": "Describing the team",
+  "de": "Beschreibung des Teams"
+ },
+ "Prethodni opis": {
+  "en": "Previous description",
+  "de": "Vorherige Beschreibung"
+ },
+ "Sljedeći opis": {
+  "en": "Next description",
+  "de": "Nächste Beschreibung"
+ },
+ "Opis se nije učitao. Provjeri vezu i pokušaj ponovno.": {
+  "en": "That did not load. Check your connection and try again.",
+  "de": "Das wurde nicht geladen. Prüfe die Verbindung und versuche es erneut."
+ },
+ "Svatko svoj.": {
+  "en": "All different.",
+  "de": "Jeder anders."
+ },
+ "Zajedno": {
+  "en": "Together",
+  "de": "Zusammen"
+ },
+ "Novo ime.": {
+  "en": "New name.",
+  "de": "Neuer Name."
+ },
+ "Isti": {
+  "en": "Same",
+  "de": "Gleiche"
+ },
+ "gušt.": {
+  "en": "passion.",
+  "de": "Leidenschaft."
+ },
+ "Grad je teren.": {
+  "en": "The city is our ground.",
+  "de": "Die Stadt ist unser Spielfeld."
+ },
+ "Ti bacaj.": {
+  "en": "You throw.",
+  "de": "Du wirfst."
+ },
+ "Mi brojimo.": {
+  "en": "We count.",
+  "de": "Wir zählen."
+ },
+ "Tvoj sljedeći": {
+  "en": "Your next",
+  "de": "Dein nächster"
+ },
+ "potez.": {
+  "en": "move.",
+  "de": "Wurf."
+ },
+ "Imaš dobru ruku? Ili samo dobru volju? Javi se.": {
+  "en": "Got a steady hand? Or just a willing spirit? Get in touch.",
+  "de": "Hast du eine ruhige Hand? Oder einfach Lust, dabei zu sein? Melde dich."
  }
 }

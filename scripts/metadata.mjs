@@ -5,13 +5,11 @@ const out = process.env.OUT_DIR || "dist";
 // The error page stands alone, so it borrows the site's fonts by their hashed names.
 const missing = readFileSync(out + "/404.html", "utf8");
 const faces = readdirSync(out + "/assets").flatMap((file) => {
-  const [, name, ext, weight] = file.match(/^(barlow(?:-condensed)?)-latin(-ext)?-(\d+)-normal-.*\.woff2$/) || [];
-  if (!name) return [];
-  const family = name === "barlow" ? "Barlow" : "Barlow Condensed";
-  const range = ext ? "U+0100-02FF, U+1E00-1EFF" : "U+0000-00FF, U+2000-206F";
-  return `@font-face { font-family: "${family}"; font-weight: ${weight}; font-display: swap; src: url("${process.env.SITE_BASE || "/"}assets/${file}") format("woff2"); unicode-range: ${range}; }`;
+  const [, condensed, weight] = file.match(/^barlow(-condensed)?-(\d+)-.*\.woff2$/) || [];
+  if (!weight) return [];
+  return `@font-face { font-family: "Barlow${condensed ? " Condensed" : ""}"; font-weight: ${weight}; font-display: swap; src: url("${process.env.SITE_BASE || "/"}assets/${file}") format("woff2"); }`;
 });
-if (!missing.includes("/* fonts */") || faces.length !== 6) throw Error("404.html did not get its fonts");
+if (!missing.includes("/* fonts */") || faces.length !== 3) throw Error("404.html did not get its fonts");
 writeFileSync(out + "/404.html", missing.replace("/* fonts */", () => faces.join("\n      ")));
 
 // Absolute URLs exist only once the address is known, so they are added at build time.
