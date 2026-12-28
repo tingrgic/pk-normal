@@ -68,23 +68,28 @@ export function createDart(anisotropy: number) {
   shape.closePath();
   const wing = new THREE.ShapeGeometry(shape, 8);
   wing.rotateX(Math.PI / 2);
+  // The far face is the same wing turned inside out, so both faces share one shader.
+  const reverse = wing.clone();
+  reverse.setIndex([...reverse.index!.array].reverse());
+  const normals = reverse.attributes.normal;
+  for (let i = 0; i < normals.count; i++) normals.setXYZ(i, -normals.getX(i), -normals.getY(i), -normals.getZ(i));
   // The upper wing reads outward and the other three inward, on both faces, so the name is
   // upright from the left on the way in and from the right once the dart is in the board.
   const prints = [flightPrint(true), flightPrint(false)];
-  for (const [side, upper] of [[THREE.FrontSide, true], [THREE.BackSide, true], [THREE.FrontSide, false], [THREE.BackSide, false]] as const) {
-    const map = new THREE.CanvasTexture(prints[(side === THREE.FrontSide) === upper ? 1 : 0]);
+  for (const [face, upper] of [[wing, true], [reverse, true], [wing, false], [reverse, false]] as const) {
+    const map = new THREE.CanvasTexture(prints[(face === wing) === upper ? 1 : 0]);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = anisotropy;
     map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    const mirrored = side === THREE.BackSide ? -1 : 1;
+    const mirrored = face === reverse ? -1 : 1;
     map.repeat.set(mirrored / width, 1 / (end - start));
     map.offset.set(mirrored < 0 ? 1 : 0, -start / (end - start));
     // Thin polyester: some light always comes through from the far side.
-    const material = new THREE.MeshStandardMaterial({ map, side, roughness: 0.34, metalness: 0.05, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.32 });
+    const material = new THREE.MeshStandardMaterial({ map, roughness: 0.34, metalness: 0.05, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.32 });
     for (const i of upper ? [1] : [0, 2, 3]) {
-      const fin = new THREE.Mesh(wing, material);
+      const fin = new THREE.Mesh(face, material);
       fin.rotation.z = (i * Math.PI) / 2;
-      fin.castShadow = side === THREE.FrontSide;
+      fin.castShadow = face === wing;
       dart.add(fin);
     }
   }

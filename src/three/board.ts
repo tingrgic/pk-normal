@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 /** Scene units per millimetre. A regulation board is 451 mm across. */
 const MM = 2.8 / 225.5;
@@ -154,13 +155,16 @@ export function createBoard(textureSize: number, anisotropy: number) {
   band.side = THREE.DoubleSide;
   add(shell, band);
 
-  const wire = new THREE.MeshStandardMaterial({ color: 0xd6d7d4, metalness: 0.95, roughness: 0.28 });
+  const wire = new THREE.MeshStandardMaterial({ color: 0xd6d7d4, metalness: 0.95, roughness: 0.28, side: THREE.DoubleSide });
+  // All wire is baked into two pieces, one that throws a shadow and one that does not. Together with the
+  // dart's metal it is a single shader, and compiling shaders is what the first throw waits for.
+  const flat: THREE.BufferGeometry[] = [], raised: THREE.BufferGeometry[] = [];
   for (const radius of [RADIUS.bull, RADIUS.outerBull, RADIUS.trebleIn, RADIUS.trebleOut, RADIUS.doubleIn, RADIUS.doubleOut]) {
-    add(new THREE.TorusGeometry(radius * MM, 0.0085, 6, radius < 20 ? 48 : 144), wire, 0.012);
+    flat.push(new THREE.TorusGeometry(radius * MM, 0.0085, 6, radius < 20 ? 48 : 144).translate(0, 0, 0.012));
   }
   // Blade wires: a ridge facing the thrower instead of a round bar.
   const length = (RADIUS.doubleOut - RADIUS.outerBull) * MM;
-  const blades = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0085, 0.0085, length, 4), wire, 20);
+  const blade = new THREE.CylinderGeometry(0.0085, 0.0085, length, 4);
   const place = new THREE.Object3D();
   for (let i = 0; i < 20; i++) {
     const angle = ((i + 0.5) * Math.PI) / 10;
@@ -168,14 +172,13 @@ export function createBoard(textureSize: number, anisotropy: number) {
     place.position.set(Math.sin(angle) * middle, Math.cos(angle) * middle, 0.012);
     place.rotation.set(0, 0, -angle);
     place.updateMatrix();
-    blades.setMatrixAt(i, place.matrix);
+    flat.push(blade.clone().applyMatrix4(place.matrix));
   }
-  group.add(blades);
+  blade.dispose();
 
   // The removable number ring stands clear of the face, so it throws a real shadow.
   const height = 21 * MM, lift = 0.07;
-  const ring = add(new THREE.TorusGeometry((RADIUS.numbers + 14.5) * MM, 0.011, 6, 144), wire, lift);
-  ring.castShadow = true;
+  raised.push(new THREE.TorusGeometry((RADIUS.numbers + 14.5) * MM, 0.011, 6, 144).translate(0, 0, lift));
   const uses = DIGITS.map(() => [] as THREE.Matrix4[]);
   NUMBERS.forEach((number, i) => {
     const angle = (i * Math.PI) / 10;
@@ -196,10 +199,10 @@ export function createBoard(textureSize: number, anisotropy: number) {
   });
   uses.forEach((matrices, digit) => {
     const curve = new THREE.CatmullRomCurve3(DIGITS[digit].map(([x, y]) => new THREE.Vector3((x - 0.3) * height, (y - 0.5) * height, 0)));
-    const mesh = new THREE.InstancedMesh(new THREE.TubeGeometry(curve, 56, 0.0135, 6), wire, matrices.length);
-    matrices.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
-    mesh.castShadow = true;
-    group.add(mesh);
+    const tube = new THREE.TubeGeometry(curve, 56, 0.0135, 6);
+    for (const matrix of matrices) raised.push(tube.clone().applyMatrix4(matrix));
   });
+  add(mergeGeometries(flat), wire);
+  add(mergeGeometries(raised), wire).castShadow = true;
   return group;
 }

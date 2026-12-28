@@ -139,12 +139,16 @@ export function createCinema(
       onFinish();
     }
   }
-  /** Draws the last and the first view once, unseen: textures and shadows reach the GPU now, not in mid-flight. */
+  /**
+   * Draws the finished view once, thumbnail-sized: textures, shaders and shadows reach the GPU now, not in
+   * mid-flight, and hardly any pixels are filled for it.
+   */
   function warmUp() {
+    const size = renderer.getSize(new THREE.Vector2());
     Object.assign(state, { z: 0, blend: 1, angle: 0 });
+    renderer.setViewport(0, 0, 32, 32);
     render();
-    Object.assign(state, { z: 11, blend: 0, radius: composition.followRadius, targetZ: 11 });
-    render();
+    renderer.setViewport(0, 0, size.x, size.y);
     const gl = renderer.getContext();
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   }
@@ -331,7 +335,6 @@ export function createCinema(
         if (!(object instanceof THREE.Mesh)) return;
         const material = object.material as THREE.MeshStandardMaterial;
         used.add(object.geometry).add(material);
-        if (object instanceof THREE.InstancedMesh) used.add(object);
         for (const texture of [material.map, material.bumpMap]) if (texture) used.add(texture);
       });
       used.forEach((item) => item.dispose());
