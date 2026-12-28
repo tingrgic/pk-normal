@@ -193,6 +193,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .dart { transition: translate 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .players a:hover .dart { translate: 6px -6px; }
 }
+@media (max-width: 1000px) {
+  .players a { flex-wrap: wrap; }
+  .players small { order: 3; width: 100%; margin-top: -4px; }
+}
 .team-source { max-width: none; margin-top: 24px; color: var(--color-ink-muted); }
 .team-source a { color: var(--color-ink); }
 .nine { position: sticky; top: 24px; align-self: start; margin: 0; }
@@ -281,8 +285,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .footer .wordmark { justify-self: start; }
 }
 @media (max-width: 520px) {
-  .players a { flex-wrap: wrap; }
-  .players small { order: 3; width: 100%; margin-top: -4px; }
   .map-preview text { font-size: 22px; }
 }
 
