@@ -10,7 +10,7 @@ Say normal things plainly, in the club's own dry voice, and let one real dartboa
 
 ## VISUAL RULES
 
-Flat full-width fields, hairline rules, square edges, open lists. No stock people, fake crests or portraits, cards, decorative dashboards, numbered or eyebrow labels, or outline type. The dart icon marks players and venues only.
+Flat full-width fields, hairline rules, square edges, open lists. No stock people, fake crests or portraits, cards, decorative dashboards, numbered or eyebrow labels, or outline type. The dart icon marks venues only.
 
 ## TYPOGRAPHY RULES
 

@@ -243,21 +243,32 @@ test("Klub holds the plain facts and nothing else", async ({ page }) => {
   }
 });
 
-test("nine players throw a perfect leg, one dart each, down to zero", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
+test("every line of the team's block runs from edge to edge, in all languages and widths", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const players = page.locator(".players a"), score = page.locator(".nine-score b");
-  await expect(players).toHaveCount(9);
-  await expect(page.locator(".nine-dart")).toHaveCount(9);
-  await expect(score).toHaveText("501");
-  for (const [i, left] of [441, 384, 334, 274, 217, 167, 107, 50, 0].entries()) {
-    await players.nth(i).hover();
-    await expect(score).toHaveText(String(left));
-    await expect(page.locator(".nine-dart.is-waiting")).toHaveCount(8 - i);
+  await expect(page.locator(".players a")).toHaveCount(9);
+  for (const language of ["Hrvatski", "English", "Deutsch"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.locator(".header-languages").getByRole("button", { name: language }).click();
+    for (const width of [320, 390, 699, 700, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const { lines, off, low } = await page.evaluate(() => {
+        const wall = document.querySelector(".wall")!.getBoundingClientRect();
+        const items = [...document.querySelectorAll<HTMLElement>(".players a, .wall-sum > *")].map((item) => {
+          const text = document.createRange();
+          text.selectNodeContents(item);
+          const { left, right } = text.getBoundingClientRect();
+          return { top: Math.round(item.getBoundingClientRect().top), left, right, height: item.getBoundingClientRect().height, link: item.tagName === "A" };
+        });
+        const rows = Map.groupBy(items, (item) => item.top);
+        return {
+          lines: rows.size,
+          off: [...rows.values()].filter((row) => Math.abs(row[0].left - wall.left) > 1 || Math.abs(row.at(-1)!.right - wall.right) > wall.width * 0.005 + 1
+            || row.some((item, i) => i > 0 && item.left < row[i - 1].right)).length,
+          low: items.filter((item) => item.link && item.height < 43.9).length,
+        };
+      });
+      expect({ lines, off, low }, `${language} ${width}`).toEqual({ lines: width < 700 ? 11 : 5, off: 0, low: 0 });
+    }
   }
-  await page.locator("#team-title").hover();
-  await expect(score).toHaveText("501");
-  await players.nth(2).focus();
-  await expect(score).toHaveText("334");
 });

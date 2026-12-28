@@ -20,59 +20,69 @@ export const club = {
   },
   checked: "16. 9. 2026.",
 };
+/** `width` is the name set in the display face, in em, full stop included; a test measures it again. */
 export const players = [
   {
     first: "Rikard",
     last: "Milašinović",
     role: "Predsjednik / kapetan",
     slug: "milasinovic-rikard",
+    width: 7.309,
   },
   {
     first: "Tin",
     last: "Grgić",
     role: "Igrač",
     slug: "grgic-tin",
+    width: 3.606,
   },
   {
     first: "Ivan",
     last: "Štimac",
     role: "Igrač",
     slug: "stimac-ivan",
+    width: 4.515,
   },
   {
     first: "Stjepan",
     last: "Prusac",
     role: "Igrač",
     slug: "prusac-stjepan",
+    width: 6.223,
   },
   {
     first: "Franko",
     last: "Čegec",
     role: "Igrač",
     slug: "cegec-franko-",
+    width: 5.357,
   },
   {
     first: "Mihovil",
     last: "Marjanović",
     role: "Igrač",
     slug: "marjanovic-mihovil",
+    width: 7.623,
   },
   {
     first: "Ivan",
     last: "Žugec",
     role: "Igrač",
     slug: "zugec-ivan",
+    width: 4.176,
   },
   {
     first: "Franko",
     last: "Ermakora",
     role: "Igrač",
     slug: "ermakora-franko",
+    width: 6.881,
   },
   {
     first: "Filip",
     last: "Jakelić",
     role: "Igrač",
     slug: "jakelic-filip",
+    width: 4.976,
   },
 ];

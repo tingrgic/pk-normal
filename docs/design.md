@@ -36,10 +36,11 @@ is turned from one profile. It renders only while something moves. It can be ski
 replayed, never blocks scrolling, and is replaced by a still for reduced motion, for failed
 WebGL and without JavaScript.
 
-**Nine darts.** The team has nine players and a perfect leg of 501 takes nine darts, so the team's
-picture is that leg: treble 20, treble 19, bull, three times over. Going down the list throws them one
-by one and counts 501 down to 0. It shows an ideal leg, not anyone's result. If the squad is no longer
-nine, the picture has to go or change (a test says so).
+**The team.** The headline is the section: "Svatko svoj." is followed by the nine names, each line
+set to the full width, so every name has its own size, and all of them form one block that ends in
+"Zajedno Normal." No list, no picture beside it. On phones each name is a line of its own. Pointing
+at a name fades the others. Widths are measured in the display face and stored with the players;
+after a change to the squad, measure again (a test says so) and divide the lines anew.
 
 **Start.** The throw is the first thing the page does. The scene file is requested from the head,
 runs without React and warms the graphics card up before the first frame; React arrives when the
@@ -54,4 +55,4 @@ what people come for, most wanted first.
 and the pages-inside-a-page are gone. The
 scorer and the map open in place with the site's own header. Month and home/away filters were dropped: 22 matches fit in
 two short lists. Dart-shaped arrows became plain arrows, because they were not readable at
-text size; the dart stays on the map and beside the players, where it is large enough.
+text size; the dart stays on the map, where it is large enough.
