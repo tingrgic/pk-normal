@@ -31,6 +31,29 @@ test('quick clicks on the board each count as a dart and select nothing',async({
  await quick(0,0,1);await quick(0,-103,3);await expect(page.locator('.board-score')).toHaveText('T20 + T20 + T20 = 180');expect(await selection()).not.toBe('Range');
  await quick(-225,-225,2);expect(await selection()).not.toBe('Range');
 });
+test('the third dart makes the way to the counter swell once, but not with reduced motion',async({page})=>{
+ for(const reducedMotion of ['no-preference','reduce'] as const){
+  await page.emulateMedia({reducedMotion});await page.goto('/');
+  const svg=page.locator('.board svg');await svg.scrollIntoViewIfNeeded();
+  // Counts what the page asks for, so a slow machine cannot miss the moment.
+  await page.evaluate(()=>{const w=window as unknown as {swells:number};w.swells=0;const animate=Element.prototype.animate;Element.prototype.animate=function(...a){if(this.matches('.scorer .button'))w.swells++;return animate.apply(this,a);};});
+  const swells=()=>page.evaluate(()=>(window as unknown as {swells:number}).swells);const seen:number[]=[];
+  for(let i=1;i<=6;i++){await svg.click();await expect(page.locator('.board-score span')).toHaveText(Array((i-1)%3+1).fill('50').join(' + ')+' = ');seen.push(await swells());}
+  expect(seen).toEqual(reducedMotion==='reduce'?[0,0,0,0,0,0]:[0,0,1,1,1,2]);
+ }
+});
+test('everything that looks like a button has the same round corners',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.route('https://tiles.openfreemap.org/**',r=>r.abort());
+ const square=()=>page.evaluate(()=>[...document.querySelectorAll<HTMLElement>('button, a.button, a.button-line, select, input')].filter(el=>{
+  const s=getComputedStyle(el);const framed=s.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(s.borderLeftWidth)>0;
+  return el.offsetWidth>0&&framed&&!el.closest('.maplibregl-control-container')&&s.borderRadius!=='10px';
+ }).map(el=>el.className+' '+el.textContent));
+ await page.goto('/');expect(await square()).toEqual([]);
+ await page.getByRole('link',{name:'Otvori kartu'}).click();await expect(page.locator('.venue-map')).toBeVisible();expect(await square()).toEqual([]);
+ await page.goto('/#brojac');await expect(page.locator('.mode-grid')).toBeVisible();expect(await square()).toEqual([]);
+ await page.getByRole('button',{name:'Dogovori redoslijed'}).click();await expect(page.locator('.order-list')).toBeVisible();expect(await square()).toEqual([]);
+ await page.getByRole('button',{name:'Počni igru'}).click();await expect(page.locator('.number-pad')).toBeVisible();expect(await square()).toEqual([]);
+});
 test('X01 winning modal, visit table, averages, undo and keyboard focus',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#brojac');
  await page.getByLabel('Početni rezultat').selectOption('301');await page.getByRole('button',{name:'Ukloni igrača 2'}).click();

@@ -22,8 +22,9 @@ type Dart = { x: number; y: number; label: string; points: number };
 /**
  * Three darts on a real board. Pointer-only by nature; the full counter beside it
  * offers the same scoring with buttons for keyboards and screen readers.
+ * `onVisit` hears of every third dart.
  */
-export default function Board() {
+export default function Board({ onVisit }: { onVisit: () => void }) {
   const { t } = useLanguage();
   const [darts, setDarts] = useState<Dart[]>([]);
   function hit(event: React.MouseEvent<SVGSVGElement>) {
@@ -32,6 +33,7 @@ export default function Board() {
     const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
     const index = (event.target as Element).getAttribute("data-field");
     const field = index === null ? { label: "0", points: 0 } : fields[Number(index)];
+    if (darts.length === 2) onVisit();
     setDarts((thrown) => [...(thrown.length === 3 ? [] : thrown), { x, y, label: field.label, points: field.points }]);
   }
   const total = darts.reduce((sum, dart) => sum + dart.points, 0);

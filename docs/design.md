@@ -69,6 +69,13 @@ around the big word is made of shadows.
 **Order.** Next match in the first screen, then the team in a word, matches and venues, team, club, scorer, contact:
 what people come for, most wanted first.
 
+**Corners.** Fields, lists and dialogs are square. Buttons and form fields are rounded, all by the same 10px
+(`--corner`; 29 December 2026, the owner's request). Buttons that used to share edges, the games in the scorer and the
+map controls, stand 6px apart.
+
+**The small board.** Every click is a dart, however fast. With the third, "Otvori brojač" swells once to say where the
+real counter is; not with reduced motion.
+
 **Changed from the first version.** Numbered labels, outline type, cards, the crosshairs
 and the pages-inside-a-page are gone. The
 scorer and the map open in place with the site's own header. Month and home/away filters were dropped: 22 matches fit in
