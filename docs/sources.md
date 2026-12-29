@@ -294,5 +294,6 @@ same nine players, captain and address as on the site.
 
 Legs won and lost by each player come from the column "Leg W/L" of the table of players of 4. liga,
 skupina B, https://psgz.hr/ranking-table/831 (tab "Igrači"), first read on 29 December 2026; official
-primary source, high confidence. The cup is not included. `scripts/update-order.mjs` reads the same
-table every week and stores the day in `src/data/legs.json`.
+primary source, high confidence. The cup is not included. https://hps-dart.hr publishes the same table
+from its own server, with the column named "Leg P/I"; the numbers of all nine were identical that day.
+`scripts/update-order.mjs` reads the table every week and stores the day in `src/data/legs.json`.
