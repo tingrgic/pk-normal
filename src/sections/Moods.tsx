@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import Arrow from "../components/Arrow";
 import { numbers, point, radii, ring } from "../components/boardGeometry";
 import { useLanguage } from "../i18n/Language";
+import { late } from "../lib/late";
 
 /** Name and line, each in Croatian, English and German. */
 type Mood = [name: string[], text: string[]];
@@ -15,6 +16,14 @@ const widths: Record<string, number> = { I: 0.23, " ": 0.2, "-": 0.33, F: 0.42, 
 const width = (line: string) => [...line.toUpperCase()].reduce((sum, letter) => sum + (widths[letter] ?? 0.48), 0);
 /** One word per line; the shortest ones ("na", "u") stay with the next. */
 const lines = (name: string) => name.replace(/(^|\s)(\S{1,2}) /g, "$1$2\u00a0").split(" ");
+/**
+ * The edge that keeps the wires off the letters: the word itself, 32 times around in the colour of the ground. A dark
+ * text stroke draws the same, but a browser that repaints pages turns it white and the word into a blot.
+ */
+const edge = Array.from({ length: 32 }, (_, i) => {
+  const angle = (i * Math.PI) / 16;
+  return `${(0.035 * Math.cos(angle)).toFixed(4)}em ${(0.035 * Math.sin(angle)).toFixed(4)}em var(--color-bg)`;
+}).join();
 
 function Wires({ step }: { step: number }) {
   return (
@@ -71,7 +80,7 @@ export default function Moods() {
   }, []);
 
   function move(by: number) {
-    load().then(() => {
+    late("moods", load).then(() => {
       setOffline(false);
       setStep((current) => current + by);
     }, () => setOffline(true));
@@ -118,7 +127,7 @@ export default function Moods() {
         onPointerCancel={release}
       >
         <Wires step={step} />
-        <p className="mood-name" key={step} style={size} aria-hidden="true">
+        <p className="mood-name" key={step} style={{ ...size, textShadow: edge }} aria-hidden="true">
           {words.map((word, i) => <span key={i}>{word}{i === last && <i className="dot" />}</span>)}
         </p>
       </div>

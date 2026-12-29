@@ -153,22 +153,28 @@ export function createCinema(
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   }
   /** A slow GPU gets fewer pixels while things move and all of them back for the still. */
+  const MOVING_PIXELS = 3e6;
   let slow = 0;
   const watch = (_: number, delta: number) => {
     slow = delta > 26 ? slow + 1 : Math.max(0, slow - 0.5);
     if (slow < 5) return;
     gsap.ticker.remove(watch);
-    if (renderer.getPixelRatio() <= 1) return;
-    sharpness(1);
+    sharpness(1, MOVING_PIXELS);
     render();
   };
-  function sharpness(limit: number) {
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, limit));
+  /** The scene is as big as the visitor's screen; past this many pixels it gets softer, not heavier. */
+  const MOST_PIXELS = 10e6;
+  let area = 1;
+  function sharpness(limit: number, most = MOST_PIXELS) {
+    const ratio = Math.min(window.devicePixelRatio, limit, Math.sqrt(most / area));
+    // Setting it wipes the canvas, even when nothing changes.
+    if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
   }
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
     if (width === 0 || height === 0) return;
     composition = compositionFor(width, height);
+    area = width * height;
     sharpness(composition.dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;

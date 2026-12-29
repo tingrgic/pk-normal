@@ -1,3 +1,4 @@
+import { late } from "../lib/late";
 import type { Language } from "./choice";
 export type { Language };
 export { isLanguage } from "./choice";
@@ -11,7 +12,7 @@ export function registerTranslations(entries: Messages) {
 }
 let catalog: Promise<void> | undefined;
 export function loadTranslations() {
-  return (catalog ??= import("./catalog.json").then(
+  return (catalog ??= late("catalog", () => import("./catalog.json")).then(
     (module) => registerTranslations(module.default as Messages),
     (error) => {
       catalog = undefined;

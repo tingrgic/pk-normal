@@ -879,6 +879,14 @@
   "en": "That did not load. Check your connection and try again.",
   "de": "Das wurde nicht geladen. Prüfe die Verbindung und versuche es erneut."
  },
+ "Brojač se nije učitao. Provjeri vezu i pokušaj ponovno.": {
+  "en": "The scorer did not load. Check your connection and try again.",
+  "de": "Der Zähler wurde nicht geladen. Prüfe die Verbindung und versuche es erneut."
+ },
+ "Karta se nije učitala. Provjeri vezu i pokušaj ponovno.": {
+  "en": "The map did not load. Check your connection and try again.",
+  "de": "Die Karte wurde nicht geladen. Prüfe die Verbindung und versuche es erneut."
+ },
  "Svatko svoj.": {
   "en": "All different.",
   "de": "Jeder anders."

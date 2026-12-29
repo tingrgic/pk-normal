@@ -4,6 +4,7 @@ import "./styles/hero.css";
 import "./lib/feel/feel.css";
 import { isClubPage, sceneArrived, throwEarly } from "./sections/heroCinema";
 import { isLanguage, LANGUAGE_KEY } from "./i18n/choice";
+import { late } from "./lib/late";
 
 // The board and the dart come first. This small script starts them on the served page; the rest
 // of the site is already readable and becomes interactive when the flight ends or at a touch.
@@ -14,10 +15,13 @@ function start() {
   if (started) return;
   started = true;
   for (const signal of signals) removeEventListener(signal, start);
-  import("./main").then(({ mount }) => mount(() => {
-    removeEventListener("click", keep, true);
-    pending?.click();
-  }));
+  late("main", () => import("./main")).then(({ mount }) => mount(release), release);
+}
+/** From here on the page answers by itself, first of all to what was pressed while it could not. */
+function release() {
+  removeEventListener("click", keep, true);
+  pending?.click();
+  pending = null;
 }
 /** A button (or the way back to the top) pressed before React is ready is pressed again once it is. */
 function keep(event: MouseEvent) {

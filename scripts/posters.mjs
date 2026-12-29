@@ -52,11 +52,12 @@ for (const [width, height, suffix] of [[1440, 900, ""], [768, 1024, "-tablet"], 
     body, .hero { background: transparent !important; }
     .hero-stage { overflow: visible !important; }
     .hero > :not(.hero-stage), .hero-stage > :not(.scene-frame), .scene-frame picture, .header, main ~ *, .hero ~ * { display: none !important; }
-    .scene-frame { position: fixed !important; inset: 0 auto auto 0 !important; width: ${width}px; height: ${frame.height}px !important; transform: none !important; }
+    .scene-frame { position: fixed !important; inset: 0 auto auto 0 !important; width: 100vw; height: ${frame.height}px !important; transform: none !important; }
     .scene-frame canvas { visibility: visible !important; }` });
-  await page.setViewportSize({ width, height: Math.ceil(frame.height) });
-  await page.waitForTimeout(500);
-  for (const [name, done] of [["opening", false], ["poster", true]]) {
+  // The dart comes in from the right, so the opening takes in the whole frame; the board needs only the screen.
+  for (const [name, done, wide] of [["opening", false, Math.round(frame.width)], ["poster", true, width]]) {
+    await page.setViewportSize({ width: wide, height: Math.ceil(frame.height) });
+    await page.waitForTimeout(500);
     await page.evaluate((done) => window.__pose(done), done);
     const png = await page.screenshot({ omitBackground: true });
     await webp(png, `public/hero-${name}${suffix}.webp`, name === "poster" ? 0.7 : 0.84);

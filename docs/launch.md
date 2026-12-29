@@ -62,7 +62,7 @@ SHOW_DUELS=1 pnpm build
 ```
 
 Za javnu stranicu varijable treba dodati u korak `pnpm build` u `.github/workflows/pages.yml`.
-Prije toga ih treba dizajnom uskladiti s novom stranicom; zadržale su stari izgled.
+Prije toga ih treba dizajnom uskladiti s novom stranicom (zadržale su stari izgled) i učitavati preko `usePart`, kao brojač i kartu.
 
 ## 5. Povratak na staru verziju
 

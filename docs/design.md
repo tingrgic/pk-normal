@@ -59,6 +59,13 @@ flight ends, or at once if the visitor touches something. On a slow line the tex
 frame of the dart are there from the first paint, so nothing jumps. Fonts are cut to the characters
 in use (41 kB together).
 
+**First screen.** The red strip with the next match closes it at the very bottom, however tall the screen is
+(29 December 2026, the owner's request). Only a window too short for the board, the text and the strip lets it run over.
+
+**Forced dark modes.** The page is dark by design and says so: `color-scheme: only dark`, `only light` for the matches,
+and a lock for Dark Reader. A browser may repaint it all the same, so nothing rests on a dark text stroke; the edge
+around the big word is made of shadows.
+
 **Order.** Next match in the first screen, then the team in a word, matches and venues, team, club, scorer, contact:
 what people come for, most wanted first.
 

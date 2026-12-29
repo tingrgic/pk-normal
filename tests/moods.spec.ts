@@ -79,4 +79,25 @@ test("without a connection the section says so and works once it is back", async
   await page.getByRole("button", { name: next }).click();
   await expect(page.locator(".mood-error")).toContainText("Opis se nije učitao.");
   await expect(page.locator(".mood-name")).toHaveText("Precizni");
+  await page.unroute(/\/moods-/);
+  await page.getByRole("button", { name: next }).click();
+  await expect(page.locator(".mood-count b")).toHaveText("002");
+  await expect(page.locator(".mood-error")).toHaveCount(0);
+});
+
+test("a browser that does not ask twice for a file gets a fresh page at the second click", async ({ page }) => {
+  let visits = 0;
+  await page.route(/\/$/, (route) => {
+    if (route.request().isNavigationRequest()) visits++;
+    return route.continue();
+  });
+  await page.route(/\/moods-/, (route) => (visits === 1 ? route.abort() : route.continue()));
+  await page.goto("/");
+  await page.getByRole("button", { name: next }).click();
+  await expect(page.locator(".mood-error")).toContainText("Opis se nije učitao.");
+  await page.getByRole("button", { name: next }).click();
+  await expect.poll(() => visits).toBe(2);
+  await expect(page.locator(".mood-error")).toHaveCount(0);
+  await page.getByRole("button", { name: next }).click();
+  await expect(page.locator(".mood-count b")).toHaveText("002");
 });

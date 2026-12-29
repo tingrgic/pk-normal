@@ -1,12 +1,11 @@
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { downloadCalendar } from "../atlas/calendar";
 import Arrow from "../components/Arrow";
-import { useHashPanel } from "../components/useHashPanel";
 import { useNow } from "../components/useNow";
+import { Missing, usePart } from "../components/usePart";
 import { atlasMeta, directions, fixtures, ground, isAhead, localTime, nextFixture, opponent, outcome, shortDate, venueFor, venues, type Fixture } from "../data/atlas";
 import { useLanguage } from "../i18n/Language";
 
-const VenueMap = lazy(() => import("../atlas/VenueMap"));
 /** Played matches shown before "show all". */
 const SHOWN = 5;
 const sides = { home: "doma", away: "u gostima", neutral: "kup" };
@@ -56,7 +55,7 @@ function MapPreview() {
 export default function Matches() {
   const { t, language, locale } = useLanguage();
   const now = useNow();
-  const map = useHashPanel("karta");
+  const map = usePart("karta", () => import("../atlas/VenueMap"));
   const [all, setAll] = useState(false);
   const ahead = fixtures.filter((match) => isAhead(match, now));
   const past = fixtures.filter((match) => !isAhead(match, now)).reverse();
@@ -95,11 +94,7 @@ export default function Matches() {
         <a href={atlasMeta.source} target="_blank" rel="noreferrer">{t("Službeni raspored i tablica")}<Arrow /></a>
       </p>
       <section className={map.open ? "venues is-open" : "venues"} id="karta" ref={map.panel} tabIndex={-1} aria-labelledby="venues-title">
-        {map.open ? (
-          <Suspense fallback={<p className="loading" role="status">{t("Učitavanje…")}</p>}>
-            <VenueMap initial={nextFixture(now)?.venueId || "quattro"} onClose={map.close} />
-          </Suspense>
-        ) : (
+        {map.open ? map.render({ initial: nextFixture(now)?.venueId || "quattro", onClose: map.close }) : (
           <>
             <MapPreview />
             <div className="venues-copy">
@@ -107,7 +102,9 @@ export default function Matches() {
                 <h3 className="shout" id="venues-title">{t("Grad je teren.")}</h3>
                 <p>{t("Sva igrališta na kojima igramo ove sezone, s adresama i uputama za dolazak.")}</p>
               </div>
-              <a className="button-line" data-feel="press" href="#karta">{t("Otvori kartu")}</a>
+              {map.missing
+                ? <Missing button="button-line">{t("Karta se nije učitala. Provjeri vezu i pokušaj ponovno.")}</Missing>
+                : <a className="button-line" data-feel="press" href="#karta">{t("Otvori kartu")}</a>}
               <noscript><p>{t("Za kartu uključi JavaScript. Adrese vode na Google karte i bez njega.")}</p></noscript>
             </div>
             <a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>

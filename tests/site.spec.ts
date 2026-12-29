@@ -128,6 +128,23 @@ for (const [width, height] of [[1280, 610], [1366, 657], [1536, 730], [1600, 820
   });
 }
 
+test("the red strip closes the first screen at its very bottom, however tall the screen is", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [width, height] of [
+    [390, 844], [430, 932], [412, 1004], [768, 1024], [820, 1180], [1024, 1366], [1024, 700], [1200, 1920], [1366, 657], [1440, 900],
+    [1920, 1080], [1920, 1200], [2560, 1313], [2560, 1440], [3440, 1440], [3840, 2160],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const strip = await box(".next-match"), title = await box(".hero h1"), lead = await box(".hero-lead p"), frame = await box(".scene-frame");
+    expect(Math.abs(strip.y + strip.height - height), `${width}x${height}`).toBeLessThanOrEqual(1);
+    expect(lead.y, `${width}x${height}`).toBeGreaterThan(title.y + title.height);
+    // In the wide still the rim of the board lies 0.626 of the frame's height to the right of its middle.
+    if (width > 1100) expect(frame.x + frame.width / 2 + frame.height * 0.626, `${width}x${height}`).toBeLessThan(width);
+  }
+});
+
 test("a visitor in another time zone gets the prerendered page without a rebuild", async ({ browser, baseURL }) => {
   for (const timezoneId of ["Pacific/Auckland", "America/Los_Angeles"]) {
     const context = await browser.newContext({ baseURL, timezoneId, reducedMotion: "reduce" });

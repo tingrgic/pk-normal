@@ -53,6 +53,7 @@ Budgets in `scripts/check-budgets.mjs`. Three.js in its own file, asked for in t
 ## CODE QUALITY RULES
 
 TypeScript strict, React functional components, clear cleanup. pnpm install, pnpm build, pnpm test. Do not ship unused scaffolding or TODO sections.
+What is fetched later goes through `src/lib/late.ts`, parts of the page through `usePart`: a missing file never empties the page.
 
 ## FACT CHECKING RULES
 
