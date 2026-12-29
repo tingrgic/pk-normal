@@ -655,7 +655,11 @@
   "en": "X01 from 301 to 1001, Cricket, Cut-throat, Count Up, Around the Clock and Shanghai. No sign-up; the game stays saved on your device.",
   "de": "X01 von 301 bis 1001, Cricket, Cut-throat, Count Up, Around the Clock und Shanghai. Ohne Anmeldung, das Spiel bleibt auf deinem Gerät gespeichert."
  },
- "Ime vodi na profil igrača u Hrvatskom pikado savezu.": {
+ "Redoslijed: postotak dobivenih legova u ligi ({date}).": {
+  "en": "Order: share of league legs won ({date}).",
+  "de": "Reihenfolge: Anteil gewonnener Legs in der Liga ({date})."
+ },
+ "Svako ime vodi na profil igrača u Hrvatskom pikado savezu.": {
   "en": "Each name links to the player’s profile at the Croatian Darts Federation.",
   "de": "Jeder Name führt zum Spielerprofil beim Kroatischen Dartverband."
  },

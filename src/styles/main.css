@@ -181,24 +181,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Team */
 .team { --focus: var(--color-ink); background: var(--color-text); color: var(--color-ink); }
 .team h2 { font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
-/* Every line is set to the full measure, so nine different sizes add up to one block. */
-.wall { container-type: inline-size; margin-top: clamp(20px, 2.2vw, 36px); font: 700 1rem/0.94 var(--display); text-transform: uppercase; }
+/* Every line is set to the full measure, so lines of different sizes add up to one block.
+   Text wraps only when it has to: another font, or wider letter spacing set by the visitor. */
+.wall { --full: calc(100vw - 2 * var(--gutter) - 20px); container-type: inline-size; margin-top: clamp(20px, 2.2vw, 36px); font: 700 1rem/0.98 var(--display); text-transform: uppercase; }
 .players { display: flex; flex-wrap: wrap; justify-content: space-between; }
-.players li, .wall-sum > * { font-size: calc(99.8cqw / var(--row)); letter-spacing: -0.015em; white-space: nowrap; }
-.players a { display: block; padding-block: max(0px, (44px - 0.94em) / 2); text-decoration: none; }
-.wall-sum { display: flex; justify-content: space-between; max-width: none; margin-top: 0.3rem; }
+@supports (width: 1cqw) { .wall { --full: 99.8cqw; } }
+.players li, .wall-sum > * { max-width: 100%; font-size: calc(var(--full) / var(--row)); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+/* Letters reach out of their line, so the line, not the letters, takes the tap: always the name you see. */
+.players a { position: relative; display: block; padding-block: max(0px, (44px - 0.98em) / 2); text-decoration: none; pointer-events: none; }
+.players a::after { content: ""; position: absolute; inset: 0; pointer-events: auto; }
+.wall-sum { display: flex; flex-wrap: wrap; justify-content: space-between; pointer-events: none; max-width: none; margin-top: 0.3rem; }
 .wall-sum em { color: var(--color-accent); font-style: normal; }
-/* One name steps forward, the rest of the block holds its shape. */
-.players:has(a:focus-visible) a:not(:focus-visible) { opacity: 0.16; }
-@media (hover: hover) { .players:has(a:hover) a:not(:hover) { opacity: 0.16; } }
-@media (prefers-reduced-motion: no-preference) { .players a { transition: opacity 140ms; } }
+.players a:focus-visible, .players a:active { color: var(--color-accent); }
+@media (hover: hover) { .players a:hover { color: var(--color-accent); } }
 @media (max-width: 699px) {
-  .players li, .wall-sum > * { width: 100%; font-size: calc(99.8cqw / var(--one)); }
+  .players li, .wall-sum > * { width: 100%; font-size: calc(var(--full) / var(--one)); }
   .wall-sum { display: block; }
   .wall-sum > * { display: block; }
 }
 .team-source { max-width: none; margin-top: 24px; color: var(--color-ink-muted); }
-.team-source a { color: var(--color-ink); }
+.team-source a { color: var(--color-ink); white-space: nowrap; }
 .club { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 40px clamp(32px, 5vw, 96px); }
 .club .shout { font-size: min(var(--text-title), 6.6vw); }
 .club dl { border-bottom: 1px solid #f0eee83d; }
@@ -256,7 +258,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .venues-copy h3, .club .shout { font-size: 14vw; }
   .venues-copy { padding: 8px var(--gutter) 24px; }
   .map-credit { position: static; justify-self: start; margin: 0 var(--gutter) 12px; }
-  /* No pointer to pass over the names here, so no letters that wait for one. */
   .club-email { font-size: min(8.6vw, 3.5rem); }
   .mood-stage { --stage: clamp(320px, 96vw, 600px); }
   .mood-foot { grid-template-columns: minmax(0, 1fr) auto; }
@@ -277,4 +278,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (forced-colors: active) {
   button { border: 1px solid ButtonText; }
   [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+  .dot { forced-color-adjust: none; background: currentColor; }
+  /* The strip painted behind each line would cover the foot of the line above. */
+  .players a, .wall-sum > * { forced-color-adjust: none; color: CanvasText; }
+  .players a { color: LinkText; }
 }

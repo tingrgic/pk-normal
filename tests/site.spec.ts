@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import table from "../src/data/legs.json" with { type: "json" };
+import { breakLines, measure, squad } from "../src/data/squad.ts";
 
 const viewports = [[390, 844], [430, 932], [844, 390], [932, 430], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080]];
 
@@ -258,17 +260,35 @@ test("every line of the team's block runs from edge to edge, in all languages an
           const text = document.createRange();
           text.selectNodeContents(item);
           const { left, right } = text.getBoundingClientRect();
-          return { top: Math.round(item.getBoundingClientRect().top), left, right, height: item.getBoundingClientRect().height, link: item.tagName === "A" };
+          return { top: Math.round(item.getBoundingClientRect().top), left, right, height: item.getBoundingClientRect().height, size: parseFloat(getComputedStyle(item).fontSize), link: item.tagName === "A" };
         });
         const rows = Map.groupBy(items, (item) => item.top);
         return {
           lines: rows.size,
           off: [...rows.values()].filter((row) => Math.abs(row[0].left - wall.left) > 1 || Math.abs(row.at(-1)!.right - wall.right) > wall.width * 0.005 + 1
-            || row.some((item, i) => i > 0 && item.left < row[i - 1].right)).length,
+            || row.some((item, i) => i > 0 && Math.abs((item.left - row[i - 1].right) / item.size - 0.24) > 0.07)).length,
           low: items.filter((item) => item.link && item.height < 43.9).length,
         };
       });
       expect({ lines, off, low }, `${language} ${width}`).toEqual({ lines: width < 700 ? 11 : 5, off: 0, low: 0 });
     }
+  }
+});
+
+test("players come in the order of legs won, and any order makes even lines", async ({ page }) => {
+  const percent = ([won, lost]: number[]) => won / (won + lost) || 0;
+  await page.goto("/");
+  const slugs = await page.locator(".players a").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).pathname.slice(1)));
+  const shares = slugs.map((slug) => percent((table.legs as Record<string, number[]>)[slug]));
+  expect(shares).toEqual([...shares].sort((a, b) => b - a));
+  expect(Object.keys(table.legs).sort()).toEqual([...slugs].sort());
+
+  // Every rotation of the squad, forwards and backwards: no line shrinks below 34px on the narrowest wide screen.
+  for (const order of [squad, [...squad].reverse()]) for (let i = 0; i < order.length; i++) {
+    const names = [...order.slice(i), ...order.slice(0, i)];
+    const lines = breakLines(names);
+    expect(lines.flat()).toEqual(names);
+    expect(lines).toHaveLength(4);
+    expect(Math.max(...lines.map(measure))).toBeLessThan(19);
   }
 });

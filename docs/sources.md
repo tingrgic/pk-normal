@@ -291,3 +291,8 @@ DARTS ANGELS – NORMAL 3:0 (second round of the losers' bracket). Both are show
 announced for that cup day, Pivana; the event pages themselves do not repeat the venue.
 The roster and playing address on https://hps-dart.hr/normal were compared on the same day: the
 same nine players, captain and address as on the site.
+
+Legs won and lost by each player come from the column "Leg W/L" of the table of players of 4. liga,
+skupina B, https://psgz.hr/ranking-table/831 (tab "Igrači"), first read on 29 December 2026; official
+primary source, high confidence. The cup is not included. `scripts/update-order.mjs` reads the same
+table every week and stores the day in `src/data/legs.json`.

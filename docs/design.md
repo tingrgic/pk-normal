@@ -37,10 +37,14 @@ replayed, never blocks scrolling, and is replaced by a still for reduced motion,
 WebGL and without JavaScript.
 
 **The team.** The headline is the section: "Svatko svoj." is followed by the nine names, each line
-set to the full width, so every name has its own size, and all of them form one block that ends in
-"Zajedno Normal." No list, no picture beside it. On phones each name is a line of its own. Pointing
-at a name fades the others. Widths are measured in the display face and stored with the players;
-after a change to the squad, measure again (a test says so) and divide the lines anew.
+set to the full width, so lines of different sizes form one block that ends in "Zajedno Normal." No
+list, no picture beside it. On phones each name is a line of its own, so all nine sizes differ. The
+name under the pointer, the finger or the keyboard focus turns red.
+
+The best share of legs won in the league comes first; the order changes every week by itself
+(`docs/launch.md`). `src/data/squad.ts` breaks any order into even lines. The page says what the
+order means and from which day it is, but prints nobody's percentage. Widths of the names are
+measured in the display face and stored in `src/data/club.ts`; a test measures them again.
 
 **Start.** The throw is the first thing the page does. The scene file is requested from the head,
 runs without React and warms the graphics card up before the first frame; React arrives when the

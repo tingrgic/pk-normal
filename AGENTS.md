@@ -82,6 +82,11 @@ Never guess venues from legal registration addresses or publish unplayed 0:0 pla
 results. What is next is decided by the visitor's clock, not the build. Addresses and calendar
 actions must work without WebGL or the map provider. Preserve attribution. See `docs/atlas.md`.
 
+## ORDER OF THE PLAYERS
+By share of legs won in the league, refreshed every week by `.github/workflows/weekly.yml`: the one
+commit to `main` the owner has approved in advance, and it may touch only `src/data/legs.json`. The
+job must write nothing unless all players are found. Never print a player's percentage.
+
 ## HIDDEN FEATURES
 The merch shop and the virtual duels are off for launch at the owner's request. They live in
 `src/hidden/` and `hidden-assets/` and must not reach the public build; `SHOW_SHOP=1` and

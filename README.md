@@ -53,7 +53,8 @@ without it those tags are left out.
 | `scripts/` | prerendering, metadata, budgets, still images |
 
 `node scripts/update-fixtures.mjs` brings in new match results and moved dates; see
-[docs/atlas.md](docs/atlas.md).
+[docs/atlas.md](docs/atlas.md). The order of the players refreshes itself every week
+(`.github/workflows/weekly.yml`).
 
 After changing the 3D scene run `pnpm dev` and `node scripts/posters.mjs` to regenerate the still
 images, the share image and the icons.
