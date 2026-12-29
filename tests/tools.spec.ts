@@ -22,6 +22,15 @@ test('the board adds up three darts and starts over with the fourth',async({page
  await at(0,0);await at(0,166);await expect(page.locator('.board-score')).toHaveText('T20 + 50 + D3 = 116');
  await at(0,-215);await expect(page.locator('.board-score')).toHaveText('0 = 0');
 });
+test('quick clicks on the board each count as a dart and select nothing',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ const svg=page.locator('.board svg');await svg.scrollIntoViewIfNeeded();
+ const box=(await svg.boundingBox())!,mm=box.width/460;const selection=()=>page.evaluate(()=>getSelection()!.type);
+ const quick=(x:number,y:number,clickCount:number)=>page.mouse.click(box.x+box.width/2+x*mm,box.y+box.height/2+y*mm,{clickCount});
+ await quick(0,-103,2);await expect(page.locator('.board-score')).toHaveText('T20 + T20 = 120');expect(await selection()).not.toBe('Range');
+ await quick(0,0,1);await quick(0,-103,3);await expect(page.locator('.board-score')).toHaveText('T20 + T20 + T20 = 180');expect(await selection()).not.toBe('Range');
+ await quick(-225,-225,2);expect(await selection()).not.toBe('Range');
+});
 test('X01 winning modal, visit table, averages, undo and keyboard focus',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#brojac');
  await page.getByLabel('Početni rezultat').selectOption('301');await page.getByRole('button',{name:'Ukloni igrača 2'}).click();

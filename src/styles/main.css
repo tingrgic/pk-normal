@@ -220,6 +220,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .scorer-intro h2 span { color: #8b897f; }
 .scorer-intro p:not(.lead, .board-score, .missing) { margin: 16px 0 32px; max-width: 46ch; color: var(--color-muted); }
 .scorer-intro .missing { margin-bottom: 20px; }
+/* Quick clicks are throws: a double click must not select the picture and paint it red. */
+.board { user-select: none; -webkit-user-select: none; }
 .board-face { position: relative; }
 .board-face img { display: block; width: 100%; height: auto; }
 .board svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
