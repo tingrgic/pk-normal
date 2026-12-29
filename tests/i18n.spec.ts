@@ -9,6 +9,8 @@ import hidden from '../src/hidden/catalog.json' with {type:'json'};
 const key='pk-normal-language-v1';
 registerTranslations(catalog);
 test('translation catalogue and calendar exports preserve data and placeholders',()=>{
+ // "X01" is trade talk for 301, 501 and so on: visitors read the numbers.
+ expect(Object.entries(catalog).flatMap(([source,entry])=>[source,...Object.values(entry)]).filter(text=>text.includes('X01'))).toEqual([]);
  for(const [source,entry] of Object.entries({...hidden,...catalog}))for(const language of ['en','de'] as const){
   expect(entry[language].trim(),source).not.toBe('');
   expect((entry[language].match(/\{\w+\}/g)||[]).sort(),source).toEqual((source.match(/\{\w+\}/g)||[]).sort());

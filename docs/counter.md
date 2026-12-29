@@ -5,7 +5,8 @@ the “Ti bacaj. Mi brojimo.” section. Same fonts, graphite, warm paper and re
 Scoring takes priority over the large editorial heading during active play.
 
 ## Supported formats
-- X01: 301, 501, 701, 901, 1001; open/double entry; open/double/master exit.
+- X01: 301, 501, 701, 901, 1001; open/double entry; open/double/master exit. X01 is a name for the
+  code and these notes only; visitors read the numbers.
 - Standard Cricket, cut-throat Cricket, Cricket without points.
 - Count Up: 5/8/10/15/20 rounds; shared winners on a tie.
 - Around the Clock: 1–20, then either bull; doubles/triples advance one target.

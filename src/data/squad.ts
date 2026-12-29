@@ -1,24 +1,32 @@
 import { players } from "./club.ts";
 import table from "./legs.json" with { type: "json" };
 
-export const legsChecked = table.checked;
 const legs: Record<string, number[]> = table.legs;
-const share = ({ slug }: { slug: string }) => {
-  const [won, lost] = legs[slug] ?? [0, 0];
+const tally = ({ slug }: { slug: string }) => legs[slug] ?? [0, 0];
+const share = (player: { slug: string }) => {
+  const [won, lost] = tally(player);
   return won / (won + lost) || 0;
 };
-/** The highest share of league legs won comes first; equal shares keep the order of club.ts. */
-export const squad = [...players].sort((a, b) => share(b) - share(a));
+/** The highest share of league legs won comes first; of equal shares, the one with more legs won. */
+export const squad = [...players].sort((a, b) => share(b) - share(a) || tally(b)[0] - tally(a)[0]);
 
 /** Between two names on a line, in em. */
 const GAP = 0.26;
 export const measure = (line: { width: number }[]) => line.reduce((sum, name) => sum + name.width, GAP * (line.length - 1));
 
-/** Breaks names into lines, in their order, as even as they come: whoever leads, the block stays one block. */
-export function breakLines<T extends { width: number }>(names: T[], count = Math.round(measure(names) / 13)): T[][] {
-  if (count < 2) return [names];
-  const uneven = (lines: T[][]) => lines.reduce((sum, line) => sum + measure(line) ** 2, 0);
-  return names.slice(0, names.length - count + 1)
-    .map((_, i) => [names.slice(0, i + 1), ...breakLines(names.slice(i + 1), count - 1)])
-    .reduce((best, lines) => (uneven(lines) < uneven(best) ? lines : best));
+/**
+ * Breaks names into lines, in their order. Every line is set to the full width, so the longer the line,
+ * the smaller its letters. Lines therefore only get longer: nobody is set larger than the player above.
+ * Of all such breaks the one with the largest letters in its last line wins. The first line holds at
+ * least 9.5em, which keeps every name well below "Zajedno Normal."
+ */
+export function breakLines<T extends { width: number }>(names: T[], least = 9.5): T[][] {
+  let best = [names];
+  for (let i = 1; i < names.length; i++) {
+    const first = names.slice(0, i), rest = names.slice(i), width = measure(first);
+    if (width < least || measure(rest) < width) continue;
+    const lines = [first, ...breakLines(rest, width)];
+    if (measure(lines[lines.length - 1]) < measure(best[best.length - 1])) best = lines;
+  }
+  return best;
 }

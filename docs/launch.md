@@ -23,6 +23,8 @@ Stara adresa `tingrgic.github.io/pk-normal` nakon toga preusmjerava na domenu.
 
 ### Ako stranica ide na Cloudflare
 
+Cloudflare za nove stranice prvo nudi Workers. Za ovu je jednostavniji Pages: ne traži nikakvu datoteku s postavkama.
+
 1. **Workers & Pages → Create application**, pa na dnu link za **Pages** (ne Worker) → **Import an existing Git
    repository**. Odabrati ovaj repozitorij i granu `main`.
 2. Build command `pnpm build`, output directory `dist`, varijable `SITE_URL=https://domena/` i `NODE_VERSION=24`.

@@ -7,7 +7,7 @@ export default function Club() {
   const { t } = useLanguage();
   return (
     <section className="section club" id="o-klubu" aria-labelledby="club-title">
-      <h2 className="shout" id="club-title">{t("Novo ime.")} <span>{t("Isti")} <em>{t("gušt.")}</em></span></h2>
+      <h2 className="shout" id="club-title">{t("Igramo u")} <span><em>{t("Sesvetama.")}</em></span></h2>
       <dl>
         <div><dt>{t("Domaće igralište")}</dt><dd>{club.venue}<span>{club.address}</span></dd><dd><a href={directions("CB Quattro, " + club.address)} target="_blank" rel="noreferrer">{t("Upute za dolazak")}<Arrow /></a></dd></div>
         <div><dt>{t("Liga")}</dt><dd>{t(club.competition)}</dd></div>

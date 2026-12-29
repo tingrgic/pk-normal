@@ -28,7 +28,7 @@ for (const [width, height] of viewports) {
     await page.goto("/");
     await expect(page.locator(".hero")).toHaveAttribute("data-phase", "complete");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const name of ["Danas smo", "Utakmice", "Svatko svoj. Zajedno Normal.", "Novo ime. Isti gušt.", "Ti bacaj. Mi brojimo.", "Tvoj sljedeći potez."]) {
+    for (const name of ["Danas smo", "Utakmice", "Svatko svoj. Zajedno Normal.", "Igramo u Sesvetama.", "Ti bacaj. Mi brojimo.", "Tvoj sljedeći potez."]) {
       await expect(page.getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
     }
     await expect(page.locator(".club-email")).toHaveAttribute("href", "mailto:pikadonormal@gmail.com");
@@ -245,7 +245,7 @@ test("Klub holds the plain facts and nothing else", async ({ page }) => {
   }
 });
 
-test("every line of the team's block runs from edge to edge, in all languages and widths", async ({ page }) => {
+test("the team reads as a line-up: letters never grow on the way down, and wide lines run from edge to edge", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".players a")).toHaveCount(9);
@@ -254,7 +254,7 @@ test("every line of the team's block runs from edge to edge, in all languages an
     await page.locator(".header-languages").getByRole("button", { name: language }).click();
     for (const width of [320, 390, 699, 700, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      const { lines, off, low } = await page.evaluate(() => {
+      const { lines, off, low, sizes, sum } = await page.evaluate(() => {
         const wall = document.querySelector(".wall")!.getBoundingClientRect();
         const items = [...document.querySelectorAll<HTMLElement>(".players a, .wall-sum > *")].map((item) => {
           const text = document.createRange();
@@ -263,33 +263,71 @@ test("every line of the team's block runs from edge to edge, in all languages an
           // "Normal." hangs out by the empty edge of its N.
           return { top: Math.round(item.getBoundingClientRect().top), left: left - parseFloat(getComputedStyle(item).marginLeft), right, height: item.getBoundingClientRect().height, size: parseFloat(getComputedStyle(item).fontSize), link: item.tagName === "A" };
         });
+        // On phones the names are one size: they start at the edge, and the longest of them fills the line.
+        const phone = innerWidth < 700, names = items.filter((item) => item.link);
+        const longest = Math.max(...names.map((item) => item.right));
         const rows = Map.groupBy(items, (item) => item.top);
         return {
           lines: rows.size,
-          off: [...rows.values()].filter((row) => Math.abs(row[0].left - wall.left) > 1 || Math.abs(row.at(-1)!.right - wall.right) > wall.width * 0.005 + 1
+          off: [...rows.values()].filter((row) => Math.abs(row[0].left - wall.left) > 1
+            || Math.abs((phone && row[0].link ? longest : row.at(-1)!.right) - wall.right) > wall.width * 0.005 + 1
             || row.some((item, i) => i > 0 && Math.abs((item.left - row[i - 1].right) / item.size - 0.24) > 0.07)).length,
-          low: items.filter((item) => item.link && item.height < 43.9).length,
+          low: names.filter((item) => item.height < 43.9).length,
+          sizes: names.map((item) => item.size),
+          sum: Math.min(...items.filter((item) => !item.link).map((item) => item.size)),
         };
       });
-      expect({ lines, off, low }, `${language} ${width}`).toEqual({ lines: width < 700 ? 11 : 5, off: 0, low: 0 });
+      const phone = width < 700;
+      expect({ lines, off, low }, `${language} ${width}`).toEqual({ lines: phone ? 11 : breakLines(squad).length + 1, off: 0, low: 0 });
+      expect(sizes, `${language} ${width}`).toEqual([...sizes].sort((a, b) => b - a));
+      if (phone) expect(new Set(sizes).size, `${language} ${width}`).toBe(1);
+      expect(sum, `${language} ${width}`).toBeGreaterThan(sizes[0] * 1.3);
     }
   }
 });
 
-test("players come in the order of legs won, and any order makes even lines", async ({ page }) => {
+test("players come in the order of legs won, and every possible order makes a line-up", async ({ page }) => {
+  const legs = table.legs as Record<string, number[]>;
   const percent = ([won, lost]: number[]) => won / (won + lost) || 0;
   await page.goto("/");
   const slugs = await page.locator(".players a").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).pathname.slice(1)));
-  const shares = slugs.map((slug) => percent((table.legs as Record<string, number[]>)[slug]));
-  expect(shares).toEqual([...shares].sort((a, b) => b - a));
-  expect(Object.keys(table.legs).sort()).toEqual([...slugs].sort());
+  expect(slugs).toEqual([...slugs].sort((a, b) => percent(legs[b]) - percent(legs[a]) || legs[b][0] - legs[a][0]));
+  expect(Object.keys(legs).sort()).toEqual([...slugs].sort());
 
-  // Every rotation of the squad, forwards and backwards: no line shrinks below 34px on the narrowest wide screen.
-  for (const order of [squad, [...squad].reverse()]) for (let i = 0; i < order.length; i++) {
-    const names = [...order.slice(i), ...order.slice(0, i)];
-    const lines = breakLines(names);
-    expect(lines.flat()).toEqual(names);
-    expect(lines).toHaveLength(4);
-    expect(Math.max(...lines.map(measure))).toBeLessThan(19);
+  // All 362,880 of them, because nobody looks at the page after the weekly refresh.
+  function* orders<T>(names: T[]): Generator<T[]> {
+    if (names.length < 2) yield names;
+    for (const [i, name] of names.entries()) for (const rest of names.length < 2 ? [] : orders(names.toSpliced(i, 1))) yield [name, ...rest];
+  }
+  let count = 0, wrong = 0, longest = 0;
+  for (const names of orders(squad)) {
+    const lines = breakLines(names), widths = lines.map(measure);
+    if (lines.flat().some((name, i) => name !== names[i]) || widths.some((width, i) => width < (widths[i - 1] ?? 9.5))) wrong++;
+    longest = Math.max(longest, widths.at(-1)!);
+    count++;
+  }
+  expect({ count, wrong }).toEqual({ count: 362_880, wrong: 0 });
+  // On the narrowest wide screen that leaves the smallest letters at 18px.
+  expect(longest).toBeLessThan(35);
+});
+
+test("on the red field no text is thin or small, and both ways to reach us are black buttons", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const contact = page.locator(".contact");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const weak = await contact.locator("*").evaluateAll((elements) => elements
+      .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
+      .filter((element) => parseFloat(getComputedStyle(element).fontSize) < 18 || Number(getComputedStyle(element).fontWeight) < 600)
+      .map((element) => element.textContent));
+    expect(weak, String(width)).toEqual([]);
+    for (const [name, href] of [["Piši nam za sponzorstvo", /^mailto:pikadonormal@gmail\.com\?subject=/], ["@pikadonormal", /^https:\/\/www\.instagram\.com\/pikadonormal\/$/]] as const) {
+      const button = contact.getByRole("link", { name, exact: true });
+      await expect(button).toHaveAttribute("href", href);
+      await expect(button).toHaveCSS("background-color", "rgb(13, 13, 12)");
+      await expect(button).toHaveCSS("color", "rgb(240, 238, 232)");
+      expect((await button.boundingBox())!.height, name).toBeGreaterThanOrEqual(55.5);
+    }
   }
 });

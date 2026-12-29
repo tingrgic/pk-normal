@@ -519,13 +519,13 @@
   "en": "No one-dart checkout opportunities yet.",
   "de": "Noch keine Checkout-Chance mit einem Dart."
  },
- "AVG je broj priznatih bodova podijeljen brojem stvarno bačenih strelica, puta tri. Promašaji se broje; u X01 prebačaj poništava bodove cijele ruke, ali bačene strelice ostaju u nazivniku. Strelice prije double ulaza ne donose bodove.": {
-  "en": "AVG is credited points divided by actual darts thrown, multiplied by three. Misses count. In X01 a bust cancels the entire visit’s points, but actual darts remain in the denominator. Darts before double entry score zero.",
-  "de": "AVG sind gewertete Punkte geteilt durch tatsächlich geworfene Darts, mal drei. Fehlwürfe zählen mit. Beim Überwerfen in X01 entfallen die Punkte der gesamten Aufnahme, die geworfenen Darts bleiben im Nenner. Vor dem Double-in zählen keine Punkte."
+ "AVG je broj priznatih bodova podijeljen brojem stvarno bačenih strelica, puta tri. Promašaji se broje; u igrama od 301 do 1001 prebačaj poništava bodove cijele ruke, ali bačene strelice ostaju u nazivniku. Strelice prije double ulaza ne donose bodove.": {
+  "en": "AVG is credited points divided by actual darts thrown, multiplied by three. Misses count. In games from 301 to 1001 a bust cancels the entire visit’s points, but actual darts remain in the denominator. Darts before double entry score zero.",
+  "de": "AVG sind gewertete Punkte geteilt durch tatsächlich geworfene Darts, mal drei. Fehlwürfe zählen mit. Beim Überwerfen in Spielen von 301 bis 1001 entfallen die Punkte der gesamten Aufnahme, die geworfenen Darts bleiben im Nenner. Vor dem Double-in zählen keine Punkte."
  },
- "AVG prvih 9 koristi samo prvih devet stvarno bačenih strelica; ako ih je manje, računa se dostupni broj prikazan uz prosjek. U igrama osim X01 prosjek prikazuje vrijednost pogođenih polja, ne Cricket kazne ili zatvaranja.": {
-  "en": "First 9 AVG uses the first nine actual darts; fewer darts use the available count shown beside the average. Outside X01 the average uses hit values, not Cricket penalties or closures.",
-  "de": "Erste 9 AVG nutzt die ersten neun tatsächlich geworfenen Darts; bei weniger Darts gilt die angezeigte Anzahl. Außerhalb von X01 zählen getroffene Feldwerte, keine Cricket-Strafen oder geschlossenen Felder."
+ "AVG prvih 9 koristi samo prvih devet stvarno bačenih strelica; ako ih je manje, računa se dostupni broj prikazan uz prosjek. U ostalim igrama, kao što su Cricket i Shanghai, prosjek prikazuje vrijednost pogođenih polja, ne kazne ili zatvaranja.": {
+  "en": "First 9 AVG uses the first nine actual darts; fewer darts use the available count shown beside the average. In the other games, such as Cricket and Shanghai, the average uses hit values, not penalties or closures.",
+  "de": "Erste 9 AVG nutzt die ersten neun tatsächlich geworfenen Darts; bei weniger Darts gilt die angezeigte Anzahl. In den anderen Spielen, etwa Cricket und Shanghai, zählen getroffene Feldwerte, keine Strafen oder geschlossenen Felder."
  },
  "Najveći checkout je zbroj završne pobjedničke ruke u ovoj partiji. Checkout učinak je broj uspješnih izlaza / broj strelica bačenih kad je preostali rezultat bilo moguće završiti jednom strelicom, prema odabranom izlazu. Ne zaključujemo kamo je igrač ciljao.": {
   "en": "Highest checkout is the winning visit total in this game. Checkout rate is successful finishes / darts thrown when the remainder could be finished with one dart under the selected out rule. We do not infer where a player aimed.",
@@ -651,17 +651,9 @@
   "en": "You enter the hits; the scorer works out the remainder, average and checkout. For one to ten players.",
   "de": "Du trägst die Treffer ein, der Zähler berechnet Rest, Average und Checkout. Für eine bis zehn Personen."
  },
- "X01 od 301 do 1001, Cricket, Cut-throat, Count Up, Around the Clock i Shanghai. Bez prijave, igra ostaje spremljena na tvom uređaju.": {
-  "en": "X01 from 301 to 1001, Cricket, Cut-throat, Count Up, Around the Clock and Shanghai. No sign-up; the game stays saved on your device.",
-  "de": "X01 von 301 bis 1001, Cricket, Cut-throat, Count Up, Around the Clock und Shanghai. Ohne Anmeldung, das Spiel bleibt auf deinem Gerät gespeichert."
- },
- "Igrači redom po postotku dobivenih legova u ligi. Veličina slova ne znači ništa.": {
-  "en": "Players in order of league legs won, by percentage. Letter size means nothing.",
-  "de": "Spieler nach Anteil gewonnener Legs in der Liga. Die Schriftgröße bedeutet nichts."
- },
- "Stanje {date}": {
-  "en": "As of {date}.",
-  "de": "Stand {date}."
+ "Odaberi 501, 301, Cricket ili neku drugu igru. Prijava ne treba, a započetu igru možeš nastaviti kasnije na istom uređaju.": {
+  "en": "Pick 501, 301, Cricket or another game. There is no sign-up, and you can finish a game later on the same device.",
+  "de": "Wähle 501, 301, Cricket oder ein anderes Spiel. Du brauchst keine Anmeldung und kannst ein begonnenes Spiel später auf demselben Gerät fortsetzen."
  },
  "Svako ime vodi na profil igrača u Hrvatskom pikado savezu.": {
   "en": "Each name links to the player’s profile at the Croatian Darts Federation.",
@@ -863,17 +855,13 @@
   "en": "Turn complete. Retrieve your darts, then continue.",
   "de": "Aufnahme beendet. Darts herausnehmen und weiterspielen."
  },
- "U X01 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.": {
-  "en": "In X01, enter the field you actually hit, even before opening. The scorer applies your selected in and out rules.",
-  "de": "Gib bei X01 das tatsächlich getroffene Feld ein, auch vor dem Einstieg. Der Zähler wendet die gewählten Ein- und Ausstiegsregeln an."
+ "U igrama od 301 do 1001 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.": {
+  "en": "In games from 301 to 1001, enter the field you actually hit, even before opening. The scorer applies your selected in and out rules.",
+  "de": "Gib bei Spielen von 301 bis 1001 das tatsächlich getroffene Feld ein, auch vor dem Einstieg. Der Zähler wendet die gewählten Ein- und Ausstiegsregeln an."
  },
  "Danas smo": {
   "en": "Today we are",
   "de": "Heute sind wir"
- },
- "Normal je imati svoj đir.": {
-  "en": "Normal is having your own style.",
-  "de": "Normal ist, seinen eigenen Stil zu haben."
  },
  "Opis ekipe": {
   "en": "Describing the team",
@@ -899,17 +887,13 @@
   "en": "Together",
   "de": "Zusammen"
  },
- "Novo ime.": {
-  "en": "New name.",
-  "de": "Neuer Name."
+ "Igramo u": {
+  "en": "We play in",
+  "de": "Wir spielen in"
  },
- "Isti": {
-  "en": "Same",
-  "de": "Gleiche"
- },
- "gušt.": {
-  "en": "passion.",
-  "de": "Leidenschaft."
+ "Sesvetama.": {
+  "en": "Sesvete.",
+  "de": "Sesvete."
  },
  "Grad je teren.": {
   "en": "The city is our ground.",

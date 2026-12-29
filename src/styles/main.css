@@ -112,9 +112,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Moods: 180 ways to be Normal, one on each field as the round goes on */
 .moods { padding-block: clamp(48px, 5vw, 80px) clamp(40px, 5vw, 72px); overflow: hidden; }
-.moods-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; }
-.moods-head h2 { font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
-.moods-head p { font-size: var(--text-l); color: var(--color-muted); }
+.moods h2, .team h2 { font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
 .mood-stage { --stage: clamp(340px, 46vw, 680px); position: relative; display: grid; place-items: center; height: var(--stage); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .mood-stage:active { cursor: grabbing; }
 .mood-wires { position: absolute; top: 50%; left: 50%; width: calc(var(--stage) * 1.02); height: calc(var(--stage) * 1.02); translate: -50% -50%; pointer-events: none; }
@@ -180,11 +178,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Team */
 .team { --focus: var(--color-ink); padding-block: clamp(56px, 6vw, 96px); background: var(--color-text); color: var(--color-ink); }
-.team-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
-.team-head p { max-width: none; font-size: var(--text-l); line-height: 1.4; }
-.team h2 { font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
-/* Every line is set to the full measure, so lines of different sizes add up to one block.
-   Text wraps only when it has to: another font, or wider letter spacing set by the visitor. */
+/* A line-up in order: every line is set to the full measure and holds at least as much as the one above
+   (src/data/squad.ts), so letters only get smaller on the way down. On phones each name has a line of its
+   own and all are one size. Text wraps only when it has to: another font, or wider letter spacing set by
+   the visitor. */
 .wall { --full: calc(100vw - 2 * var(--gutter) - 20px); container-type: inline-size; margin-top: clamp(20px, 2.2vw, 36px); font: 700 1rem/0.98 var(--display); text-transform: uppercase; }
 .players { display: flex; flex-wrap: wrap; justify-content: space-between; }
 @supports (width: 1cqw) { .wall { --full: 99.8cqw; } }
@@ -231,14 +228,17 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .board-score { display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: var(--text-title); max-width: none; margin-top: 16px; font-size: var(--text-l); }
 .board-score strong { font: 700 var(--text-title)/1 var(--display); font-variant-numeric: tabular-nums; }
 
-/* Contact: the red field */
-.contact { --focus: var(--color-ink); background: var(--color-accent); color: var(--color-ink); }
+/* Contact: the red field. Thin strokes drown in red, so its text is semibold and its buttons are black. */
+.contact { --focus: var(--color-ink); background: var(--color-accent); color: var(--color-ink); font-weight: 600; }
 .contact em { color: var(--color-text); }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 48px clamp(32px, 5vw, 96px); margin-top: clamp(40px, 5vw, 80px); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 48px clamp(32px, 5vw, 96px); margin-top: clamp(40px, 5vw, 80px); }
 .contact-mail { max-width: none; margin-top: 16px; }
 .club-email { font: 700 min(var(--text-big), 4.4vw)/1.05 var(--display); letter-spacing: -0.015em; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
-.contact li { padding: 20px 0 8px; border-top: 1px solid #12120f66; }
-.contact li p { margin-top: 6px; }
+.contact li { padding: 28px 0 32px; border-top: 1px solid #12120f99; }
+.contact li:last-child { padding-bottom: 0; }
+.contact li p { margin: 8px 0 20px; font-size: var(--text-l); }
+.contact .button { min-height: 56px; padding-inline: 26px; background: var(--color-bg); color: var(--color-text); font-size: var(--text-l); }
+@media (hover: hover) { .contact .button:hover { background: var(--color-text); color: var(--color-ink); } }
 
 .footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px clamp(32px, 6vw, 112px); align-items: start; padding: 48px var(--gutter) max(48px, env(safe-area-inset-bottom)); }
 .footer .wordmark { margin-block: -7px; }
@@ -263,7 +263,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .venues-copy { padding: 8px var(--gutter) 24px; }
   .map-credit { position: static; justify-self: start; margin: 0 var(--gutter) 12px; }
   .club-email { font-size: min(8.6vw, 3.5rem); }
-  .mood-stage { --stage: clamp(320px, 96vw, 600px); }
+  .mood-stage { --stage: clamp(320px, 96vw, 600px); margin-top: 16px; }
   .mood-foot { grid-template-columns: minmax(0, 1fr) auto; }
   .mood-foot > [aria-live] { grid-column: 1 / -1; grid-row: 1; min-height: 5.2rem; }
   .footer .wordmark { justify-self: start; }

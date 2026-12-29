@@ -102,10 +102,7 @@ export default function Moods() {
         move(event.key === "ArrowRight" ? 1 : -1);
       }}
     >
-      <header className="moods-head">
-        <h2 id="moods-title">{t("Danas smo")}</h2>
-        <p>{t("Normal je imati svoj đir.")}</p>
-      </header>
+      <h2 id="moods-title">{t("Danas smo")}</h2>
       <div
         className="mood-stage"
         ref={stage}

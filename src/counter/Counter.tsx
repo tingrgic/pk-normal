@@ -115,9 +115,9 @@ export default function Counter({ onClose }: { onClose: () => void }) {
   const mode = MODES.find(m => m.id === (playing ? session.config.mode : config.mode))!;
   const rules = <details className="counter-rules"><summary>{t("Pravila igre i objašnjenje izračuna ")}<span aria-hidden="true">+</span></summary>
     <p>{t(mode.rule)}</p><p>{t("Bull: vanjski 25, unutarnji 50. Promašaj ili ispala strelica: 0. Ovdje svi igraju pojedinačno; do 10 igrača. Nema vremenskog ograničenja.")}</p>
-    <p>{t("U X01 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.")}</p>
-    <p>{t("AVG je broj priznatih bodova podijeljen brojem stvarno bačenih strelica, puta tri. Promašaji se broje; u X01 prebačaj poništava bodove cijele ruke, ali bačene strelice ostaju u nazivniku. Strelice prije double ulaza ne donose bodove.")}</p>
-    <p>{t("AVG prvih 9 koristi samo prvih devet stvarno bačenih strelica; ako ih je manje, računa se dostupni broj prikazan uz prosjek. U igrama osim X01 prosjek prikazuje vrijednost pogođenih polja, ne Cricket kazne ili zatvaranja.")}</p>
+    <p>{t("U igrama od 301 do 1001 upiši stvarno pogođeno polje, čak i kad igra još nije otvorena. Brojač primjenjuje odabrani ulaz i izlaz.")}</p>
+    <p>{t("AVG je broj priznatih bodova podijeljen brojem stvarno bačenih strelica, puta tri. Promašaji se broje; u igrama od 301 do 1001 prebačaj poništava bodove cijele ruke, ali bačene strelice ostaju u nazivniku. Strelice prije double ulaza ne donose bodove.")}</p>
+    <p>{t("AVG prvih 9 koristi samo prvih devet stvarno bačenih strelica; ako ih je manje, računa se dostupni broj prikazan uz prosjek. U ostalim igrama, kao što su Cricket i Shanghai, prosjek prikazuje vrijednost pogođenih polja, ne kazne ili zatvaranja.")}</p>
     <p>{t("Najveći checkout je zbroj završne pobjedničke ruke u ovoj partiji. Checkout učinak je broj uspješnih izlaza / broj strelica bačenih kad je preostali rezultat bilo moguće završiti jednom strelicom, prema odabranom izlazu. Ne zaključujemo kamo je igrač ciljao.")}</p>
     <p>{t("Redoslijed unosa je bitan: 112 → T20 → 52 → 2 → 50 → 13 → 37. Prije posljednje strelice bull je mogao završiti partiju: checkout učinak je 0/1. Poništi zadnji unos vraća i statistiku. Normal out dopušta bilo koje polje; double out samo double ili bull 50, master out i triple.")}</p>
   </details>;

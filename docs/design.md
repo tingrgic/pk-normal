@@ -20,10 +20,14 @@ the forecasts, numbered labels, outline type, cards and the plate joke.
 
 **Type.** Barlow Condensed 700 for names and headings, Barlow 400/600 for the rest. Scale:
 14, 16, 18, 24, 32 and four display sizes. Nothing under 14px outside the map provider's credit.
+Thin strokes drown in the red of the contact section, so its text is semibold and at least 18px, and
+its two buttons are black with light text.
 
 **Words.** The menu keeps the plain names: Utakmice, Ekipa, Klub, Brojač, Kontakt. The headings
 may talk ("Ti bacaj. Mi brojimo."), one line per section and never in place of a fact. Buttons say
-what happens. No numbered labels.
+what happens. No numbered labels. No sentimental slogans: "Novo ime. Isti gušt." became "Igramo u
+Sesvetama." and "Normal je imati svoj đir." went (29 December 2026, the owner's request). No trade
+talk a newcomer cannot read: the scorer says 301 and 501, never X01.
 
 **Danas smo.** 180 descriptions of the team, one for each point of a perfect visit
 (`src/data/moods.json`). One word fills the stage over a wire board; the lit field moves one place
@@ -36,16 +40,18 @@ is turned from one profile. It renders only while something moves. It can be ski
 replayed, never blocks scrolling, and is replaced by a still for reduced motion, for failed
 WebGL and without JavaScript.
 
-**The team.** The headline is the section: "Svatko svoj." is followed by the nine names, each line
-set to the full width, so lines of different sizes form one block that ends in "Zajedno Normal." No
-list, no picture beside it. On phones each name is a line of its own, so all nine sizes differ. The
-name under the pointer, the finger or the keyboard focus turns red.
+**The team.** The headline is the section: "Svatko svoj." is followed by the nine names, and the block
+ends in "Zajedno Normal." No list, no picture beside it. The name under the pointer, the finger or
+the keyboard focus turns red.
 
-The best share of legs won in the league comes first; the order changes every week by itself
-(`docs/launch.md`). `src/data/squad.ts` breaks any order into even lines. The page says what the
-order means before the first name, and that the size of the letters means nothing; the day stands
-below. It prints nobody's percentage. Widths of the names are
-measured in the display face and stored in `src/data/club.ts`; a test measures them again.
+The best share of legs won in the league comes first; of equal shares, the one with more legs won.
+The cup does not count. The order changes every week by itself (`docs/launch.md`). No caption
+explains it (the owner had it removed), so the layout must not contradict it: every line is set to
+the full width and holds at least as much as the one above, so nobody is set larger than the player
+before them. `src/data/squad.ts` breaks any order that way and a test tries all 362,880. On phones
+each name is a line of its own and all nine are one size. The page prints nobody's percentage.
+Widths of the names are measured in the display face and stored in `src/data/club.ts`; a test
+measures them again.
 
 **Start.** The throw is the first thing the page does. The scene file is requested from the head,
 runs without React and warms the graphics card up before the first frame; React arrives when the

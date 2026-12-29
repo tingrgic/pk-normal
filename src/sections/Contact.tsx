@@ -17,12 +17,12 @@ export default function Contact() {
           <li id="sponzori">
             <h3>{t("Sponzori")}</h3>
             <p>{t("Klub traži sponzora. Javi se i dogovorit ćemo detalje.")}</p>
-            <a className="text-link" href={mail("Sponzorstvo PK Normal")}>{t("Piši nam za sponzorstvo")}</a>
+            <a className="button" data-feel="press" href={mail("Sponzorstvo PK Normal")}>{t("Piši nam za sponzorstvo")}</a>
           </li>
           <li>
             <h3>Instagram</h3>
             <p>{t("Slike i novosti iz kluba.")}</p>
-            <a className="text-link club-instagram" href={club.instagramHref} target="_blank" rel="noreferrer">{club.instagram}<Arrow /></a>
+            <a className="button" data-feel="press" href={club.instagramHref} target="_blank" rel="noreferrer">{club.instagram}<Arrow /></a>
           </li>
         </ul>
       </div>
