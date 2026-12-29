@@ -43,7 +43,8 @@ name under the pointer, the finger or the keyboard focus turns red.
 
 The best share of legs won in the league comes first; the order changes every week by itself
 (`docs/launch.md`). `src/data/squad.ts` breaks any order into even lines. The page says what the
-order means and from which day it is, but prints nobody's percentage. Widths of the names are
+order means before the first name, and that the size of the letters means nothing; the day stands
+below. It prints nobody's percentage. Widths of the names are
 measured in the display face and stored in `src/data/club.ts`; a test measures them again.
 
 **Start.** The throw is the first thing the page does. The scene file is requested from the head,

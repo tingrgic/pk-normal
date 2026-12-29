@@ -24,19 +24,24 @@ Stara adresa `tingrgic.github.io/pk-normal` nakon toga preusmjerava na domenu.
 
 ### Ako stranica ide na Cloudflare
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, odabrati ovaj repozitorij i granu `main`.
+1. **Workers & Pages → Create application**, pa na dnu link za **Pages** (ne Worker) → **Import an existing Git
+   repository**. Odabrati ovaj repozitorij i granu `main`.
 2. Build command `pnpm build`, output directory `dist`, varijable `SITE_URL=https://domena/` i `NODE_VERSION=24`.
-3. Dodati domenu pod **Custom domains**, pa iz repozitorija obrisati `.github/workflows/pages.yml`.
-
-Cloudflare gradi stranicu nakon svake promjene na `main`, pa i nakon tjednog osvježavanja ispod.
+3. Dodati domenu pod **Custom domains** i provjeriti stranicu.
+4. Ugasiti staru: na GitHubu **Settings → Pages → Unpublish site** i obrisati `.github/workflows/pages.yml`.
+5. Jednom ručno pokrenuti tjedno osvježavanje (ispod) i vidjeti je li Cloudflare nakon njega sam napravio novi build.
 
 ## 3. Tjedni redoslijed igrača
 
-Svakog utorka ujutro `.github/workflows/weekly.yml` pročita dobivene i izgubljene legove iz tablice lige na
-psgz.hr, spremi ih u `src/data/legs.json` i pokrene objavu. Ručno: **Actions → Weekly order of the players →
-Run workflow**. Ako tablica nije dostupna ili u njoj nema nekog našeg igrača, ništa se ne mijenja, a GitHub šalje e-mail.
+Svakog utorka ujutro `.github/workflows/weekly.yml` pročita dobivene i izgubljene legove iz službene tablice lige
+(hps-dart.hr, a ako ne odgovara, psgz.hr), spremi ih u `src/data/legs.json` i pokrene objavu. Ručno: **Actions →
+Weekly order of the players → Run workflow**. Ako se tablica ne može pročitati, redoslijed ostaje kakav je bio, a
+GitHub šalje e-mail.
 
-Jednom godišnje, kad počne nova sezona, u `scripts/update-order.mjs` treba upisati novu sezonu i broj lige.
+**Jednom godišnje:** od 1. rujna posao namjerno javlja grešku dok se ne upiše nova liga. Na
+<https://psgz.hr/competitions> otvoriti novu ligu; broj je na kraju adrese, npr. `ranking-table/831`. Na GitHubu otvoriti
+`scripts/update-order.mjs`, kliknuti olovku i u retku `const SEASON = 26, LEAGUE = 831;` upisati zadnje dvije
+znamenke prve godine sezone i taj broj. Igrači koji još nemaju nijedan meč dolaze na kraj.
 
 ## 4. Merchshop i dvoboji
 

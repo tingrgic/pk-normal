@@ -260,7 +260,8 @@ test("every line of the team's block runs from edge to edge, in all languages an
           const text = document.createRange();
           text.selectNodeContents(item);
           const { left, right } = text.getBoundingClientRect();
-          return { top: Math.round(item.getBoundingClientRect().top), left, right, height: item.getBoundingClientRect().height, size: parseFloat(getComputedStyle(item).fontSize), link: item.tagName === "A" };
+          // "Normal." hangs out by the empty edge of its N.
+          return { top: Math.round(item.getBoundingClientRect().top), left: left - parseFloat(getComputedStyle(item).marginLeft), right, height: item.getBoundingClientRect().height, size: parseFloat(getComputedStyle(item).fontSize), link: item.tagName === "A" };
         });
         const rows = Map.groupBy(items, (item) => item.top);
         return {

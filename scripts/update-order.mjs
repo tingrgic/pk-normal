@@ -1,12 +1,13 @@
 // Refreshes src/data/legs.json, which decides the order of the players on the page: legs won and
 // lost in the league, from the federation's public table. Runs by itself every week
 // (.github/workflows/weekly.yml); by hand: node scripts/update-order.mjs
-// It writes only when all of our players are found, so a bad answer leaves the last good order.
+// When the answer cannot be trusted it writes nothing, and the last good order stays.
 import { writeFileSync } from "node:fs";
 import { players } from "../src/data/club.ts";
 
 /** New every season: the first year, and the number in the address of the league's page, https://psgz.hr/ranking-table/831 */
 const SEASON = 26, LEAGUE = 831;
+if (new Date() > new Date(2001 + SEASON, 8, 1)) throw new Error("A new season: SEASON and LEAGUE in this file are last year's");
 /** The national and the city federation publish the same table, each from its own server. */
 const HOSTS = ["hps-dart.hr", "psgz.hr"];
 
@@ -26,14 +27,14 @@ async function read(host) {
     const legs = cells.at(-1)?.match(/^(\d+)\/(\d+)$/);
     if (legs && cells[2] === "NORMAL") found.set(cells[1], legs.slice(1).map(Number));
   }
-  const ours = players.map(({ first, last, slug }) => {
-    const name = `${first} ${last}`, score = found.get(name);
-    if (!score) throw new Error(`${name} is not in the table`);
-    found.delete(name);
-    return [slug, score];
-  });
-  // GitHub shows these lines on the run; the order of the others is still right.
-  for (const name of found.keys()) console.log(`::warning::${name} plays for Normal but is not on the page (src/data/club.ts)`);
+  if (!found.size) throw new Error("nobody plays for Normal");
+  // The table leaves out players without a match: they have no legs yet and come last.
+  const ours = players.map(({ first, last, slug }) => [slug, found.get(`${first} ${last}`) ?? [0, 0]]);
+  const missing = players.map(({ first, last }) => `${first} ${last}`).filter((name) => !found.delete(name));
+  const unknown = [...found.keys()];
+  if (missing.length && unknown.length) throw new Error(`no ${missing.join(", ")}, but ${unknown.join(", ")}: the same players under new names?`);
+  // GitHub shows this line on the run; the order of the others is still right.
+  if (unknown.length) console.log(`::warning::${unknown.join(", ")}: in the team, but not on the page (src/data/club.ts)`);
   return ours;
 }
 

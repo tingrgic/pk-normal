@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/update-order.mjs
+      - run: node scripts/update-order.mjs || { sleep 600; node scripts/update-order.mjs; }
       - if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -28,6 +28,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Players: this week's order by league legs"
+          git pull -q --rebase
           git push
           # Cloudflare builds on every push; GitHub Pages has to be told while it is still in use.
           [ ! -f .github/workflows/pages.yml ] || gh workflow run pages.yml

@@ -179,7 +179,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .matches .venues-copy .button-line:hover { background: var(--color-text); color: var(--color-ink); border-color: var(--color-text); }
 
 /* Team */
-.team { --focus: var(--color-ink); background: var(--color-text); color: var(--color-ink); }
+.team { --focus: var(--color-ink); padding-block: clamp(56px, 6vw, 96px); background: var(--color-text); color: var(--color-ink); }
+.team-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
+.team-head p { max-width: none; font-size: var(--text-l); line-height: 1.4; }
 .team h2 { font: 700 var(--text-row)/1 var(--display); letter-spacing: -0.01em; }
 /* Every line is set to the full measure, so lines of different sizes add up to one block.
    Text wraps only when it has to: another font, or wider letter spacing set by the visitor. */
@@ -198,6 +200,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .players li, .wall-sum > * { width: 100%; font-size: calc(var(--full) / var(--one)); }
   .wall-sum { display: block; }
   .wall-sum > * { display: block; }
+  /* One thought on two lines: closer together, the N straight under the Z. */
+  .wall-sum em { width: auto; max-width: none; margin: -0.11em 0 0 -0.028em; font-size: calc(var(--full) / (var(--one) - 0.028)); }
 }
 .team-source { max-width: none; margin-top: 24px; color: var(--color-ink-muted); }
 .team-source a { color: var(--color-ink); white-space: nowrap; }

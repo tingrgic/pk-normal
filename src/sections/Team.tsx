@@ -15,10 +15,13 @@ export default function Team() {
   const { t, language, locale } = useLanguage();
   const [word, sum] = together[language];
   const captain = players.find((player) => player.role !== "Igrač")!;
-  const date = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Zagreb", day: "numeric", month: "long", year: "numeric" }).format(new Date(legsChecked + "T12:00:00Z"));
+  const date = new Intl.DateTimeFormat(locale, { timeZone: "Europe/Zagreb", day: "numeric", month: "long", year: "numeric" }).format(new Date(legsChecked + "T12:00:00Z")).replaceAll(" ", "\u00a0");
   return (
     <section className="section team" id="ekipa" aria-labelledby="team-title">
-      <h2 id="team-title">{t("Svatko svoj.")}<span className="sr-only"> {t("Zajedno")} Normal.</span></h2>
+      <header className="team-head">
+        <h2 id="team-title">{t("Svatko svoj.")}<span className="sr-only"> {t("Zajedno")} Normal.</span></h2>
+        <p>{t("Igrači redom po postotku dobivenih legova u ligi. Veličina slova ne znači ništa.")}</p>
+      </header>
       <div className="wall">
         <ol className="players">
           {wall.map((player) => (
@@ -34,8 +37,8 @@ export default function Team() {
         </p>
       </div>
       <p className="team-source">
-        {t("Redoslijed: postotak dobivenih legova u ligi ({date}).", { date })}{" "}
-        {t(captain.role)}: {captain.first} {captain.last}.{" "}
+        {t("Stanje {date}", { date })}{" "}
+        {t(captain.role)}: {captain.first}{"\u00a0"}{captain.last}.{" "}
         {t("Svako ime vodi na profil igrača u Hrvatskom pikado savezu.")}{" "}
         <a href={club.sources.team} target="_blank" rel="noreferrer">{t("Profil ekipe u HPS-u")}<Arrow /></a>
       </p>

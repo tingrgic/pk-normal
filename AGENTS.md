@@ -85,7 +85,7 @@ actions must work without WebGL or the map provider. Preserve attribution. See `
 ## ORDER OF THE PLAYERS
 By share of legs won in the league, refreshed every week by `.github/workflows/weekly.yml`: the one
 commit to `main` the owner has approved in advance, and it may touch only `src/data/legs.json`. The
-job must write nothing unless all players are found. Never print a player's percentage.
+job must write nothing when the table cannot be trusted. Never print a player's percentage.
 
 ## HIDDEN FEATURES
 The merch shop and the virtual duels are off for launch at the owner's request. They live in
