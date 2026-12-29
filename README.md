@@ -52,9 +52,8 @@ without it those tags are left out.
 | `src/hidden/` | shop and duels, not in the public build |
 | `scripts/` | prerendering, metadata, budgets, still images |
 
-`node scripts/update-fixtures.mjs` brings in new match results and moved dates; see
-[docs/atlas.md](docs/atlas.md). The order of the players refreshes itself every week
-(`.github/workflows/weekly.yml`).
+Match results, moved dates and the order of the players refresh themselves every week
+(`.github/workflows/weekly.yml`); see [docs/atlas.md](docs/atlas.md) and [docs/launch.md](docs/launch.md).
 
 After changing the 3D scene run `pnpm dev` and `node scripts/posters.mjs` to regenerate the still
 images, the share image and the icons.

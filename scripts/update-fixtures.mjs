@@ -1,11 +1,12 @@
-// Refreshes dates and results in src/data/fixtures-2026.json from the federation's public
-// schedule. Run by hand, read the report and the diff, then build: node scripts/update-fixtures.mjs
+// Refreshes dates and results in src/data/fixtures-2026.json from the federation's public schedule.
+// Runs by itself every week (.github/workflows/weekly.yml); by hand: node scripts/update-fixtures.mjs
+// What is certain is written. What needs a person (a match that is new, gone or has changed teams)
+// is left as it was and fails the run, so that GitHub sends an e-mail about it.
 import { readFileSync, writeFileSync } from "node:fs";
+import { CUP, fromTable, LEAGUE, today } from "./federation.mjs";
 
 const file = "src/data/fixtures-2026.json";
-const meta = "src/data/atlas.ts";
 const fixtures = JSON.parse(readFileSync(file, "utf8"));
-const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zagreb" }).format(new Date());
 
 /** The federation prints Zagreb wall time; find the offset that reads back the same. */
 function zagreb(day, month, year, time) {
@@ -17,12 +18,8 @@ function zagreb(day, month, year, time) {
   throw new Error("Unreadable date: " + wall);
 }
 
-const found = new Map();
-for (const league of [831, 859]) {
-  const url = `https://psgz.hr/site/uniondivision/UnionLeagueTable?unionId=2&seasonId=26&leagueId=${league}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  const { html } = await response.json();
+const matches = (html) => {
+  const ours = [];
   for (const row of html.split('class="table-game-row"').slice(1)) {
     const date = row.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})\.\s+([\d:]+)/);
     const id = row.match(/href="\/event\/(\w+)"/)?.[1];
@@ -33,9 +30,12 @@ for (const league of [831, 859]) {
     const result = score && [Number(score[1]), Number(score[2])];
     // The source prints 0:0 for matches that have not been played.
     const played = result && result[0] + result[1] > 0 && Date.parse(startsAt) < Date.now();
-    found.set(id, { startsAt, home: teams[0], away: teams[1], result: played ? result : null });
+    ours.push([id, { startsAt, home: teams[0], away: teams[1], result: played ? result : null }]);
   }
-}
+  if (!ours.length) throw new Error("no matches of Normal");
+  return ours;
+};
+const found = new Map([...await fromTable(LEAGUE, matches), ...await fromTable(CUP, matches)]);
 
 const problems = [];
 for (const fixture of fixtures) {
@@ -52,10 +52,10 @@ for (const fixture of fixtures) {
 }
 for (const [id, match] of found) problems.push(`not in our file: ${id} ${match.startsAt} ${match.home} - ${match.away}`);
 
+writeFileSync(file, JSON.stringify(fixtures, null, 2) + "\n");
+console.log(`Checked ${fixtures.length} matches on ${today}.`);
+for (const problem of problems) console.log(`::error::${problem}`);
 if (problems.length) {
-  console.error("Nothing written. Check by hand:\n" + problems.join("\n"));
+  console.error("These need a person (docs/atlas.md); the other matches are up to date.");
   process.exit(1);
 }
-writeFileSync(file, JSON.stringify(fixtures, null, 2) + "\n");
-writeFileSync(meta, readFileSync(meta, "utf8").replace(/(atlasMeta = \{[^}]*?checked: ')[\d-]+/, "$1" + today));
-console.log(`Checked ${fixtures.length} matches on ${today}.`);

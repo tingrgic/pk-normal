@@ -21,9 +21,10 @@ publish the source's 0:0 placeholders for unplayed matches; use `null`.
 
 ## Updating the schedule
 
-Run `node scripts/update-fixtures.mjs` and read its report. It takes dates and scores from the
-federation's public schedule (league 831, cup 859), sets the check date and writes nothing when a
-match is missing, new or has changed teams; those need a person:
+Every Tuesday `.github/workflows/weekly.yml` runs `scripts/update-fixtures.mjs`: it takes dates and
+scores from the federation's public schedule (league 831, cup 859) and publishes the site. The same
+command works by hand. Matches it recognises are written; one that is missing, new or has changed
+teams is left as it was and fails the run, which sends the owner an e-mail. Those need a person:
 
 1. Add or remove the match by hand. Use the official event ID and URL and keep the home/away order.
 2. Venues come from the HPS team register's playing address (https://hps-dart.hr/hps-crews, filter
@@ -31,7 +32,8 @@ match is missing, new or has changed teams; those need a person:
    coordinates with source and precision.
 3. Note what changed in `docs/sources.md`, then run `pnpm test`.
 
-This is a curated snapshot, not a live feed, and the page shows its date. Downloaded calendars are
+This is a weekly snapshot, not a live feed. The page shows the day by which every match had been
+checked; a match that waits for a person holds that date back. Downloaded calendars are
 imports; later changes do not reach them. No end time is invented.
 
 ## Venues that need care

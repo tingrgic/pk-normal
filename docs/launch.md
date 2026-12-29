@@ -4,7 +4,6 @@ Sve je pripremljeno za GitHub Pages: push na `main` gradi i objavljuje stranicu.
 
 ## 1. Prije objave
 
-- [ ] Osvježiti raspored i rezultate: `node scripts/update-fixtures.mjs`, pa pregledati razlike (`docs/atlas.md`).
 - [ ] `pnpm install --frozen-lockfile && pnpm test`
 - [ ] Pregledati `pnpm preview` na mobitelu i računalu.
 
@@ -29,19 +28,26 @@ Stara adresa `tingrgic.github.io/pk-normal` nakon toga preusmjerava na domenu.
 2. Build command `pnpm build`, output directory `dist`, varijable `SITE_URL=https://domena/` i `NODE_VERSION=24`.
 3. Dodati domenu pod **Custom domains** i provjeriti stranicu.
 4. Ugasiti staru: na GitHubu **Settings → Pages → Unpublish site** i obrisati `.github/workflows/pages.yml`.
-5. Jednom ručno pokrenuti tjedno osvježavanje (ispod) i vidjeti je li Cloudflare nakon njega sam napravio novi build.
+5. Nakon prvog tjednog osvježavanja (ispod) vidjeti je li Cloudflare sam napravio novi build.
 
-## 3. Tjedni redoslijed igrača
+## 3. Tjedno osvježavanje
 
-Svakog utorka ujutro `.github/workflows/weekly.yml` pročita dobivene i izgubljene legove iz službene tablice lige
-(hps-dart.hr, a ako ne odgovara, psgz.hr), spremi ih u `src/data/legs.json` i pokrene objavu. Ručno: **Actions →
-Weekly order of the players → Run workflow**. Ako se tablica ne može pročitati, redoslijed ostaje kakav je bio, a
-GitHub šalje e-mail.
+Svakog utorka ujutro `.github/workflows/weekly.yml` sa službenih stranica saveza (hps-dart.hr, a ako ne odgovara,
+psgz.hr) uzme rezultate, pomaknute termine i legove igrača, spremi ih i pokrene objavu. Ručno, npr. dan nakon
+utakmice: **Actions → Weekly results and players → Run workflow**.
 
-**Jednom godišnje:** od 1. rujna posao namjerno javlja grešku dok se ne upiše nova liga. Na
-<https://psgz.hr/competitions> otvoriti novu ligu; broj je na kraju adrese, npr. `ranking-table/831`. Na GitHubu otvoriti
-`scripts/update-order.mjs`, kliknuti olovku i u retku `const SEASON = 26, LEAGUE = 831;` upisati zadnje dvije
-znamenke prve godine sezone i taj broj. Igrači koji još nemaju nijedan meč dolaze na kraj.
+E-mail „run failed” znači jedno od ovoga; crveni red u tom pokretanju kaže što:
+
+- Tablica se nije mogla pročitati. Ne treba ništa, sljedeći pokušaj je za tjedan dana.
+- Utakmica je nova (npr. sljedeće kolo kupa), nestala je ili su se promijenile ekipe. To treba upisati ručno
+  (`docs/atlas.md`); ostale utakmice su svejedno osvježene.
+- Počela je nova sezona.
+
+**Jednom godišnje, od 1. rujna**, posao namjerno javlja grešku dok se ne upiše nova sezona. Na
+<https://psgz.hr/competitions> otvoriti novu ligu i kup; brojevi su na kraju adresa, npr. `ranking-table/831`. U
+`scripts/federation.mjs` u redak `const SEASON = 26, LEAGUE = 831, CUP = 859;` ide zadnje dvije znamenke prve godine
+sezone i ta dva broja. Novi raspored s dvoranama treba složiti ručno, najbolje uz pomoć onoga tko održava stranicu.
+Igrači koji još nemaju nijedan meč dolaze na kraj.
 
 ## 4. Merchshop i dvoboji
 

@@ -82,10 +82,12 @@ Never guess venues from legal registration addresses or publish unplayed 0:0 pla
 results. What is next is decided by the visitor's clock, not the build. Addresses and calendar
 actions must work without WebGL or the map provider. Preserve attribution. See `docs/atlas.md`.
 
-## ORDER OF THE PLAYERS
-By share of legs won in the league, refreshed every week by `.github/workflows/weekly.yml`: the one
-commit to `main` the owner has approved in advance, and it may touch only `src/data/legs.json`. The
-job must write nothing when the table cannot be trusted. Never print a player's percentage.
+## WEEKLY REFRESH
+`.github/workflows/weekly.yml` stores match results, moved dates and the order of the players (by
+share of legs won in the league). Its commit is the only one to `main` the owner has approved in
+advance, and it may touch only `src/data/legs.json` and `src/data/fixtures-2026.json`. It must never
+store what cannot be trusted, and must fail loudly when a person is needed. Tests must hold for any
+week's data. Never print a player's percentage.
 
 ## HIDDEN FEATURES
 The merch shop and the virtual duels are off for launch at the owner's request. They live in

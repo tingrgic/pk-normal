@@ -1,33 +1,39 @@
-# Once a week: read legs won and lost from the federation and store the new order of the players.
-# The commit on main is what makes the host rebuild the site. When the federation cannot be read,
-# the run fails, GitHub sends an e-mail and the page keeps the last good order.
-name: Weekly order of the players
+# Once a week: read the federation's tables and store match results, moved dates and the order of
+# the players (legs won and lost). The commit on main is what makes the host rebuild the site.
+# When something cannot be read or needs a person, the run fails, GitHub sends an e-mail and the
+# page keeps the last good data; everything else is still stored.
+name: Weekly results and players
 on:
   schedule:
     - cron: "41 3 * * 2" # Tuesday before dawn; the league plays on Fridays
   workflow_dispatch:
-  push: # a changed script is tried at once; on other branches nothing is stored
-    paths: [scripts/update-order.mjs, .github/workflows/weekly.yml]
+  push: # changed scripts are tried at once; on other branches nothing is stored
+    paths: [scripts/federation.mjs, scripts/update-*.mjs, .github/workflows/weekly.yml]
 permissions:
   contents: write
   actions: write
 jobs:
-  order:
+  refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/update-order.mjs || { sleep 600; node scripts/update-order.mjs; }
-      - if: github.ref == 'refs/heads/main'
+      - name: Players
+        run: node scripts/update-order.mjs || { sleep 600; node scripts/update-order.mjs; }
+      - name: Matches
+        if: ${{ !cancelled() }}
+        run: node scripts/update-fixtures.mjs || { sleep 600; node scripts/update-fixtures.mjs; }
+      - name: Store and publish
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet && exit 0
+          git diff --quiet src/data && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Players: this week's order by league legs"
+          git commit -m "This week's results and order of the players" src/data/legs.json src/data/fixtures-2026.json
           git pull -q --rebase
           git push
           # Cloudflare builds on every push; GitHub Pages has to be told while it is still in use.

@@ -297,3 +297,5 @@ skupina B, https://psgz.hr/ranking-table/831 (tab "Igrači"), first read on 29 D
 primary source, high confidence. The cup is not included. https://hps-dart.hr publishes the same table
 from its own server, with the column named "Leg P/I"; the numbers of all nine were identical that day.
 `scripts/update-order.mjs` reads the table every week and stores the day in `src/data/legs.json`.
+The schedule on both sites was compared the same day: 20 league and 2 cup matches, no differences.
+`scripts/update-fixtures.mjs` reads it every week and stores the day with each match.

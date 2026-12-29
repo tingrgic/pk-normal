@@ -155,7 +155,7 @@ test("without JavaScript the whole page and its navigation are still there", asy
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator(".scene-frame noscript img")).toBeVisible();
   await expect(page.locator(".header-nav a").first()).toBeVisible();
-  await expect(page.locator(".next-teams")).toContainText("NORMAL");
+  await expect(page.locator(".next-match")).toContainText(/NORMAL|odigrana/);
   await expect(page.locator(".players a")).toHaveCount(9);
   await expect(page.locator(".club-email")).toBeVisible();
   await context.close();
