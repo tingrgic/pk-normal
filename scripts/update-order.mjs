@@ -8,10 +8,16 @@ import { players } from "../src/data/club.ts";
 /** New every season: the first year, and the number in the address of the league's page, https://psgz.hr/ranking-table/831 */
 const SEASON = 26, LEAGUE = 831;
 
-const url = `https://psgz.hr/site/uniondivision/UnionLeagueTable?unionId=2&seasonId=${SEASON}&leagueId=${LEAGUE}`;
-const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-const { html } = await response.json();
+/** Both federations publish the same table, each from its own server; psgz.hr does not answer GitHub's machines. */
+async function read(host) {
+  const response = await fetch(`https://${host}/site/uniondivision/UnionLeagueTable?unionId=2&seasonId=${SEASON}&leagueId=${LEAGUE}`, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`${host}: HTTP ${response.status}`);
+  return (await response.json()).html;
+}
+const html = await read("hps-dart.hr").catch((error) => {
+  console.log(`hps-dart.hr: ${error.cause?.code ?? error.message}, trying psgz.hr`);
+  return read("psgz.hr");
+});
 
 const plain = (cell) => cell.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const table = html.split(`id="igracitab${LEAGUE}" `)[1]?.split("</table>")[0] ?? "";
