@@ -339,7 +339,7 @@ test("on the red field no text is thin or small, and both ways to reach us are b
       .filter((element) => parseFloat(getComputedStyle(element).fontSize) < 18 || Number(getComputedStyle(element).fontWeight) < 600)
       .map((element) => element.textContent));
     expect(weak, String(width)).toEqual([]);
-    for (const [name, href] of [["Piši nam za sponzorstvo", /^mailto:pikadonormal@gmail\.com\?subject=/], ["@pikadonormal", /^https:\/\/www\.instagram\.com\/pikadonormal\/$/]] as const) {
+    for (const [name, href] of [["Složi svoju ponudu", /\/sponzori\/$/], ["@pikadonormal", /^https:\/\/www\.instagram\.com\/pikadonormal\/$/]] as const) {
       const button = contact.getByRole("link", { name, exact: true });
       await expect(button).toHaveAttribute("href", href);
       await expect(button).toHaveCSS("background-color", "rgb(13, 13, 12)");

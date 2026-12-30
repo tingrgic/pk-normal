@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { shirtPlaces, type ShirtSpot, type SocialPlace, type WebPlace } from "../../data/sponsor-places";
+import { shirtPlaces, type ShirtSpot, type SocialPlace, type WebPlace } from "../data/sponsor-places";
 
 export type Tone = "own" | "cream";
 export type Placed = { on: boolean; size: number; tone: Tone };

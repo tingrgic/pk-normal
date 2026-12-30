@@ -10,7 +10,7 @@ playwright-report/
 .prerender/
 .feel/
 .done/
-dist-sponsors/
+dist-server/
 dist-worker/
 .cloudflare/
 .dev.vars*

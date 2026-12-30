@@ -3,7 +3,7 @@ import { club } from "../data/club";
 import { useLanguage } from "../i18n/Language";
 import { registerTranslations } from "../i18n/translate";
 
-// The sponsor configurator is off for visitors; see docs/sponsors.md.
+// SHOW_SPONSORS=0 leaves only the mail link; see docs/sponsors.md.
 if (__SHOW_SPONSORS__) registerTranslations({
   "Ponuda sponzora sprema se na poslužitelju tek kad je pošalješ.": { en: "A sponsor's offer is stored on the server only once it is sent.", de: "Ein Sponsorenangebot wird erst beim Absenden auf dem Server gespeichert." },
   "Složi svoju ponudu": { en: "Put your offer together", de: "Angebot zusammenstellen" },

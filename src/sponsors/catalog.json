@@ -211,9 +211,9 @@
   "en": "Places on the shirt",
   "de": "Plätze auf dem Trikot"
  },
- "Mjesta za logo su prijedlog, a mjere na dresu okvirne. Slike pokazuju kako bi moglo izgledati.": {
-  "en": "The places for the logo are a proposal and sizes on the shirt are approximate. The pictures show what it could look like.",
-  "de": "Die Plätze für das Logo sind ein Vorschlag, die Maße auf dem Trikot ungefähr. Die Bilder zeigen, wie es aussehen könnte."
+ "Mjere na dresu su okvirne. Slike pokazuju kako bi moglo izgledati.": {
+  "en": "Sizes on the shirt are approximate. The pictures show what it could look like.",
+  "de": "Die Maße auf dem Trikot sind ungefähr. Die Bilder zeigen, wie es aussehen könnte."
  },
  "Mobitel": {
   "en": "Phone",
@@ -275,9 +275,9 @@
   "en": "Contact person",
   "de": "Ansprechperson"
  },
- "Ova mjesta su prijedlog. Konačan popis klub potvrđuje u dogovoru.": {
-  "en": "These places are a proposal. The club confirms the final list when you talk.",
-  "de": "Diese Plätze sind ein Vorschlag. Die endgültige Liste bestätigt der Verein im Gespräch."
+ "Točno mjesto i veličinu dogovaramo prije objave.": {
+  "en": "We agree on the exact place and size before anything goes up.",
+  "de": "Genauen Platz und Größe klären wir vor der Veröffentlichung."
  },
  "Ova ponuda nije ugovor i nikoga ne obvezuje. Klub se javlja radi dogovora.": {
   "en": "This offer is not a contract and binds nobody. The club gets in touch to talk it over.",
@@ -423,9 +423,9 @@
   "en": "PK Normal sponsorship",
   "de": "Sponsoring PK Normal"
  },
- "Spremamo ono što si upisao, logo i slike prijedloga, samo da ti klub može odgovoriti. Za brisanje piši na {email} i navedi broj ponude.": {
-  "en": "We store what you typed, the logo and the pictures of the proposal, only so the club can answer you. To have it deleted, write to {email} and give the offer number.",
-  "de": "Wir speichern deine Angaben, das Logo und die Bilder des Vorschlags, nur damit der Verein dir antworten kann. Zum Löschen schreib an {email} und nenne die Angebotsnummer."
+ "Spremamo ono što upišeš, logo i slike ponude, samo da ti klub može odgovoriti. Ponuda ostaje dok je klub ne obriše. Za brisanje piši na {email} i navedi broj ponude.": {
+  "en": "We store what you type, the logo and the pictures of the offer, only so the club can answer you. The offer stays until the club deletes it. To have it deleted, write to {email} and give the offer number.",
+  "de": "Wir speichern deine Angaben, das Logo und die Bilder des Angebots, nur damit der Verein dir antworten kann. Das Angebot bleibt, bis der Verein es löscht. Zum Löschen schreib an {email} und nenne die Angebotsnummer."
  },
  "Sprijeda": {
   "en": "Front",
@@ -606,5 +606,21 @@
  "Šaljem…": {
   "en": "Sending…",
   "de": "Wird gesendet…"
+ },
+ "Pri slanju Cloudflare provjerava da nisi robot i pritom vidi tvoju IP adresu i podatke o pregledniku.": {
+  "en": "When you send, Cloudflare checks that you are not a robot and sees your IP address and details of your browser.",
+  "de": "Beim Senden prüft Cloudflare, dass du kein Roboter bist, und sieht dabei deine IP-Adresse und Angaben zu deinem Browser."
+ },
+ "Provjeravam da nisi robot…": {
+  "en": "Checking that you are not a robot…",
+  "de": "Ich prüfe, dass du kein Roboter bist…"
+ },
+ "Označi kvačicu ispod da potvrdiš da nisi robot.": {
+  "en": "Tick the box below to confirm you are not a robot.",
+  "de": "Setz unten das Häkchen, um zu bestätigen, dass du kein Roboter bist."
+ },
+ "Provjera protiv botova nije prošla, pa ponuda nije poslana. Probaj ponovno ili skini PDF i pošalji ga mailom.": {
+  "en": "The check against bots did not go through, so the offer was not sent. Try again, or download the PDF and e-mail it.",
+  "de": "Die Prüfung gegen Bots hat nicht geklappt, darum wurde das Angebot nicht gesendet. Versuch es noch einmal oder lade das PDF herunter und schick es per E-Mail."
  }
 }

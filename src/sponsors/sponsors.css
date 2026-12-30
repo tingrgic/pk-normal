@@ -183,3 +183,5 @@
   .sp-bar { padding-block: 6px max(6px, env(safe-area-inset-bottom)); }
   .sp-bar .button { min-height: 46px; }
 }
+.sp-person { margin-top: 12px; }
+.sp-person:empty { display: none; }

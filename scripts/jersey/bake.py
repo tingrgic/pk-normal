@@ -263,7 +263,7 @@ flip_v = lambda a: a[::-1]
 Image.fromarray(np.clip(flip_v(bump) * 127.5 + 127.5, 0, 255).astype(np.uint8)).save(out + "/shirt-normal.webp", quality=84, method=6)
 
 # ---- the embroidery: every stroke is a satin stitch, threads laid across it
-svg = open(os.path.join(here, "../../src/hidden/sponsors/jersey/crest.svg")).read()
+svg = open(os.path.join(here, "../../src/sponsors/jersey/crest.svg")).read()
 W, H, K = 1200, 520, 2
 cover, lift = np.zeros((H * K // 2, W * K // 2), np.float32), np.zeros((H * K // 2, W * K // 2), np.float32)
 yy, xx = np.meshgrid(np.arange(cover.shape[0]) + 0.5, np.arange(cover.shape[1]) + 0.5, indexing="ij")

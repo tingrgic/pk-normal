@@ -1,32 +1,37 @@
 # Sponzori
 
-Sponzor na dresu, stranici i Instagramu kluba odabere gdje bi bio njegov logo i to pošalje kao ponudu. Za sada je to
-**prototip na testnoj adresi**, a javna stranica ga nema.
+Sponzor odabere gdje bi na dresu, stranici i Instagramu kluba bio njegov logo i to pošalje kao ponudu.
 
-- Test: <https://pk-normal-test.tingrgicshop.workers.dev/> → Kontakt → „Složi svoju ponudu”
+- Javno: <https://tingrgic.github.io/pk-normal/sponzori/>, s početne iz dijela Kontakt.
 - Popis ponuda za klub: <https://pk-normal-test.tingrgicshop.workers.dev/ponude/>
 
-## Uključivanje
+Stranica je na GitHub Pagesu, koji nema server. Zato ponude prima i čuva zaseban server na Cloudflareu. Zove se
+`pk-normal-test` jer je počeo kao proba; ime se ne vidi nigdje osim u adresi popisa.
 
-`pnpm build` ga ne uključuje, a `scripts/check-budgets.mjs` ruši build ako ijedan trag procuri. `pnpm build:sponsors`
-gradi stranicu u `dist-sponsors/` i server u `dist-worker/index.js`. Lokalno, s praznom bazom:
+## Gradnja
+
+`pnpm build` gradi javnu stranicu i `/sponzori/`; `SHOW_SPONSORS=0` ih izostavi, a početnoj ostane samo mail.
+`pnpm build:server` gradi popis u `dist-server/` i server u `dist-worker/index.js`. Popis nikad ne ulazi u javnu
+stranicu, a `scripts/check-budgets.mjs` to provjerava. Lokalno, s praznom bazom:
 
 ```sh
-pnpm build:sponsors
-ADMIN_PASSWORD=neka-probna node worker/local.mjs dist-sponsors 4175
+pnpm build:server
+ADMIN_PASSWORD='neka duga probna rečenica' node worker/local.mjs dist-server 4175
 ```
 
-`/sponzori/` i `/ponude/` gradi zaseban Vite (`src/hidden/sponsors/vite.config.ts`), pa se paketi početne ne mijenjaju.
+`/sponzori/` i `/ponude/` gradi zaseban Vite (`src/sponsors/vite.config.ts`), pa se paketi početne ne mijenjaju.
+Testovi šalju ponude lokalnom serveru, nikad pravom.
 
 ## Gdje se što mijenja
 
 | Što | Gdje |
 | --- | --- |
-| Mjesta na dresu, webu i Instagramu | `src/data/sponsor-places.ts` (prijedlog, klub ih još nije potvrdio) |
-| Engleski i njemački | `src/hidden/sponsors/catalog.json` |
-| Objave za Instagram | `src/hidden/sponsors/social.ts`; utakmica dolazi iz `src/data/fixtures-2026.json` |
+| Mjesta na dresu, webu i Instagramu | `src/data/sponsor-places.ts` |
+| Engleski i njemački | `src/sponsors/catalog.json` |
+| Objave za Instagram | `src/sponsors/social.ts`; utakmica dolazi iz `src/data/fixtures-2026.json` |
 | Slike naše stranice za ponudu i PDF | `node scripts/sponsor-shots.mjs`, nakon većih promjena stranice |
-| PDF | `src/hidden/sponsors/pdf.ts` |
+| PDF | `src/sponsors/pdf.ts` |
+| Adresa stranice, servera i javni ključ za Turnstile | `src/data/sponsor-server.ts` |
 | Server, provjere i ograničenja | `worker/` |
 
 U pregledu weba je prava stranica u okviru. Okvir se zove `pk-normal-okvir`; po tom imenu `src/boot.ts` ne pokreće
@@ -46,43 +51,57 @@ otisak malo ispravljen (`FLATTER`), da krug na naborima ostane krug. Mjere u cen
 
 ## Server
 
-Jedan Cloudflare Worker `pk-normal-test` služi stranicu i `/api/`, a podaci su u D1 bazi istog imena (EU). Shema je u
-`worker/migrations/`. Sve što preglednik provjeri, server provjeri ponovno.
+Jedan Cloudflare Worker drži popis i `/api/`, a podaci su u D1 bazi istog imena (EU). Shema je u `worker/migrations/`.
+Sve što preglednik provjeri, server provjeri ponovno.
 
-- Slike su PNG ili JPEG, prepoznate po sadržaju, najviše 1,45 MB i 16 po ponudi. SVG se nikad ne šalje.
-- Najviše 5 ponuda na sat s iste adrese i 100 dnevno ukupno; najviše 5 prijava u 15 minuta i 60 na sat ukupno.
-- Upisi se primaju samo s iste stranice, a skriveno polje hvata jednostavne botove.
+**Slanje**
+
+- Prima se samo s adrese javne stranice, uz **Turnstile** (Cloudflareovu provjeru protiv botova) koji server potvrdi sa
+  `siteverify`. Svaka potvrda vrijedi jednom. Bez potvrde se ništa ne sprema.
+- Turnstile se učita tek na „Pošalji klubu”. Ako ga preglednik blokira, ostaju PDF i mail.
+- Najviše 5 ponuda na sat iz iste mreže i 60 dnevno ukupno; najviše 15 pokušaja na sat.
+- Slike su PNG ili JPEG, prepoznate po sadržaju: najviše 1,45 MB, 16 komada i 8 MB po ponudi, 300 MB ukupno. SVG se
+  nikad ne šalje.
 - Klub ne dobiva obavijest. Sponzor mu se javi mailom, gumbom nakon slanja.
+
+**Popis**
+
+- Zaključan je dok lozinka nije postavljena ili ako je očita (kraća od 12 znakova ili složena od riječi poput imena kluba).
+- Najviše 5 pogrešnih lozinki u 15 minuta iz iste mreže i 60 na sat ukupno. Uređaj s kojeg se klub već prijavio broji se
+  zasebno, pa ga tuđe pogađanje ne može zaključati.
+- Prijava traje 12 sati. Kolačić ne može pročitati nijedna skripta, a u bazi je samo njegov otisak. Odjava ga poništi
+  i na serveru; nova lozinka odjavljuje sve.
+- Samo preko https-a, ne može se prikazati u tuđem okviru, pokreće samo vlastiti kod i ne nalazi se u tražilicama.
 
 ### Lozinka za popis
 
-Dok lozinka nije postavljena, popis je zaključan. U Cloudflareu: **Workers & Pages → pk-normal-test → Settings →
-Variables and Secrets → Add**, vrsta **Secret**, ime `ADMIN_PASSWORD`, vrijednost duga i samo za ovo, pa **Deploy**.
-Lozinka ne ide u repozitorij ni u razgovor. Promjena lozinke odjavljuje sve.
+U Cloudflareu: **Workers & Pages → pk-normal-test → Settings → Variables and Secrets**, vrsta **Secret**, ime
+`ADMIN_PASSWORD`, pa **Deploy**. Neka bude duga, slučajna i samo za ovo. Ne ide u repozitorij ni u razgovor.
+
+Tko uđe u Cloudflare račun, može i do ponuda. Zato na računu treba biti uključena prijava u dva koraka: **My Profile →
+Authentication**.
 
 ### Podaci
 
 Sprema se ono što sponzor upiše, njegov logo i slike odabira. IP adresa se ne sprema, nego njezin otisak za
-ograničenja, koji se briše sa sljedećim upisom nakon 24 sata. Ponuda ostaje dok je klub ne obriše na popisu; brisanje
-odmah miče i slike. Tko traži brisanje, javi se na mail kluba.
+ograničenja, koji se briše sa sljedećim upisom nakon 24 sata. Turnstile pri slanju vidi IP adresu i podatke o
+pregledniku. Ponuda ostaje dok je klub ne obriše na popisu; brisanje odmah miče i slike. Tko traži brisanje, javi se na
+mail kluba.
 
-## Objava na test
+## Objava servera
 
-Ručno, na zahtjev vlasnika. Ništa se ne objavljuje samo, ni s ove grane ni s `main`. Objava ima dva dijela, statičke
-datoteke iz `dist-sponsors/` (uz sadržaj `_headers`) i `dist-worker/index.js`, a Worker mora zadržati:
+Javnu stranicu objavljuje push na `main`. Server se objavljuje ručno, na zahtjev vlasnika, i samo kad se promijeni
+`worker/`, `src/sponsors/List.tsx`, `src/sponsors/pdf.ts` ili `src/data/sponsor-*.ts`. Objava ima dva dijela, datoteke iz
+`dist-server/` i `dist-worker/index.js`, a Worker mora zadržati:
 
-- veze `ASSETS` i `DB` i tajnu `ADMIN_PASSWORD`;
-- da `/api/*` ide prvo na Worker; `auto-trailing-slash` i `404-page` za ostalo;
-- uključene zapise i praćenje (observability).
+- veze `ASSETS`, `DB` i `RATE` (`ratelimit`, 20 u 60 sekundi) i tajne `ADMIN_PASSWORD` i `TURNSTILE_SECRET`;
+- `run_worker_first: true`, da i stranice idu kroz server; uz to `auto-trailing-slash` i `404-page`;
+- uključene zapise, ali bez zapisa o pozivima (`invocation_logs: false`) i bez praćenja, jer bi oni čuvali IP adrese.
 
 Svaka nova datoteka u `worker/migrations/` primjenjuje se na bazu prije objave.
 
-## Prije javne objave
+### Nova adresa stranice
 
-- [ ] Klub potvrdi mjesta na webu i Instagramu, a tiskara mjere na dresu.
-- [ ] **Turnstile** na slanju, s provjerom na serveru (`siteverify`). Sadašnja zaštita je dovoljna samo za test.
-- [ ] Zasebna baza i Worker za pravu stranicu. Probne ponude ostaju na testu.
-- [ ] Odlučiti koliko dugo se ponude čuvaju i to upisati uz slanje.
-- [ ] Javna stranica je na GitHub Pagesu, koji nema server: ili se seli na Cloudflare, ili konfigurator dobije svoju
-      poddomenu.
-- [ ] Maknuti rečenicu da su mjesta prijedlog, pa dodati `SHOW_SPONSORS=1` u build.
+1. U `src/data/sponsor-server.ts` promijeniti `siteAddress`.
+2. U Cloudflareu, **Turnstile → PK Normal, ponuda sponzora**, dodati novu domenu.
+3. Objaviti server, pa stranicu.

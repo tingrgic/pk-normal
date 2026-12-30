@@ -1,14 +1,14 @@
 /**
  * Photographs the four places on the club's page, empty, for the offer and its PDF. Run after a change to the look of
- * the page: `pnpm build:sponsors && node scripts/sponsor-shots.mjs`, then build again.
+ * the page: `pnpm build && node scripts/sponsor-shots.mjs`, then build again.
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-const folder = "src/hidden/sponsors/web";
+const folder = "src/sponsors/web";
 mkdirSync(folder, { recursive: true });
 const homes = { matches: [".matches-lists > div:first-child", "margin-top:40px;padding-top:20px;border-top:1px solid #12120f3d", "#12120f"], scorer: [".scorer-intro > div:first-child", "margin-top:40px", "#b0aea6"], contact: [".contact-grid > div:first-child", "margin-top:48px", "#12120f"], footer: [".footer", "grid-column:1/-1;padding-top:24px;border-top:1px solid #3a3934", "#b0aea6"] };
-const server = spawn(process.execPath, ["worker/local.mjs", "dist-sponsors", "4197"], { stdio: ["ignore", "pipe", "inherit"] });
+const server = spawn(process.execPath, ["worker/local.mjs", "dist", "4197"], { stdio: ["ignore", "pipe", "inherit"] });
 await new Promise((resolve) => server.stdout.once("data", resolve));
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE, args: ["--no-sandbox"] });
 try {

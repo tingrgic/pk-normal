@@ -1,14 +1,17 @@
-import { cell, checkOffer, imageKinds, MAX_IMAGE, MAX_IMAGES, pictureType, statuses, type Offer } from "./check.ts";
+import { siteAddress } from "../src/data/sponsor-server.ts";
+import { cell, checkOffer, imageKinds, MAX_IMAGE, MAX_IMAGES, MAX_OFFER, MAX_STORED, network, pictureType, statuses, strong, type Offer } from "./check.ts";
 import type { Database, Env } from "./env.ts";
 import { words } from "./words.ts";
 
 /**
- * Serves the site and the sponsors' offers. Public: sending an offer and its pictures. Everything else needs the
- * club's password (secret ADMIN_PASSWORD); while it is not set, the list is locked.
+ * Takes the sponsors' offers from the public site and shows them to the club. Public: sending an offer and its
+ * pictures. Everything else needs the club's password (secret ADMIN_PASSWORD); while it is not set or is easy to
+ * guess, the list is locked.
  */
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 const SESSION = 12 * HOUR;
-const COOKIE = "__Host-pk-normal-list";
+const COOKIE = "__Host-pk-normal-list", DEVICE = "__Host-pk-normal-device";
+const site = new URL(siteAddress);
 const text = new TextEncoder();
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -56,9 +59,11 @@ async function salt(db: Database) {
   await db.prepare("INSERT OR IGNORE INTO settings (name, value) VALUES ('salt', ?)").bind(crypto.randomUUID() + crypto.randomUUID()).run();
   return (await db.prepare("SELECT value FROM settings WHERE name = 'salt'").first<{ value: string }>())!.value;
 }
+const address = (request: Request) => network(request.headers.get("cf-connecting-ip") ?? "local");
 async function visitor(request: Request, db: Database) {
-  return (await sha((await salt(db)) + "|" + (request.headers.get("cf-connecting-ip") ?? "local"))).slice(0, 32);
+  return (await sha((await salt(db)) + "|" + address(request))).slice(0, 32);
 }
+const hurried = async (request: Request, env: Env, what: string) => !!env.RATE && !(await env.RATE.limit({ key: what + "|" + address(request) })).success;
 async function count(db: Database, kind: string, since: number, who?: string) {
   const query = who
     ? db.prepare("SELECT COUNT(*) AS n FROM attempts WHERE kind = ? AND at > ? AND who = ?").bind(kind, since, who)
@@ -73,37 +78,83 @@ async function note(db: Database, kind: string, who: string, now: number) {
   ]);
 }
 
-// ---- the club's session: signed with a key made from the password, so a new password ends the old sessions
+// ---- the club's session: a random token in a cookie, its fingerprint in the database. The fingerprint is made with the
+// password, so a new password ends every session.
 async function sign(password: string, value: string) {
   const key = await crypto.subtle.importKey("raw", text.encode("pk-normal-list|" + password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", key, text.encode(value)));
 }
+const random = () => hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
+const crumb = (request: Request, name: string) => request.headers.get("cookie")?.split(/;\s*/).find((part) => part.startsWith(name + "="))?.slice(name.length + 1) ?? "";
+const TOKEN = /^[0-9a-f]{64}$/;
+/** What stands in the way of the list, whoever asks. */
+const shut = (env: Env) => (!env.ADMIN_PASSWORD ? "locked" : strong(env.ADMIN_PASSWORD) ? null : "weak");
 async function isClub(request: Request, env: Env) {
-  if (!env.ADMIN_PASSWORD) return false;
-  const value = request.headers.get("cookie")?.split(/;\s*/).find((part) => part.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1);
-  const [until, signature] = value?.split(".") ?? [];
-  if (!until || !signature || !(Number(until) > Date.now())) return false;
-  return same(signature, await sign(env.ADMIN_PASSWORD, until));
+  const token = crumb(request, COOKIE);
+  if (shut(env) || !TOKEN.test(token)) return false;
+  return !!(await env.DB.prepare("SELECT 1 AS n FROM sessions WHERE hash = ? AND until > ?").bind(await sign(env.ADMIN_PASSWORD!, token), Date.now()).first());
 }
-const cookie = (value: string, seconds: number) => `${COOKIE}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`;
+const cookie = (name: string, value: string, seconds: number) => `${name}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`;
+
+/** A device that has been let in before is counted apart, so strangers guessing cannot shut the club out. */
+async function knownDevice(request: Request, password: string) {
+  const [id, signature] = crumb(request, DEVICE).split(".");
+  return id && signature && TOKEN.test(id) && (await same(signature, await sign(password, "device|" + id))) ? id : null;
+}
 
 async function login(request: Request, env: Env) {
-  if (!env.ADMIN_PASSWORD) return problem("locked", 503);
-  const now = Date.now(), who = await visitor(request, env.DB);
-  await note(env.DB, "login", who, now);
-  if ((await count(env.DB, "login", now - HOUR / 4, who)) > 5 || (await count(env.DB, "login", now - HOUR)) > 60) return problem("slow", 429);
+  const closed = shut(env);
+  if (closed) return problem(closed, 503);
+  if (await hurried(request, env, "login")) return problem("slow", 429);
+  const password = env.ADMIN_PASSWORD!, now = Date.now();
+  const device = await knownDevice(request, password);
+  const who = device ? (await sha("device|" + device)).slice(0, 32) : await visitor(request, env.DB), kind = device ? "login-known" : "login";
+  await note(env.DB, kind, who, now);
+  if ((await count(env.DB, kind, now - HOUR / 4, who)) > 5 || (!device && (await count(env.DB, kind, now - HOUR)) > 60)) { log("login_slowed"); return problem("slow", 429); }
   const body = (await readJson(request, 2000)) as { password?: unknown } | undefined;
-  if (typeof body?.password !== "string" || !(await same(body.password, env.ADMIN_PASSWORD))) return problem("password", 401);
-  await env.DB.prepare("DELETE FROM attempts WHERE kind = 'login' AND who = ?").bind(who).run();
-  const until = String(now + SESSION);
-  return json({ ok: true }, 200, { "set-cookie": cookie(until + "." + (await sign(env.ADMIN_PASSWORD, until)), SESSION / 1000) });
+  if (typeof body?.password !== "string" || !(await same(body.password, password))) { log("login_refused"); return problem("password", 401); }
+  const token = random(), id = device ?? random();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM attempts WHERE kind = ? AND who = ?").bind(kind, who),
+    env.DB.prepare("DELETE FROM sessions WHERE until < ?").bind(now),
+    env.DB.prepare("INSERT INTO sessions (hash, until) VALUES (?, ?)").bind(await sign(password, token), now + SESSION),
+  ]);
+  log("login");
+  const answer = json({ ok: true });
+  answer.headers.append("set-cookie", cookie(COOKIE, token, SESSION / 1000));
+  answer.headers.append("set-cookie", cookie(DEVICE, id + "." + (await sign(password, "device|" + id)), (180 * DAY) / 1000));
+  return answer;
+}
+async function logout(request: Request, env: Env) {
+  const token = crumb(request, COOKIE);
+  if (env.ADMIN_PASSWORD && TOKEN.test(token)) await env.DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(await sign(env.ADMIN_PASSWORD, token)).run();
+  return json({ ok: true }, 200, { "set-cookie": cookie(COOKIE, "", 0) });
 }
 
 // ---- sending
 type Row = Omit<Offer, "support" | "choice"> & { id: string; number: string; created_at: string; status: string; support: string; choice: string };
 const KEY = /^[0-9a-f-]{36}$/;
 
+/** Asks Cloudflare whether a person on our own page sent this. No clear yes means no. */
+async function isPerson(token: unknown, request: Request, env: Env) {
+  if (!env.TURNSTILE_SECRET || typeof token !== "string" || !token || token.length > 2048) return false;
+  try {
+    const answer = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST", signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get("cf-connecting-ip") ?? "" }),
+    });
+    const { success, action, hostname, "error-codes": codes } = (await answer.json()) as { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
+    const passed = answer.ok && success === true && action === "offer" && hostname === site.hostname;
+    if (!passed) log("person_refused", { codes, action, hostname });
+    return passed;
+  } catch (error) {
+    log("person_unchecked", { message: String(error) });
+    return false;
+  }
+}
+
 async function send(request: Request, env: Env) {
+  if (await hurried(request, env, "offer")) return problem("slow", 429);
   const raw = (await readJson(request, 20_000)) as Record<string, unknown> | undefined;
   if (!raw || typeof raw !== "object") return problem("body", 400);
   if (typeof raw.key !== "string" || !KEY.test(raw.key)) return problem("body", 400);
@@ -116,8 +167,12 @@ async function send(request: Request, env: Env) {
   if (raw.website) { log("offer_trap"); return json({ id: crypto.randomUUID(), number: "PKN-" + new Date(now).getUTCFullYear() + "-000", date: new Date(now).toISOString() }, 201); }
   const offer = checkOffer(raw);
   if (typeof offer === "string") return problem("field", 422, offer);
+  await note(env.DB, "try", who, now);
+  if ((await count(env.DB, "try", now - HOUR, who)) > 15) return problem("slow", 429);
+  if (!(await isPerson(raw.person_check, request, env))) return problem("person", 403);
+  // Only what a person sent counts here, so bots cannot use up the day for everybody.
   await note(env.DB, "offer", who, now);
-  if ((await count(env.DB, "offer", now - HOUR, who)) > 5 || (await count(env.DB, "offer", now - DAY)) > 100) return problem("slow", 429);
+  if ((await count(env.DB, "offer", now - HOUR, who)) > 5 || (await count(env.DB, "offer", now - DAY)) > 60) return problem("slow", 429);
   const id = crypto.randomUUID(), date = new Date(now).toISOString();
   const year = Number(new Intl.DateTimeFormat("en", { timeZone: "Europe/Zagreb", year: "numeric" }).format(now));
   const { last } = (await env.DB.prepare("INSERT INTO counters (year, last) VALUES (?, 1) ON CONFLICT (year) DO UPDATE SET last = last + 1 RETURNING last").bind(year).first<{ last: number }>())!;
@@ -138,7 +193,9 @@ async function addImage(request: Request, env: Env, id: string, kind: string) {
   const type = pictureType(bytes);
   if (!type) return problem("type", 415);
   const { n } = (await env.DB.prepare("SELECT COUNT(*) AS n FROM images WHERE offer_id = ? AND kind <> ?").bind(id, kind).first<{ n: number }>())!;
-  if (n >= MAX_IMAGES) return problem("many", 409);
+  const { mine, all } = (await env.DB.prepare("SELECT COALESCE(SUM(CASE WHEN offer_id = ? AND kind <> ? THEN size END), 0) AS mine, COALESCE(SUM(size), 0) AS \"all\" FROM images").bind(id, kind).first<{ mine: number; all: number }>())!;
+  if (n >= MAX_IMAGES || mine + bytes.length > MAX_OFFER) return problem("many", 409);
+  if (all + bytes.length > MAX_STORED) { log("storage_full"); return problem("full", 507); }
   await env.DB.prepare("INSERT OR REPLACE INTO images (offer_id, kind, type, size, data) VALUES (?, ?, ?, ?, ?)").bind(id, kind, type, bytes.length, toBase64(bytes)).run();
   return json({ ok: true }, 201);
 }
@@ -171,7 +228,7 @@ async function image(env: Env, id: string, kind: string, download: boolean) {
   const row = await env.DB.prepare("SELECT images.type, images.data, offers.number FROM images JOIN offers ON offers.id = images.offer_id WHERE offer_id = ? AND kind = ?").bind(id, kind).first<{ type: string; data: string; number: string }>();
   if (!row) return problem("missing", 404);
   return new Response(fromBase64(row.data), { headers: {
-    "content-type": row.type, "cache-control": "private, no-store", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'",
+    "content-type": row.type, "cache-control": "private, no-store", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; sandbox", "cross-origin-resource-policy": "same-origin",
     ...(download ? { "content-disposition": `attachment; filename="${row.number}-${kind}.${row.type.split("/")[1]}"` } : {}),
   } });
 }
@@ -203,15 +260,24 @@ async function csv(env: Env) {
 
 async function api(request: Request, env: Env, url: URL): Promise<Response> {
   const { method } = request;
-  // Anything that changes something must come from our own page.
-  if (method !== "GET" && request.headers.get("origin") !== url.origin) return problem("origin", 403);
+  const origin = request.headers.get("origin");
   const path = url.pathname.slice("/api/".length);
   const [, id, , kind] = /^offers\/([0-9a-f-]{36})(\/images\/([\w-]+))?$/.exec(path) ?? [];
-  if (path === "offers" && method === "POST") return send(request, env);
-  if (id && kind && method === "PUT") return addImage(request, env, id, kind);
+  // Sending is the one thing the public site may ask for from its own address, and it carries no cookies.
+  const sending = path === "offers" ? "POST" : id && kind ? "PUT" : null;
+  if (sending && origin === site.origin) {
+    const allowed = { "access-control-allow-origin": site.origin, vary: "Origin" };
+    if (method === "OPTIONS") return new Response(null, { status: 204, headers: { ...allowed, "access-control-allow-methods": sending, "access-control-allow-headers": "content-type, x-offer-key", "access-control-max-age": "86400" } });
+    if (method !== sending) return problem("origin", 403);
+    const answer = await (method === "POST" ? send(request, env) : addImage(request, env, id!, kind!));
+    for (const [name, value] of Object.entries(allowed)) answer.headers.set(name, value);
+    return answer;
+  }
+  // Anything else that changes something must come from this address itself.
+  if (method !== "GET" && origin !== url.origin) return problem("origin", 403);
   if (path === "login" && method === "POST") return login(request, env);
-  if (path === "logout" && method === "POST") return json({ ok: true }, 200, { "set-cookie": cookie("", 0) });
-  if (!(await isClub(request, env))) return problem(env.ADMIN_PASSWORD ? "login" : "locked", env.ADMIN_PASSWORD ? 401 : 503);
+  if (path === "logout" && method === "POST") return logout(request, env);
+  if (!(await isClub(request, env))) return problem(shut(env) ?? "login", shut(env) ? 503 : 401);
   if (path === "offers" && method === "GET") return list(env);
   if (path === "offers.csv" && method === "GET") return csv(env);
   if (id && kind && method === "GET") return image(env, id, kind, url.searchParams.has("download"));
@@ -223,15 +289,39 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   return problem("missing", 404);
 }
 
+/** The club's page may run only its own code, load only its own files and never sit in somebody else's frame. */
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+async function page(request: Request, env: Env, url: URL) {
+  const found = await env.ASSETS.fetch(request);
+  // This address is only the club's; everybody else belongs on the public site.
+  if (found.status === 404 && (url.pathname === "/" || url.pathname.startsWith("/sponzori"))) return Response.redirect(siteAddress + url.pathname.slice(1), 302);
+  const answer = new Response(found.body, found);
+  answer.headers.set("x-robots-tag", "noindex, nofollow");
+  answer.headers.set("referrer-policy", "no-referrer");
+  if (url.pathname.startsWith("/ponude")) {
+    answer.headers.set("content-security-policy", POLICY);
+    answer.headers.set("x-frame-options", "DENY");
+    answer.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    answer.headers.set("cache-control", url.pathname.startsWith("/ponude/assets/") && found.ok ? "public, max-age=31536000, immutable" : "no-store");
+  }
+  return answer;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    // A password never travels unprotected.
+    if (url.protocol === "http:" && url.hostname !== "localhost") return Response.redirect(url.href.replace(/^http:/, "https:"), 301);
+    let answer: Response;
     try {
-      return await api(request, env, url);
+      answer = url.pathname.startsWith("/api/") ? await api(request, env, url) : await page(request, env, url);
     } catch (error) {
       console.error(JSON.stringify({ event: "error", path: url.pathname.replace(/[0-9a-f-]{36}/, ":id"), message: error instanceof Error ? error.message : String(error) }));
-      return problem("server", 500);
+      answer = problem("server", 500);
     }
+    if (answer.status >= 300 && answer.status < 400) return answer;
+    answer.headers.set("strict-transport-security", "max-age=31536000");
+    answer.headers.set("x-content-type-options", "nosniff");
+    return answer;
   },
 };

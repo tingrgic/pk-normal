@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import views from "../../src/hidden/sponsors/jersey/views/views.json" with { type: "json" };
+import views from "../../src/sponsors/jersey/views/views.json" with { type: "json" };
 import { shirtPlaces } from "../../src/data/sponsor-places.ts";
 import { check, magenta, magentaIn, onWhite, open } from "./help.ts";
 
@@ -108,7 +108,7 @@ test("the home page leads here, with the mail link under the button", async ({ p
   await page.locator("#sponzori").getByRole("link", { name: "Složi svoju ponudu" }).click();
   await expect(page).toHaveURL(/\/sponzori\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tvoj logo na dresu.");
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await page.getByRole("link", { name: "PK Normal" }).click();
-  await expect(page).toHaveURL(/:4175\/$/);
+  await expect(page).toHaveURL(/:4173\/$/);
 });

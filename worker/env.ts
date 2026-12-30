@@ -11,4 +11,8 @@ export type Env = {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
   /** Set in Cloudflare by the club, never in the code. */
   ADMIN_PASSWORD?: string;
+  /** The secret half of the Turnstile key. Without it no offer is taken. */
+  TURNSTILE_SECRET?: string;
+  /** Cloudflare's own limiter, ahead of the database. The limits in the database hold without it too. */
+  RATE?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
 };

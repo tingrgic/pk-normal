@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Mark from "../../components/Mark";
-import { late } from "../../lib/late";
-import { words } from "../../../worker/words";
+import Mark from "../components/Mark";
+import { siteAddress } from "../data/sponsor-server";
+import { late } from "../lib/late";
+import { words } from "../../worker/words";
 import { download, fileName } from "./save";
 import type { Choice } from "./send";
 
@@ -34,17 +35,18 @@ const says: Record<string, string> = {
 };
 const why = (problem: unknown) => says[problem instanceof Refused ? problem.code : "server"] ?? says.server!;
 
-function Door({ locked, onOpen }: { locked: boolean; onOpen: () => void }) {
+function Door({ locked, onOpen }: { locked: "locked" | "weak" | null; onOpen: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  if (locked === "weak") return <p className="sp-lead">Popis je zaključan jer se lozinka može pogoditi. U Cloudflareu postavi novu tajnu ADMIN_PASSWORD: barem 12 znakova, bez imena kluba i drugih očitih riječi.</p>;
   if (locked) return <p className="sp-lead">Popis je zaključan jer lozinka još nije postavljena. Postavlja se u Cloudflareu, kao tajna ADMIN_PASSWORD.</p>;
   return (
     <form className="sp-door" onSubmit={(event) => {
       event.preventDefault();
       setBusy(true); setError("");
       ask("login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) })
-        .then(onOpen, (problem: unknown) => { if (problem instanceof Refused && problem.code === "locked") onOpen(); setError(why(problem)); })
+        .then(onOpen, (problem: unknown) => { if (problem instanceof Refused && (problem.code === "locked" || problem.code === "weak")) onOpen(); setError(why(problem)); })
         .finally(() => setBusy(false));
     }}>
       <div className="sp-field">
@@ -136,7 +138,7 @@ function One({ id, onChanged, onGone, onRefused }: { id: string; onChanged: (off
 }
 
 export default function List() {
-  const [state, setState] = useState<"loading" | "login" | "locked" | "open" | "failed">("loading");
+  const [state, setState] = useState<"loading" | "login" | "locked" | "weak" | "open" | "failed">("loading");
   const [offers, setOffers] = useState<Offer[]>([]);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(() => location.hash.slice(1));
@@ -144,7 +146,7 @@ export default function List() {
   const load = useCallback(() => {
     ask("offers").then((answer) => answer.json()).then((data: { offers: Offer[] }) => { setOffers(data.offers); setState("open"); }, (problem: unknown) => {
       const code = problem instanceof Refused ? problem.code : "server";
-      if (code === "login" || code === "locked") return setState(code);
+      if (code === "login" || code === "locked" || code === "weak") return setState(code);
       setError(why(problem)); setState("failed");
     });
   }, []);
@@ -161,7 +163,7 @@ export default function List() {
   return (
     <div className="sp sp-list">
       <header className="sp-header">
-        <a href={import.meta.env.BASE_URL} className="wordmark"><Mark />PK Normal</a>
+        <a href={siteAddress} className="wordmark"><Mark />PK Normal</a>
         {state === "open" && <button type="button" className="text-link" onClick={leave}>Odjava</button>}
       </header>
       <main>
@@ -169,7 +171,7 @@ export default function List() {
         <p role="status" className="sp-hint">{note}</p>
         {state === "loading" && <p className="sp-lead" role="status">Učitavanje…</p>}
         {state === "failed" && <p className="sp-lead" role="alert">{error} <button type="button" className="text-link" onClick={load}>Pokušaj ponovno</button></p>}
-        {(state === "login" || state === "locked") && <Door locked={state === "locked"} onOpen={load} />}
+        {(state === "login" || state === "locked" || state === "weak") && <Door locked={state === "login" ? null : state} onOpen={load} />}
         {state === "open" && open && <One key={open} id={open} onRefused={refused} onChanged={(next) => setOffers((old) => old.map((one) => (one.id === next.id ? next : one)))}
           onGone={() => { setOffers((old) => old.filter(({ id }) => id !== open)); setNote("Ponuda je obrisana."); location.hash = ""; }} />}
         {state === "open" && !open && (offers.length ? (

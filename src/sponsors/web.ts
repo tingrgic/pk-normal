@@ -1,4 +1,4 @@
-import { webPlaces, type WebPlace } from "../../data/sponsor-places";
+import { webPlaces, type WebPlace } from "../data/sponsor-places";
 import { signOn, type Sign } from "./logo";
 import shots from "./web/shots.json";
 import contact from "./web/contact.webp";

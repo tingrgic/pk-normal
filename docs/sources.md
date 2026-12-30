@@ -308,5 +308,5 @@ The shirt: two photographs of the club's shirt supplied by the owner on 30 Decem
 confidence for the front, the colour, the collar, the buttons and the embroidery. The photographs are not in this
 repository. The back was not photographed and is shown empty at the owner's request. Measures in centimetres come from
 the model's own pattern, not from the shirt, and are shown as approximate. The places for a sponsor on the site and on
-Instagram are the owner's proposal, not agreed by the club. No price, reach, follower count or existing sponsor is
+Instagram are the owner's proposal; the page went public with them at the owner's request the same day. No price, reach, follower count or existing sponsor is
 stated anywhere. The match on the Instagram previews comes from `src/data/fixtures-2026.json`.

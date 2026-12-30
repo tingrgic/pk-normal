@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { shirtPlaces, type ShirtSpot } from "../../data/sponsor-places";
-import { useLanguage } from "../../i18n/Language";
+import { shirtPlaces, type ShirtSpot } from "../data/sponsor-places";
+import { useLanguage } from "../i18n/Language";
 import { drawSign, LogoProblem, signShape, type Logo, type LogoError, type Sign } from "./logo";
 import { SMALLEST, type Change, type Draft, type Placed } from "./store";
 

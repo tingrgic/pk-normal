@@ -1,5 +1,5 @@
-import { atlasMeta, fixtures, localTime, nextFixture, venueFor, type Fixture } from "../../data/atlas";
-import type { SocialPlace } from "../../data/sponsor-places";
+import { atlasMeta, fixtures, localTime, nextFixture, venueFor, type Fixture } from "../data/atlas";
+import type { SocialPlace } from "../data/sponsor-places";
 import { signOn, type Sign } from "./logo";
 
 /** Posts the club could really publish: its own colours, a real match, and the sponsor's sign. Always in Croatian. */

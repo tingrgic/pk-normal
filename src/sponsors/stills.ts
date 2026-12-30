@@ -1,4 +1,4 @@
-import { shirtPlaces, type ShirtSpot } from "../../data/sponsor-places";
+import { shirtPlaces, type ShirtSpot } from "../data/sponsor-places";
 import { sideOf } from "./jersey/flat";
 import type { View } from "./jersey/scene";
 import { signShape, toBlob, type Sign } from "./logo";

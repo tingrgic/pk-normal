@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Arrow from "../../components/Arrow";
-import Mark from "../../components/Mark";
-import type { ShirtSpot } from "../../data/sponsor-places";
-import { LanguageSwitcher, useLanguage } from "../../i18n/Language";
+import Arrow from "../components/Arrow";
+import Mark from "../components/Mark";
+import type { ShirtSpot } from "../data/sponsor-places";
+import { LanguageSwitcher, useLanguage } from "../i18n/Language";
 import { readLogo, toBlob, type Logo, type Sign } from "./logo";
 import Media, { MediaStage, type Shown } from "./Media";
 import Offer from "./Offer";

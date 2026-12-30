@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import Mark from "../../components/Mark";
-import { socialPlaces, webPlaces, type SocialPlace, type WebPlace } from "../../data/sponsor-places";
-import { useLanguage } from "../../i18n/Language";
+import Mark from "../components/Mark";
+import { socialPlaces, webPlaces, type SocialPlace, type WebPlace } from "../data/sponsor-places";
+import { useLanguage } from "../i18n/Language";
 import type { Sign } from "./logo";
 import { caption, drawPost, sizes } from "./social";
 import type { Change, Draft } from "./store";
@@ -120,7 +120,7 @@ export default function Media({ draft, change, shown, onShow }: Props) {
   );
   return (
     <>
-      <p className="sp-hint">{t("Ova mjesta su prijedlog. Konačan popis klub potvrđuje u dogovoru.")}</p>
+      <p className="sp-hint">{t("Točno mjesto i veličinu dogovaramo prije objave.")}</p>
       <h2>{t("Stranica kluba")}</h2>
       <ul className="sp-places">
         {webPlaces.map(({ id, name, note }) => row(id, name, note, draft.web.includes(id), shown.kind === "web" && shown.id === id, () => pickWeb(id), () => change((old) => ({ web: old.web.filter((one) => one !== id) }))))}

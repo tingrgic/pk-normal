@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import type { ShirtSpot } from "../../../data/sponsor-places";
+import type { ShirtSpot } from "../../data/sponsor-places";
 import crestUrl from "./crest.webp";
 import shirtUrl from "./shirt.glb?url";
 import normalUrl from "./shirt-normal.webp";

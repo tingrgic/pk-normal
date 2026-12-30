@@ -18,15 +18,15 @@ const html = readFileSync(out + "/index.html", "utf8");
 if (/<link[^>]+rel="modulepreload"[^>]+href="[^"]*(?:scene-|CityMap-|VenueMap-|maplibre)/.test(html)) {
   throw new Error("Scene or map has leaked into the initial module preloads");
 }
-// The shop, the duels and the sponsors' pages are switched off for launch: nothing of them may reach visitors.
-// vite.config.ts already refuses their modules; this looks at what was actually written.
+// What is switched off may not reach visitors. vite.config.ts already refuses its modules; this looks at what was
+// actually written.
 const { flags } = await import("./flags.mjs");
 const files = readdirSync(out, { recursive: true }).map(String);
 const text = files.filter((name) => /\.(?:html|js|css)$/.test(name)).map((name) => readFileSync(out + "/" + name, "utf8")).join("\n");
 const { products } = await import("../src/hidden/shop/products.ts");
 const { oddsSnapshot } = await import("../src/hidden/odds/snapshot.ts");
 const messages = Object.keys(JSON.parse(readFileSync("src/hidden/catalog.json", "utf8"))).filter((key) => key.length > 12);
-const sponsorTexts = Object.keys(JSON.parse(readFileSync("src/hidden/sponsors/catalog.json", "utf8"))).filter((key) => key.length > 12 && key !== "Sponzorstvo PK Normal"); // that one is the subject of the public mail link
+const sponsorTexts = Object.keys(JSON.parse(readFileSync("src/sponsors/catalog.json", "utf8"))).filter((key) => key.length > 12 && key !== "Sponzorstvo PK Normal"); // that one is the subject of the public mail link
 const rivals = oddsSnapshot.players.filter((player) => player.team !== "NORMAL").map((player) => player.name);
 for (const [name, shown, traces] of [
   ["shop", flags.shop, ["images/merch", "#shop", ...products.map((product) => product.description)]],
@@ -39,6 +39,8 @@ for (const [name, shown, traces] of [
   console.log(`${name}: ${shown ? "included" : `absent (${traces.length} traces checked)`}`);
 }
 if (flags.sponsors) {
+  // The club's list lives only on the server that holds the offers.
+  if (files.some((file) => file.startsWith("ponude")) || text.includes("Ponude sponzora")) throw new Error("The club's list has leaked into the public site");
   const sponsor = readdirSync(out + "/sponzori/assets");
   const size = (pattern) => sponsor.filter((name) => pattern.test(name)).map((name) => readFileSync(`${out}/sponzori/assets/${name}`));
   for (const [label, found, budget, zip] of [

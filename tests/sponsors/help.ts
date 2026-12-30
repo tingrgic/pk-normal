@@ -1,6 +1,10 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type Route } from "@playwright/test";
+import { serverAddress, siteAddress } from "../../src/data/sponsor-server.ts";
 
-export const PASSWORD = "proba-lozinka";
+export const PASSWORD = "tri plave cigle na polici";
+/** The server on this computer; it takes offers only from the public address, as the real one does. */
+export const server = "http://localhost:4175";
+export const site = new URL(siteAddress).origin;
 /** An invented company; magenta appears nowhere else on the shirt or the site. */
 export const magenta = { name: "proba.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120"><rect width="300" height="120" rx="60" fill="#ff00ff"/></svg>') };
 export const onWhite = { name: "bijela.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120"><rect width="300" height="120" fill="#fff"/><circle cx="150" cy="60" r="40" fill="#101820"/></svg>') };
@@ -9,9 +13,25 @@ export const onWhite = { name: "bijela.svg", mimeType: "image/svg+xml", buffer: 
 let last = Date.now() % 60_000;
 export const visitor = () => `10.9.${(++last >> 8) & 255}.${last & 255}`;
 
+/** Carries a request for the real server to the one on this computer, as if the page stood on its public address. */
+export const relay = async (route: Route, who: string) => {
+  const request = route.request();
+  return route.fetch({ url: request.url().replace(serverAddress, server + "/"), headers: { ...(await request.allHeaders()), origin: site, "cf-connecting-ip": who } });
+};
+/** Nothing in these tests may reach the real server or Cloudflare. */
+export async function local(page: Page) {
+  const who = visitor();
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: `window.turnstile = {
+    render(box, options) { box.append(document.createElement("div")); setTimeout(() => options.callback("person-" + crypto.randomUUID()), 50); return "w"; }, remove() { document.querySelector(".sp-person").replaceChildren(); } };` }));
+  await page.route(serverAddress + "**", async (route) => {
+    const response = await relay(route, who);
+    expect(response.headers()["access-control-allow-origin"]).toBe(site);
+    await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } });
+  });
+}
 /** Most tests need the choices and not the 3D scene, which a machine without a graphics card draws slowly. */
 export async function open(page: Page, { webgl = false, step = "", path = "/sponzori/" } = {}) {
-  await page.setExtraHTTPHeaders({ "cf-connecting-ip": visitor() });
+  await local(page);
   if (!webgl) await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
@@ -29,7 +49,7 @@ export async function fill(page: Page, company = "PROBA d.o.o.") {
 }
 export const send = (page: Page) => page.getByRole("button", { name: "Pošalji klubu" }).click();
 export const offer = (more: Record<string, unknown> = {}) => ({
-  key: crypto.randomUUID(), company: "PROBA d.o.o.", person: "Ana Probić", email: "ana@example.com", phone: "", message: "", duration: "season", support: ["money"], amount: 500, language: "hr",
+  key: crypto.randomUUID(), company: "PROBA d.o.o.", person: "Ana Probić", email: "ana@example.com", phone: "", message: "", duration: "season", support: ["money"], amount: 500, language: "hr", person_check: "person-" + crypto.randomUUID(),
   choice: { shirt: [{ id: "chest", tone: "own", width: 8, height: 3 }], web: ["footer"], social: ["story"] }, ...more,
 });
 /** Share of magenta in each of three bands, top to bottom, of a picture on the page. */

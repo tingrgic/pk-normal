@@ -1,11 +1,11 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
-import { club } from "../../data/club";
+import { club } from "../data/club";
 import type { Choice } from "./send";
 import regularUrl from "./pdf/barlow-regular.ttf?url";
 import strongUrl from "./pdf/barlow-semibold.ttf?url";
 import displayUrl from "./pdf/barlowcondensed-bold.ttf?url";
-import { words } from "../../../worker/words";
+import { words } from "../../worker/words";
 
 export type Paper = {
   number: string | null; date: Date;
@@ -92,7 +92,7 @@ export async function makePdf(paper: Paper, translate: Translate, locale: string
   row("Instagram", paper.choice.social.map((id) => t(words[id]!)).join("\n"));
   rule();
   heading(t("Uvjeti"));
-  for (const line of ["Ova ponuda nije ugovor i nikoga ne obvezuje. Klub se javlja radi dogovora.", "Mjesta za logo su prijedlog, a mjere na dresu okvirne. Slike pokazuju kako bi moglo izgledati."]) { text(t(line)); y -= 4; }
+  for (const line of ["Ova ponuda nije ugovor i nikoga ne obvezuje. Klub se javlja radi dogovora.", "Mjere na dresu su okvirne. Slike pokazuju kako bi moglo izgledati."]) { text(t(line)); y -= 4; }
   text(`${t("Klub:")} ${club.email}, Instagram ${club.instagram}`);
 
   // ---- the pictures, two in a row, each under its name

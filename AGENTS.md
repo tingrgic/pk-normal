@@ -95,6 +95,10 @@ week's data. Never print a player's percentage.
 The merch shop and the virtual duels are off for launch at the owner's request. They live in
 `src/hidden/` and `hidden-assets/` and must not reach the public build; `SHOW_SHOP=1` and
 `SHOW_DUELS=1` switch them on (`docs/launch.md`). `pnpm build:hidden` keeps them testable.
-The sponsor configurator (`src/hidden/sponsors/`, `worker/`, `SHOW_SPONSORS=1`) follows the same rule; it runs only on a
-test address, published by hand. No sponsor's offer, password or photograph of the shirt goes into this repository. See
-`docs/sponsors.md`.
+
+## SPONSORS
+`/sponzori/` (`src/sponsors/`) is public and part of `pnpm build`; `SHOW_SPONSORS=0` takes it out. The offers and the club's
+list `/ponude/` live only on the Cloudflare server (`worker/`, `pnpm build:server`), published by hand at the owner's request.
+The server checks everything again, takes offers only from the public address and only after Turnstile, and stays locked
+without a strong password. No offer, password, secret or photograph of the shirt goes into this repository. No invented
+prices, reach or sponsors. See `docs/sponsors.md`.

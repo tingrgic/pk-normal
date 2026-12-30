@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { fill, magenta, open, PASSWORD, send } from "./help.ts";
+import { fill, magenta, open, PASSWORD, relay, send, server, visitor } from "./help.ts";
 
 async function choose(page: Page) {
   await open(page);
@@ -42,7 +42,8 @@ test("fields are checked, the offer is sent once, and the club can find, mark an
   expect(bytes.length).toBeGreaterThan(50_000);
 
   // ---- the club's side
-  await page.goto("/ponude/");
+  await page.setExtraHTTPHeaders({ "cf-connecting-ip": visitor() });
+  await page.goto(server + "/ponude/");
   await page.getByLabel("Lozinka").fill("kriva"); await page.keyboard.press("Enter");
   await expect(page.getByRole("alert")).toHaveText("Lozinka nije točna.");
   await page.getByLabel("Lozinka").fill(PASSWORD); await page.keyboard.press("Enter");
@@ -83,7 +84,7 @@ test("a lost connection loses nothing, and trying again does not make a second o
   // The offer arrives but the answer gets lost on the way back.
   await page.unroute("**/api/offers");
   let stored = "";
-  await page.route("**/api/offers", async (route) => { stored = ((await (await route.fetch()).json()) as { number: string }).number; await route.abort(); });
+  await page.route("**/api/offers", async (route) => { stored = ((await (await relay(route, visitor())).json()) as { number: string }).number; await route.abort(); });
   await send(page);
   await expect(page.getByRole("alert")).toContainText("nema veze s poslužiteljem");
   await page.unroute("**/api/offers");
@@ -110,4 +111,29 @@ test("a list without a password in Cloudflare is locked", async ({ page }) => {
   await page.goto("http://localhost:4176/ponude/");
   await expect(page.getByText("Popis je zaključan")).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
+});
+test("a list whose password is easy to guess is locked too", async ({ page }) => {
+  await page.goto("http://localhost:4177/ponude/");
+  await expect(page.getByText("lozinka može pogoditi")).toBeVisible();
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+});
+test("Cloudflare is asked only when sending, and a check that fails says what to do", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (request) => { if (!request.url().startsWith("http://localhost") && !/^(data|blob):/.test(request.url())) asked.push(request.url()); });
+  await choose(page);
+  await fill(page);
+  expect(asked).toEqual([]);
+  // The script does not arrive.
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
+  await send(page);
+  await expect(page.getByRole("alert")).toContainText("Provjera protiv botova nije prošla");
+  await expect(page.getByRole("alert")).toBeFocused();
+  // It arrives, asks for a tick, and gives a proof the server does not accept.
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: `window.turnstile = { remove() {}, render(box, options) {
+    const tick = document.createElement("button"); tick.type = "button"; tick.textContent = "Nisam robot"; tick.onclick = () => options.callback("robot"); box.replaceChildren(tick); options["before-interactive-callback"](); return "w"; } };` }));
+  await send(page);
+  await expect(page.locator(".sp-terms", { hasText: "Označi kvačicu ispod" })).toBeVisible();
+  await page.getByRole("button", { name: "Nisam robot" }).click();
+  await expect(page.getByRole("alert")).toContainText("Provjera protiv botova nije prošla");
+  await expect(page.getByLabel("Tvrtka")).toHaveValue("PROBA d.o.o.");
 });

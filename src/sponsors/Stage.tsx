@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { ShirtSpot } from "../../data/sponsor-places";
-import { useLanguage } from "../../i18n/Language";
+import type { ShirtSpot } from "../data/sponsor-places";
+import { useLanguage } from "../i18n/Language";
 import { flatPick, flatShirt, sideOf } from "./jersey/flat";
 import { createArt, paint, spotNames, type Art } from "./jersey/art";
 import type { Jersey, View } from "./jersey/scene";

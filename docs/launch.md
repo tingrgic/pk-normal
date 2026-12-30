@@ -17,7 +17,8 @@ Sve je pripremljeno za GitHub Pages: push na `main` gradi i objavljuje stranicu.
 4. **Odmah nakon promjene domene** pokrenuti **Actions → Deploy PK Normal to GitHub Pages → Run workflow**. Stara
    objava traži datoteke u mapi `/pk-normal/`, pa na novoj domeni ne radi dok se ne objavi ponovno.
    Tada stranica dobiva i kanonsku adresu, `sitemap.xml` i sliku za dijeljenje s novom domenom; adresu workflow uzima sam.
-5. Provjeriti `/`, `/#karta`, `/#brojac`, nepostojeću adresu (404) i kako izgleda link poslan u WhatsApp.
+5. Slanje ponuda sponzora prima samo staru adresu dok se ne promijeni: „Nova adresa” u [`sponsors.md`](sponsors.md).
+6. Provjeriti `/`, `/sponzori/`, `/#karta`, `/#brojac`, nepostojeću adresu (404) i kako izgleda link poslan u WhatsApp.
 
 Stara adresa `tingrgic.github.io/pk-normal` nakon toga preusmjerava na domenu.
 
@@ -64,7 +65,8 @@ SHOW_DUELS=1 pnpm build
 Za javnu stranicu varijable treba dodati u korak `pnpm build` u `.github/workflows/pages.yml`.
 Prije toga ih treba dizajnom uskladiti s novom stranicom (zadržale su stari izgled) i učitavati preko `usePart`, kao brojač i kartu.
 
-Konfigurator za sponzore (`SHOW_SPONSORS=1`) treba i server, pa ima svoje upute: [`sponsors.md`](sponsors.md).
+Konfigurator za sponzore je uključen; gasi ga `SHOW_SPONSORS=0`. Ima i svoj server, pa i svoje upute:
+[`sponsors.md`](sponsors.md).
 
 ## 5. Povratak na staru verziju
 

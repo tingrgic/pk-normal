@@ -1,6 +1,6 @@
 /**
  * Where a sponsor can appear. A proposal the club has yet to confirm: change it here and the configurator, the
- * offer and the club's list follow. Names are Croatian; translations are in src/hidden/sponsors/catalog.json.
+ * offer and the club's list follow. Names are Croatian; translations are in src/sponsors/catalog.json.
  */
 export type ShirtSpot = "chest" | "sleeveLeft" | "sleeveRight" | "backTop" | "backMiddle" | "backBottom";
 /** Widest print in centimetres, measured on the model's pattern: approximate. */

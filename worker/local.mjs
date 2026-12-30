@@ -1,13 +1,14 @@
 /**
- * The same Worker on this computer, for work and tests: `node worker/local.mjs dist-sponsors 4175`.
- * SQLite stands in for D1. Nothing is kept unless DB_FILE names a file. ADMIN_PASSWORD comes from the environment.
+ * The same Worker on this computer, for work and tests: `node worker/local.mjs dist-server 4175`.
+ * SQLite stands in for D1, and Cloudflare's check against bots is played by a few lines below. Nothing is kept unless DB_FILE names a file. ADMIN_PASSWORD comes from the environment.
  */
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { siteAddress } from "../src/data/sponsor-server.ts";
 import worker from "./index.ts";
-const [root = "dist-sponsors", port = "4175"] = process.argv.slice(2);
+const [root = "dist-server", port = "4175"] = process.argv.slice(2);
 
 const sqlite = new DatabaseSync(process.env.DB_FILE || ":memory:");
 sqlite.exec("PRAGMA foreign_keys = ON");
@@ -39,7 +40,16 @@ const ASSETS = {
     }
   },
 };
-const env = { DB, ASSETS, ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || undefined };
+const env = { DB, ASSETS, ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || undefined, TURNSTILE_SECRET: "proba" };
+
+// Stands in for Turnstile: "person-…" passes once, as a real token does; "elsewhere-…" was given out on another page.
+const used = new Set(), real = globalThis.fetch;
+globalThis.fetch = async (url, init) => {
+  if (url !== "https://challenges.cloudflare.com/turnstile/v0/siteverify") return real(url, init);
+  const token = init.body.get("response"), success = /^(?:person|elsewhere)-/.test(token) && !used.has(token);
+  used.add(token);
+  return Response.json({ success, action: "offer", hostname: token.startsWith("person-") ? new URL(siteAddress).hostname : "zlo.example", "error-codes": success ? [] : ["invalid-input-response"] });
+};
 
 createServer(async (incoming, outgoing) => {
   const url = `http://${incoming.headers.host}${incoming.url}`;
@@ -47,6 +57,6 @@ createServer(async (incoming, outgoing) => {
   const body = ["GET", "HEAD"].includes(incoming.method) ? undefined : incoming;
   // Tests give each other's limits a wide berth by naming a visitor; Cloudflare sets this header itself.
   const answer = await worker.fetch(new Request(url, { method: incoming.method, headers, body, duplex: "half" }), env).catch((error) => { console.error(error); return new Response("", { status: 500 }); });
-  outgoing.writeHead(answer.status, Object.fromEntries(answer.headers));
+  outgoing.writeHead(answer.status, { ...Object.fromEntries(answer.headers), ...(answer.headers.getSetCookie().length ? { "set-cookie": answer.headers.getSetCookie() } : {}) });
   outgoing.end(Buffer.from(await answer.arrayBuffer()));
 }).listen(Number(port), () => console.log("http://localhost:" + port));

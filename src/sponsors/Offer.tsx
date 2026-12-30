@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import Arrow from "../../components/Arrow";
-import { club } from "../../data/club";
-import type { ShirtSpot, SocialPlace, WebPlace } from "../../data/sponsor-places";
-import { useLanguage } from "../../i18n/Language";
-import { late } from "../../lib/late";
-import { words } from "../../../worker/words";
+import Arrow from "../components/Arrow";
+import { club } from "../data/club";
+import type { ShirtSpot, SocialPlace, WebPlace } from "../data/sponsor-places";
+import { useLanguage } from "../i18n/Language";
+import { late } from "../lib/late";
+import { words } from "../../worker/words";
 import type { Sign } from "./logo";
 import type { Shown } from "./Media";
+import { askPerson } from "./person";
 import { download, fileName } from "./save";
 import { euros, sendOffer, SendProblem } from "./send";
 import type { Camera } from "./Stage";
@@ -33,6 +34,7 @@ const faults: Record<string, string> = {
 const troubles: Record<string, string> = {
   offline: "Ponuda nije poslana jer nema veze s poslužiteljem. Sve je ostalo spremljeno: probaj ponovno ili skini PDF i pošalji ga mailom.",
   slow: "Previše ponuda u kratkom vremenu. Pokušaj kasnije ili skini PDF i pošalji ga mailom.",
+  check: "Provjera protiv botova nije prošla, pa ponuda nije poslana. Probaj ponovno ili skini PDF i pošalji ga mailom.",
   server: "Ponuda nije poslana zbog greške na poslužitelju. Sve je ostalo spremljeno: probaj ponovno ili skini PDF i pošalji ga mailom.",
 };
 
@@ -52,6 +54,7 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
   const trouble = useRef<HTMLParagraphElement>(null);
+  const person = useRef<HTMLDivElement>(null);
   const trap = useRef<HTMLInputElement>(null);
   const empty = !Object.values(draft.shirt).some(({ on }) => on) && !draft.web.length && !draft.social.length;
 
@@ -128,8 +131,13 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
       setProgress(t("Slažem slike…"));
       const logo = await logoFile(sign);
       const pictures = [...(logo ? [logo] : []), ...(await taken.current)];
+      setProgress(t("Provjeravam da nisi robot…"));
+      const proof = await askPerson(person.current!, language, () => {
+        setProgress(t("Označi kvačicu ispod da potvrdiš da nisi robot."));
+        person.current?.scrollIntoView({ block: "center" });
+      });
       setProgress(t("Šaljem…"));
-      const { number, date, missing } = await sendOffer(sendingKey(), draft, choice(), language, pictures, trap.current?.value ?? "", (now, all) => setProgress(t("Šaljem slike, {now} od {all}…", { now, all })));
+      const { number, date, missing } = await sendOffer(sendingKey(), draft, choice(), language, pictures, trap.current?.value ?? "", proof, (now, all) => setProgress(t("Šaljem slike, {now} od {all}…", { now, all })));
       forget();
       setMissing(missing);
       onSent({ number, date });
@@ -137,7 +145,7 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
     } catch (problem) {
       const { code, field } = problem instanceof SendProblem ? problem : new SendProblem("server");
       if (code === "field" && faults[field]) setWrong([field]);
-      setError(t(code === "field" && faults[field] ? faults[field] : troubles[code] ?? troubles.server!));
+      setError(t(code === "field" && faults[field] ? faults[field] : troubles[code === "person" ? "check" : code] ?? troubles.server!));
       setAim({ at: "trouble" });
     } finally { setBusy(null); setProgress(""); }
   };
@@ -235,10 +243,12 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
             </div>
             <div className="sp-trap" aria-hidden="true"><label>Website<input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <p className="sp-terms">{t("Slanje nije ugovor. Klub pogleda ponudu i javi se radi dogovora.")}</p>
-            <p className="sp-hint">{t("Spremamo ono što si upisao, logo i slike prijedloga, samo da ti klub može odgovoriti. Za brisanje piši na {email} i navedi broj ponude.", { email: club.email })}</p>
+            <p className="sp-hint">{t("Spremamo ono što upišeš, logo i slike ponude, samo da ti klub može odgovoriti. Ponuda ostaje dok je klub ne obriše. Za brisanje piši na {email} i navedi broj ponude.", { email: club.email })}</p>
+            <p className="sp-hint">{t("Pri slanju Cloudflare provjerava da nisi robot i pritom vidi tvoju IP adresu i podatke o pregledniku.")}</p>
             {wrong.includes("choice") && <p className="sp-error" role="alert"><a href="#dres">{t(faults.choice!)}</a></p>}
             {error && <p className="sp-error" role="alert" ref={trouble} tabIndex={-1}>{error}</p>}
             {busy === "send" && <p className="sp-terms">{progress || t("Šaljem…")}</p>}
+            <div className="sp-person" ref={person} />
             <div className="sp-send">
               <button type="button" className="button-line" data-feel="press" disabled={!!busy} onClick={() => void pdf()}>{busy === "pdf" ? t("Slažem PDF…") : t("Skini PDF")}</button>
             </div>

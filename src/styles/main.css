@@ -244,6 +244,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .contact li { padding: 28px 0 32px; border-top: 1px solid #12120f99; }
 .contact li:last-child { padding-bottom: 0; }
 .contact li p { margin: 8px 0 20px; font-size: var(--text-l); }
+.contact li p a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact .button + p { margin: 12px 0 -12px; }
 .contact .button { min-height: 56px; padding-inline: 26px; background: var(--color-bg); color: var(--color-text); font-size: var(--text-l); }
 @media (hover: hover) { .contact .button:hover { background: var(--color-text); color: var(--color-ink); } }
 

@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import catalog from "../../src/hidden/sponsors/catalog.json" with { type: "json" };
+import catalog from "../../src/sponsors/catalog.json" with { type: "json" };
 import { shirtPlaces, socialPlaces, webPlaces } from "../../src/data/sponsor-places.ts";
 import { words } from "../../worker/words.ts";
-import { check, magenta, open, PASSWORD, offer } from "./help.ts";
+import { check, magenta, open, PASSWORD, offer, server, site } from "./help.ts";
 
 const viewports = [[390, 844], [430, 932], [844, 390], [932, 430], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080]] as const;
 const steps = ["#dres", "#mediji", "#ponuda"];
@@ -79,8 +79,8 @@ test("no accessibility violations in any step or on the club's list", async ({ p
   await expect(page.locator(".sp-items img")).toHaveCount(2, { timeout: 20_000 });
   await page.getByRole("button", { name: "Pošalji klubu" }).click();
   await scan("offer");
-  await page.request.post("/api/offers", { data: offer(), headers: { origin: "http://localhost:4175" } });
-  await page.goto("/ponude/");
+  await page.request.post(server + "/api/offers", { data: offer(), headers: { origin: site } });
+  await page.goto(server + "/ponude/");
   await expect(page.getByLabel("Lozinka")).toBeVisible();
   await scan("door");
   await page.getByLabel("Lozinka").fill(PASSWORD); await page.keyboard.press("Enter");
@@ -124,7 +124,7 @@ test("the whole way with the keyboard alone", async ({ page }) => {
 
 test("without its own script the page says so instead of staying empty", async ({ page }) => {
   await page.route(/assets\/(sponzori|ponude)-.*\.js/, (route) => route.fulfill({ status: 404 }));
-  for (const path of ["/sponzori/", "/ponude/"]) {
+  for (const path of ["/sponzori/", server + "/ponude/"]) {
     await page.goto(path);
     await expect(page.locator(".sp-late")).toHaveCSS("opacity", "1", { timeout: 8000 });
   }

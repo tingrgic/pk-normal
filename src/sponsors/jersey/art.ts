@@ -1,4 +1,4 @@
-import type { ShirtSpot } from "../../../data/sponsor-places";
+import type { ShirtSpot } from "../../data/sponsor-places";
 import { CREAM, drawSign, type Sign } from "../logo";
 import type { Placed } from "../store";
 import spots from "./spots.json";

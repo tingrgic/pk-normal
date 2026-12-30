@@ -6,6 +6,8 @@ const durations = ["once", "half", "season", "talk"];
 const supports = ["money", "gear", "drinks", "other"];
 export const MAX_IMAGE = 1_450_000; // as base64 this stays under D1's 2 MB for a row
 export const MAX_IMAGES = 16;
+export const MAX_OFFER = 8_000_000; // all pictures of one offer
+export const MAX_STORED = 300_000_000; // all pictures of all offers: base64 of this fits the free 500 MB
 /** The pictures an offer may carry, by name. */
 export const imageKinds = ["logo", "front", "back", "left", "right", ...webPlaces.map(({ id }) => "web-" + id), ...socialPlaces.map(({ id }) => "social-" + id)];
 
@@ -57,6 +59,21 @@ export function checkOffer(raw: unknown): Offer | string {
   const web = list(choice.web, webPlaces.map(({ id }) => id)), social = list(choice.social, socialPlaces.map(({ id }) => id));
   if (!web || !social || !(shirt.length + web.length + social.length)) return "choice";
   return { company, person, email, phone, message, duration: raw.duration, support, amount, language: raw.language, choice: { shirt, web, social } };
+}
+
+/** A password that a list of likely guesses would not hold: long enough even without the words one tries first. */
+export function strong(password: string) {
+  const rest = password.toLowerCase().replace(/pikado|normal|klub|sponzor[ia]?|ponud[ae]|lozinka|[sš]ifra|password|admin|zagreb|darts?|qwertz|qwerty|12345\d*|(?:19|20)\d\d/g, "");
+  return password.length >= 12 && rest.length >= 8 && new Set(rest).size >= 6;
+}
+
+/** Someone with IPv6 has more addresses than there are guesses, so the whole home network counts as one. */
+export function network(ip: string) {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [head = "", tail] = ip.toLowerCase().split("::");
+  const first = head ? head.split(":") : [], last = tail ? tail.split(":") : [];
+  const all = tail === undefined ? first : [...first, ...Array<string>(Math.max(0, 8 - first.length - last.length)).fill("0"), ...last];
+  return all.slice(0, 4).map((part) => part.replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
 
 /** The kind of picture by its first bytes. An SVG is text and never passes. */

@@ -1,4 +1,4 @@
-import type { ShirtSpot } from "../../../data/sponsor-places";
+import type { ShirtSpot } from "../../data/sponsor-places";
 import type { View } from "./scene";
 import views from "./views/views.json";
 import back from "./views/back.webp";
