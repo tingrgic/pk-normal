@@ -19,6 +19,8 @@ type Props = {
 
 export default function Stage({ shirt, sign, chosen, hidden, onPick, onWhole, camera }: Props) {
   const { t } = useLanguage();
+  // Pictures may be asked for before the shirt is here.
+  const [arrival] = useState(() => { let open = () => {}; return { here: new Promise<void>((resolve) => { open = resolve; }), open: () => open() }; });
   const host = useRef<HTMLDivElement>(null);
   const jersey = useRef<Jersey | null>(null);
   const [art] = useState<Art>(createArt);
@@ -78,20 +80,24 @@ export default function Stage({ shirt, sign, chosen, hidden, onPick, onWhole, ca
     jersey.current?.focus(chosen);
   }, [chosen]);
 
+  const mode = useRef(state);
+  mode.current = state;
+  useEffect(() => { if (state !== "loading") arrival.open(); }, [state, arrival]);
   useEffect(() => {
     camera.current = {
       async still(side, width, height) {
+        await arrival.here;
         const { shirt, sign, chosen } = now.current;
         for (const name of spotNames) { paint(art[name], shirt[name], sign, false, true); jersey.current?.refresh(name); }
         try {
-          return state === "ready" && jersey.current ? jersey.current.still(side, width, height) : await flatShirt(side, art, width, height);
+          return mode.current === "ready" && jersey.current ? jersey.current.still(side, width, height) : await flatShirt(side, art, width, height);
         } finally {
           for (const name of spotNames) { paint(art[name], shirt[name], sign, chosen === name, false); jersey.current?.refresh(name); }
         }
       },
     };
     return () => { camera.current = null; };
-  }, [art, state, camera]);
+  }, [art, arrival, camera]);
 
   const look = (side: View) => { setView(side); onWhole(); jersey.current?.view(side); };
   const keys = (event: React.KeyboardEvent) => {

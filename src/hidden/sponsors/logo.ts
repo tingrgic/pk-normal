@@ -13,6 +13,8 @@ export type Logo = {
   cream: HTMLCanvasElement;
   background: "none" | "white" | "plain";
   dark: boolean;
+  /** Mostly light, so it would be lost on a light ground. */
+  pale: boolean;
 };
 export type LogoError = "type" | "size" | "broken" | "empty";
 export class LogoProblem extends Error { constructor(readonly why: LogoError) { super(why); } }
@@ -178,14 +180,15 @@ function inCream(source: HTMLCanvasElement) {
   return out;
 }
 
-/** Whether a good part of it would sink into black cloth. */
-function sinks(source: HTMLCanvasElement) {
+/** Whether a good part of it would be lost: dark on black, or light on a light ground. */
+function lostOn(source: HTMLCanvasElement, ground: "black" | "light") {
   const { data } = pen(source).getImageData(0, 0, source.width, source.height);
   let lost = 0, all = 0;
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3]! < 128) continue;
     all++;
-    if (light(data[i]!, data[i + 1]!, data[i + 2]!) < 0.2) lost++;
+    const value = light(data[i]!, data[i + 1]!, data[i + 2]!);
+    if (ground === "black" ? value < 0.2 : value > 0.72) lost++;
   }
   return all > 0 && lost / all > 0.12;
 }
@@ -198,7 +201,8 @@ function study(source: HTMLCanvasElement, name: string): Logo {
     name, source, cut: cut || null,
     cream: inCream(cut || source),
     background: !cut ? "none" : light(...colour!) > 0.85 ? "white" : "plain",
-    dark: sinks(cut || source),
+    dark: lostOn(cut || source, "black"),
+    pale: lostOn(cut || source, "light"),
   };
 }
 
@@ -254,4 +258,21 @@ export function drawSign(context: CanvasRenderingContext2D, sign: Sign, cream: b
 /** The share of its place a sign really covers, for the size in centimetres. */
 export function signShape(sign: Sign, width: number, height: number) {
   return drawSign(sheet(1, 1).getContext("2d")!, sign, false, 0, 0, width, height);
+}
+
+const INK = "#12120f";
+/** The sign as it reads best on one of the club's fields. */
+export function signOn(ground: "black" | "sisal" | "red", context: CanvasRenderingContext2D, sign: Sign, x: number, y: number, width: number, height: number) {
+  const { logo } = sign;
+  const boxed = !!logo?.cut && !sign.cut;
+  if (!logo) return drawSign(context, sign, false, x, y, width, height, ground === "black" ? CREAM : INK);
+  if (ground === "black") return drawSign(context, sign, logo.dark && !boxed, x, y, width, height);
+  if (ground === "sisal" && (!logo.pale || boxed)) return drawSign(context, sign, false, x, y, width, height);
+  // One dark colour: a red field takes no other.
+  const ink = sheet(logo.cream.width, logo.cream.height), brush = pen(ink);
+  brush.drawImage(logo.cream, 0, 0);
+  brush.globalCompositeOperation = "source-in";
+  brush.fillStyle = INK;
+  brush.fillRect(0, 0, ink.width, ink.height);
+  return drawSign(context, { ...sign, logo: { ...logo, cream: ink } }, true, x, y, width, height);
 }

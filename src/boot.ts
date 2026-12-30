@@ -20,6 +20,7 @@ function start() {
 /** From here on the page answers by itself, first of all to what was pressed while it could not. */
 function release() {
   removeEventListener("click", keep, true);
+  if (__SHOW_SPONSORS__) document.documentElement.dataset.mounted = "";
   pending?.click();
   pending = null;
 }

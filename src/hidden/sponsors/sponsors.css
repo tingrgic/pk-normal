@@ -71,19 +71,112 @@
 
 .sp-bar { position: fixed; inset: auto 0 0; z-index: 7; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--bar); padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); background: var(--color-bg); }
 .sp-bar p { max-width: none; }
+.sp-bar span { display: block; color: var(--color-muted); }
+.sp-bar b { white-space: nowrap; font-weight: 600; }
 .sp-bar .button { min-height: 56px; padding-inline: 28px; font-size: var(--text-l); }
+
+.sp-media { display: grid; place-items: center; overflow: hidden; }
+.sp-page { position: absolute; inset: 24px 24px 64px; display: grid; place-items: center; }
+.sp-page > div { overflow: hidden; border: 1px solid #57554d; box-sizing: content-box; }
+.sp-page iframe { display: block; border: 0; transform-origin: 0 0; background: var(--color-bg); }
+.sp-page iframe:not([data-ready]) { visibility: hidden; }
+.sp-views [aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.sp-phone { position: absolute; inset: 24px 0; display: flex; justify-content: center; }
+.sp-phone-screen { height: 100%; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid #57554d; border-radius: 28px; background: #000; box-shadow: 0 0 0 10px #050505, 0 0 0 11px #57554d; }
+.sp-phone-words { padding: 12px 14px; }
+.sp-under { margin-bottom: 16px; }
+.sp-phone-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; white-space: nowrap; }
+.sp-phone-head .mark { width: 26px; height: 26px; flex: none; }
+.sp-phone canvas { display: block; width: 100%; height: auto; }
+
+/* The last step has no stage: what was chosen on the left, who sends it on the right. */
+[data-step="ponuda"] .sp-main { grid-template-columns: minmax(0, 1fr); }
+[data-step="ponuda"] .sp-panel { padding-inline: var(--gutter); }
+.sp-offer { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 clamp(40px, 7vw, 128px); align-items: start; }
+.sp-items { border-bottom: 1px solid var(--color-border); }
+.sp-items > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; align-items: center; padding: 24px 0; border-top: 1px solid var(--color-border); }
+.sp-items figure { margin: 0; }
+.sp-items img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; object-position: left; }
+.sp-waiting { display: grid; place-items: center; min-height: 200px; background: var(--color-raised); color: var(--color-muted); }
+.sp-item + .sp-item { margin-top: 20px; }
+.sp-item h3 { font-size: var(--text-xl); }
+.sp-item p { color: var(--color-muted); }
+.sp-item-tools { display: flex; gap: 20px; }
+.sp-field > label { display: block; margin-bottom: 8px; font-weight: 600; }
+.sp-choices { margin: 28px 0 0; padding: 0; border: 0; }
+.sp-choices legend { margin-bottom: 4px; padding: 0; font-weight: 600; }
+.sp-choices label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.sp-choices input { width: 22px; height: 22px; margin: 0; accent-color: var(--color-text); }
+.sp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sp-terms { margin-top: 28px; font-size: var(--text-l); font-weight: 600; }
+.sp-send { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.sp-send :is(.button, .button-line), .sp-sent :is(.button, .button-line) { min-height: 56px; padding-inline: 28px; font-size: var(--text-l); }
+.sp [disabled] { cursor: progress; opacity: 0.65; }
+.sp-sent > * + * { margin-top: 16px; }
+.sp-sent .sp-number { margin-top: 0; font: 700 var(--text-name)/1 var(--display); font-variant-numeric: tabular-nums; }
+.sp-sent .button-line { margin-left: 12px; }
+
+/* The club's list of offers. */
+.sp-list { --bar: 0px; }
+.sp-list .sp-header { justify-content: space-between; }
+.sp-list main { padding: clamp(32px, 5vw, 72px) var(--gutter) 96px; }
+.sp-list h1 { margin-bottom: 24px; font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4.25rem); }
+.sp-lead { font-size: var(--text-l); }
+.sp-door { max-width: 400px; }
+.sp-door .button { margin-top: 20px; min-height: 56px; padding-inline: 28px; }
+.sp-offers { margin-top: 32px; border-bottom: 1px solid var(--color-border); }
+.sp-offers > li { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr 1fr; gap: 8px 24px; padding: 20px 0; border-top: 1px solid var(--color-border); overflow-wrap: anywhere; }
+.sp-offers a { display: flex; align-items: center; min-height: 44px; font: 700 var(--text-xl)/1.1 var(--display); align-self: start; }
+.sp-one h2 { margin-top: 16px; font-size: var(--text-name); overflow-wrap: anywhere; }
+.sp-one .sp-send { align-items: center; }
+.sp-states { flex-wrap: wrap; max-width: 640px; margin-top: 32px; }
+.sp-states legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.sp-facts { margin-top: 32px; max-width: 900px; border-bottom: 1px solid var(--color-border); }
+.sp-facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--color-border); }
+.sp-facts dt { color: var(--color-muted); }
+.sp-facts dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 32px 24px; margin-top: 40px; align-items: start; }
+.sp-gallery figure { margin: 0; }
+.sp-gallery img { display: block; width: auto; height: auto; max-width: 100%; max-height: 460px; }
+.sp-gallery [data-kind="logo"] img { background: #8f8d85; }
+.sp-gallery figcaption { margin-top: 8px; font-weight: 600; }
+.sp-dialog { max-width: min(520px, calc(100vw - 32px)); padding: 32px; border: 1px solid #57554d; border-radius: 0; background: var(--color-bg); color: var(--color-text); }
+.sp-dialog::backdrop { background: rgb(0 0 0 / 0.75); }
+.sp-dialog h2 { margin-bottom: 12px; font-size: var(--text-2xl); }
 
 /* Phone upright: the shirt stays on top, the choices pass under it, the bar is under the thumb. */
 @media (max-width: 900px) {
-  :root:has(.sp) { --bar: 76px; --over: calc(var(--header) + 44svh); }
+  :root:has(.sp) { --bar: 76px; --header: 96px; --over: calc(var(--header) + 44svh); }
   .sp-main { grid-template-columns: minmax(0, 1fr); }
   .sp-stage { z-index: 5; height: 44svh; border-bottom: 1px solid var(--color-border); }
   .sp-views { bottom: 0; }
+  .sp-header { flex-wrap: wrap; height: auto; gap: 0 16px; }
+  .sp-header .wordmark { min-height: 52px; }
+  .sp-steps { order: 3; width: 100%; justify-content: space-between; }
+  .sp-page { inset: 12px 12px 46px; }
+  /* The top of the phone is cut off: the post itself is what has to be seen. */
+  .sp-phone { inset: 12px 0; }
+  .sp-phone:not([data-place="story"]) .sp-phone-screen { aspect-ratio: auto; width: max-content; }
+  .sp-phone:not([data-place="story"]) canvas { width: auto; height: calc(44svh - 60px); }
+  .sp-phone[data-place="bio"] canvas { height: calc(44svh - 24px); }
+  .sp-phone-screen { border-radius: 14px; box-shadow: none; }
+  .sp-phone-words { display: none; }
+  .sp-phone-head { gap: 6px; padding: 5px 8px; font-size: var(--text-s); }
+  .sp-phone-head .mark { width: 18px; height: 18px; }
+  .sp-phone-head span { overflow: hidden; text-overflow: ellipsis; }
+  .sp-offer { grid-template-columns: minmax(0, 1fr); }
+  .sp-offers > li { grid-template-columns: minmax(0, 1fr); }
+  .sp-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .sp-list .sp-header { flex-wrap: nowrap; }
+  .sp-sent .button-line { margin-left: 0; }
+  .sp-sent :is(.button, .button-line) { width: 100%; }
   .sp-panel { padding: 24px var(--gutter) calc(var(--bar) + 40px + env(safe-area-inset-bottom)); }
 }
 /* Phone on its side: next to each other again, everything lower. */
 @media (max-height: 500px) and (orientation: landscape) {
   :root:has(.sp) { --bar: 60px; --header: 52px; --over: var(--header); }
+  .sp-header { flex-wrap: nowrap; height: var(--header); }
+  .sp-steps { order: 0; width: auto; }
   .sp-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .sp-stage { height: calc(100svh - var(--header) - var(--bar)); border: 0; }
   .sp-bar { padding-block: 6px max(6px, env(safe-area-inset-bottom)); }

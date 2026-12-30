@@ -1,0 +1,610 @@
+{
+ "Ako nešto promijeniš, slaže se nova ponuda s novim brojem.": {
+  "en": "If you change anything, it becomes a new offer with a new number.",
+  "de": "Wenn du etwas änderst, wird daraus ein neues Angebot mit neuer Nummer."
+ },
+ "Bez imena tvrtke": {
+  "en": "No company name",
+  "de": "Ohne Firmennamen"
+ },
+ "Boja loga": {
+  "en": "Logo colour",
+  "de": "Farbe des Logos"
+ },
+ "Broj ponude": {
+  "en": "Offer number",
+  "de": "Angebotsnummer"
+ },
+ "Cijela sezona": {
+  "en": "Whole season",
+  "de": "Ganze Saison"
+ },
+ "Dalje: {step}": {
+  "en": "Next: {step}",
+  "de": "Weiter: {step}"
+ },
+ "Datoteka je veća od 12 MB. Probaj manju.": {
+  "en": "The file is larger than 12 MB. Try a smaller one.",
+  "de": "Die Datei ist größer als 12 MB. Probier eine kleinere."
+ },
+ "Datoteka s logom": {
+  "en": "Logo file",
+  "de": "Datei mit dem Logo"
+ },
+ "Desna strana prsa, nasuprot vezu kluba": {
+  "en": "Right side of the chest, opposite the club's embroidery",
+  "de": "Rechte Brustseite, gegenüber der Vereinsstickerei"
+ },
+ "Desni rukav": {
+  "en": "Right sleeve",
+  "de": "Rechter Ärmel"
+ },
+ "Desno": {
+  "en": "Right",
+  "de": "Rechts"
+ },
+ "Dres": {
+  "en": "Shirt",
+  "de": "Trikot"
+ },
+ "Dres se učitava…": {
+  "en": "Loading the shirt…",
+  "de": "Das Trikot wird geladen…"
+ },
+ "Dres sprijeda": {
+  "en": "Shirt, front",
+  "de": "Trikot von vorn"
+ },
+ "Dres straga": {
+  "en": "Shirt, back",
+  "de": "Trikot von hinten"
+ },
+ "Dres {shirt}, web {web}, Instagram {social}": {
+  "en": "Shirt {shirt}, web {web}, Instagram {social}",
+  "de": "Trikot {shirt}, Web {web}, Instagram {social}"
+ },
+ "Dres. Strelice ga okreću, a mjesta za logo su i na popisu.": {
+  "en": "The shirt. Arrow keys turn it, and the places for a logo are in the list as well.",
+  "de": "Das Trikot. Die Pfeiltasten drehen es, die Plätze für das Logo stehen auch in der Liste."
+ },
+ "Drugo": {
+  "en": "Something else",
+  "de": "Etwas anderes"
+ },
+ "E-mail": {
+  "en": "E-mail",
+  "de": "E-Mail"
+ },
+ "Ispod adrese kluba": {
+  "en": "Below the club's address",
+  "de": "Unter der Adresse des Vereins"
+ },
+ "Ispod popisa sljedećih utakmica": {
+  "en": "Below the list of upcoming matches",
+  "de": "Unter der Liste der nächsten Spiele"
+ },
+ "Između lopatica": {
+  "en": "Between the shoulder blades",
+  "de": "Zwischen den Schulterblättern"
+ },
+ "Iznad donjeg ruba": {
+  "en": "Above the hem",
+  "de": "Über dem Saum"
+ },
+ "Iznos": {
+  "en": "Amount",
+  "de": "Betrag"
+ },
+ "Iznos u eurima, ako ga znaš": {
+  "en": "Amount in euros, if you know it",
+  "de": "Betrag in Euro, falls du ihn schon weißt"
+ },
+ "Izvorne boje": {
+  "en": "Original colours",
+  "de": "Originalfarben"
+ },
+ "Javi klubu da je stigla": {
+  "en": "Tell the club it is there",
+  "de": "Dem Verein Bescheid geben"
+ },
+ "Jednobojno krem": {
+  "en": "Cream only",
+  "de": "Einfarbig creme"
+ },
+ "Jednokratno": {
+  "en": "One-off",
+  "de": "Einmalig"
+ },
+ "Još nije poslana klubu, zato nema broj.": {
+  "en": "Not sent to the club yet, so it has no number.",
+  "de": "Noch nicht an den Verein gesendet, deshalb ohne Nummer."
+ },
+ "Još ništa nije odabrano. Kreni od dresa ili weba, ponuda se slaže sama.": {
+  "en": "Nothing chosen yet. Start with the shirt or the web, and the offer puts itself together.",
+  "de": "Noch nichts ausgewählt. Fang mit Trikot oder Web an, das Angebot entsteht von selbst."
+ },
+ "Kako bi izgledalo": {
+  "en": "What it would look like",
+  "de": "So würde es aussehen"
+ },
+ "Klub ne dobiva automatsku obavijest. Javi mu mailom da ga ponuda čeka.": {
+  "en": "The club gets no automatic notice. Send it an e-mail to say an offer is waiting.",
+  "de": "Der Verein bekommt keine automatische Nachricht. Sag ihm per E-Mail, dass ein Angebot wartet."
+ },
+ "Klub:": {
+  "en": "Club:",
+  "de": "Verein:"
+ },
+ "Koliko dugo": {
+  "en": "For how long",
+  "de": "Wie lange"
+ },
+ "Koraci": {
+  "en": "Steps",
+  "de": "Schritte"
+ },
+ "Leđa dolje": {
+  "en": "Lower back",
+  "de": "Rücken unten"
+ },
+ "Leđa gore": {
+  "en": "Upper back",
+  "de": "Rücken oben"
+ },
+ "Leđa sredina": {
+  "en": "Middle of the back",
+  "de": "Rücken Mitte"
+ },
+ "Lijevi rukav": {
+  "en": "Left sleeve",
+  "de": "Linker Ärmel"
+ },
+ "Lijevo": {
+  "en": "Left",
+  "de": "Links"
+ },
+ "Link u opisu profila": {
+  "en": "Link in the bio",
+  "de": "Link in der Bio"
+ },
+ "Logo": {
+  "en": "Logo",
+  "de": "Logo"
+ },
+ "Logo ima bijelu pozadinu, pa će na crnom dresu biti bijeli pravokutnik.": {
+  "en": "The logo has a white background, so on a black shirt it will be a white rectangle.",
+  "de": "Das Logo hat einen weißen Hintergrund und wäre auf dem schwarzen Trikot ein weißes Rechteck."
+ },
+ "Logo ima jednobojnu pozadinu, pa će se na dresu vidjeti pravokutnik.": {
+  "en": "The logo has a plain background, so a rectangle will show on the shirt.",
+  "de": "Das Logo hat einen einfarbigen Hintergrund, auf dem Trikot wäre ein Rechteck zu sehen."
+ },
+ "Logo je taman i na crnom dresu će se slabo vidjeti.": {
+  "en": "The logo is dark and will be hard to see on a black shirt.",
+  "de": "Das Logo ist dunkel und auf dem schwarzen Trikot schlecht zu sehen."
+ },
+ "Logo na najavi utakmice": {
+  "en": "Logo on the match announcement",
+  "de": "Logo auf der Spielankündigung"
+ },
+ "Logo na objavi rezultata": {
+  "en": "Logo on the result post",
+  "de": "Logo auf dem Ergebnis-Post"
+ },
+ "Makni": {
+  "en": "Remove",
+  "de": "Entfernen"
+ },
+ "Makni pozadinu": {
+  "en": "Remove the background",
+  "de": "Hintergrund entfernen"
+ },
+ "Makni: {name}": {
+  "en": "Remove: {name}",
+  "de": "Entfernen: {name}"
+ },
+ "Mjere su okvirne. Klupski vez na lijevoj strani prsa uvijek ostaje.": {
+  "en": "Sizes are approximate. The club's embroidery on the left of the chest always stays.",
+  "de": "Die Maße sind ungefähr. Die Vereinsstickerei auf der linken Brust bleibt immer."
+ },
+ "Mjesta na dresu": {
+  "en": "Places on the shirt",
+  "de": "Plätze auf dem Trikot"
+ },
+ "Mjesta za logo su prijedlog, a mjere na dresu okvirne. Slike pokazuju kako bi moglo izgledati.": {
+  "en": "The places for the logo are a proposal and sizes on the shirt are approximate. The pictures show what it could look like.",
+  "de": "Die Plätze für das Logo sind ein Vorschlag, die Maße auf dem Trikot ungefähr. Die Bilder zeigen, wie es aussehen könnte."
+ },
+ "Mobitel": {
+  "en": "Phone",
+  "de": "Handy"
+ },
+ "Na dnu stranice": {
+  "en": "At the bottom of the page",
+  "de": "Ganz unten auf der Seite"
+ },
+ "Na webu i Instagramu.": {
+  "en": "On the web and Instagram.",
+  "de": "Im Web und auf Instagram."
+ },
+ "Nacrt ponude": {
+  "en": "Draft offer",
+  "de": "Angebotsentwurf"
+ },
+ "Najveće mjesto na dresu": {
+  "en": "The largest place on the shirt",
+  "de": "Der größte Platz auf dem Trikot"
+ },
+ "Neke slike nisu stigle. Skini PDF i priloži ga mailu.": {
+  "en": "Some pictures did not arrive. Download the PDF and attach it to the e-mail.",
+  "de": "Einige Bilder sind nicht angekommen. Lade das PDF herunter und häng es an die E-Mail."
+ },
+ "Nemaš logo pri ruci? Upiši ime tvrtke.": {
+  "en": "No logo at hand? Type the company name.",
+  "de": "Kein Logo zur Hand? Schreib den Firmennamen."
+ },
+ "Novac": {
+  "en": "Money",
+  "de": "Geld"
+ },
+ "Objava koja izlazi na oba profila": {
+  "en": "A post that appears on both profiles",
+  "de": "Ein Post, der auf beiden Profilen erscheint"
+ },
+ "Objava nakon utakmice": {
+  "en": "A post after the match",
+  "de": "Ein Post nach dem Spiel"
+ },
+ "Objava prije utakmice": {
+  "en": "A post before the match",
+  "de": "Ein Post vor dem Spiel"
+ },
+ "Odaberi barem jedno mjesto na dresu, webu ili Instagramu.": {
+  "en": "Choose at least one place on the shirt, the web or Instagram.",
+  "de": "Wähl mindestens einen Platz auf Trikot, Web oder Instagram."
+ },
+ "Odabrano": {
+  "en": "Chosen",
+  "de": "Ausgewählt"
+ },
+ "Oprema": {
+  "en": "Equipment",
+  "de": "Ausrüstung"
+ },
+ "Osoba": {
+  "en": "Contact person",
+  "de": "Ansprechperson"
+ },
+ "Ova mjesta su prijedlog. Konačan popis klub potvrđuje u dogovoru.": {
+  "en": "These places are a proposal. The club confirms the final list when you talk.",
+  "de": "Diese Plätze sind ein Vorschlag. Die endgültige Liste bestätigt der Verein im Gespräch."
+ },
+ "Ova ponuda nije ugovor i nikoga ne obvezuje. Klub se javlja radi dogovora.": {
+  "en": "This offer is not a contract and binds nobody. The club gets in touch to talk it over.",
+  "de": "Dieses Angebot ist kein Vertrag und bindet niemanden. Der Verein meldet sich, um alles zu besprechen."
+ },
+ "PDF se nije složio. Provjeri vezu i pokušaj ponovno.": {
+  "en": "The PDF could not be made. Check your connection and try again.",
+  "de": "Das PDF konnte nicht erstellt werden. Prüf die Verbindung und versuch es noch einmal."
+ },
+ "PNG, JPG, WebP ili SVG. Ostaje u tvom pregledniku dok ne pošalješ ponudu.": {
+  "en": "PNG, JPG, WebP or SVG. It stays in your browser until you send the offer.",
+  "de": "PNG, JPG, WebP oder SVG. Es bleibt in deinem Browser, bis du das Angebot sendest."
+ },
+ "Piće": {
+  "en": "Drinks",
+  "de": "Getränke"
+ },
+ "Po dogovoru": {
+  "en": "To be agreed",
+  "de": "Nach Absprache"
+ },
+ "Podrška": {
+  "en": "Support",
+  "de": "Unterstützung"
+ },
+ "Pola sezone": {
+  "en": "Half a season",
+  "de": "Halbe Saison"
+ },
+ "Ponuda je spremljena.": {
+  "en": "The offer is stored.",
+  "de": "Das Angebot ist gespeichert."
+ },
+ "Ponuda nije poslana jer nema veze s poslužiteljem. Sve je ostalo spremljeno: probaj ponovno ili skini PDF i pošalji ga mailom.": {
+  "en": "The offer was not sent because the server cannot be reached. Everything is still here: try again, or download the PDF and e-mail it.",
+  "de": "Das Angebot wurde nicht gesendet, weil der Server nicht erreichbar ist. Alles ist noch da: Versuch es noch einmal oder lade das PDF herunter und schick es per E-Mail."
+ },
+ "Ponuda nije poslana zbog greške na poslužitelju. Sve je ostalo spremljeno: probaj ponovno ili skini PDF i pošalji ga mailom.": {
+  "en": "The offer was not sent because of a server error. Everything is still here: try again, or download the PDF and e-mail it.",
+  "de": "Das Angebot wurde wegen eines Serverfehlers nicht gesendet. Alles ist noch da: Versuch es noch einmal oder lade das PDF herunter und schick es per E-Mail."
+ },
+ "Ponuda {number}": {
+  "en": "Offer {number}",
+  "de": "Angebot {number}"
+ },
+ "Poruka": {
+  "en": "Message",
+  "de": "Nachricht"
+ },
+ "Poruka, ako želiš": {
+  "en": "Message, if you like",
+  "de": "Nachricht, wenn du möchtest"
+ },
+ "Poslano": {
+  "en": "Sent",
+  "de": "Gesendet"
+ },
+ "Pošalji klubu": {
+  "en": "Send to the club",
+  "de": "An den Verein senden"
+ },
+ "Prebaci u krem": {
+  "en": "Switch to cream",
+  "de": "Auf Creme umstellen"
+ },
+ "Previše ponuda u kratkom vremenu. Pokušaj kasnije ili skini PDF i pošalji ga mailom.": {
+  "en": "Too many offers in a short time. Try later, or download the PDF and e-mail it.",
+  "de": "Zu viele Angebote in kurzer Zeit. Versuch es später oder lade das PDF herunter und schick es per E-Mail."
+ },
+ "Prijedlog: {name}": {
+  "en": "Proposal: {name}",
+  "de": "Vorschlag: {name}"
+ },
+ "Priča s logom i oznakom tvrtke": {
+  "en": "A story with the logo and the company tagged",
+  "de": "Eine Story mit Logo und Markierung der Firma"
+ },
+ "Promijeni": {
+  "en": "Change",
+  "de": "Ändern"
+ },
+ "Promijeni: {name}": {
+  "en": "Change: {name}",
+  "de": "Ändern: {name}"
+ },
+ "Prsa": {
+  "en": "Chest",
+  "de": "Brust"
+ },
+ "Radije bez obrasca? Piši nam.": {
+  "en": "Rather no form? Write to us.",
+  "de": "Lieber ohne Formular? Schreib uns."
+ },
+ "Računalo": {
+  "en": "Computer",
+  "de": "Computer"
+ },
+ "Skini PDF": {
+  "en": "Download PDF",
+  "de": "PDF herunterladen"
+ },
+ "Slanje nije ugovor.": {
+  "en": "Sending is not a contract.",
+  "de": "Senden ist kein Vertrag."
+ },
+ "Slanje nije ugovor. Klub pogleda ponudu i javi se radi dogovora.": {
+  "en": "Sending is not a contract. The club looks at the offer and gets in touch to talk it over.",
+  "de": "Senden ist kein Vertrag. Der Verein schaut sich das Angebot an und meldet sich, um alles zu besprechen."
+ },
+ "Slažem PDF…": {
+  "en": "Making the PDF…",
+  "de": "PDF wird erstellt…"
+ },
+ "Slažem slike…": {
+  "en": "Making the pictures…",
+  "de": "Bilder werden erstellt…"
+ },
+ "Slika je potpuno prozirna, nema se što pokazati.": {
+  "en": "The picture is fully transparent, there is nothing to show.",
+  "de": "Das Bild ist völlig durchsichtig, es gibt nichts zu zeigen."
+ },
+ "Slika se ne može otvoriti. Možda je oštećena.": {
+  "en": "The picture cannot be opened. It may be damaged.",
+  "de": "Das Bild lässt sich nicht öffnen. Vielleicht ist es beschädigt."
+ },
+ "Slika se nije učitala. Provjeri vezu i pokušaj ponovno.": {
+  "en": "The picture did not load. Check your connection and try again.",
+  "de": "Das Bild wurde nicht geladen. Prüf die Verbindung und versuch es noch einmal."
+ },
+ "Slika se slaže…": {
+  "en": "Making the picture…",
+  "de": "Bild wird erstellt…"
+ },
+ "Složi svoju ponudu | PK Normal": {
+  "en": "Put your offer together | PK Normal",
+  "de": "Stell dein Angebot zusammen | PK Normal"
+ },
+ "Spominjanje u priči": {
+  "en": "Mention in a story",
+  "de": "Erwähnung in einer Story"
+ },
+ "Sponzorstvo PK Normal": {
+  "en": "PK Normal sponsorship",
+  "de": "Sponsoring PK Normal"
+ },
+ "Spremamo ono što si upisao, logo i slike prijedloga, samo da ti klub može odgovoriti. Za brisanje piši na {email} i navedi broj ponude.": {
+  "en": "We store what you typed, the logo and the pictures of the proposal, only so the club can answer you. To have it deleted, write to {email} and give the offer number.",
+  "de": "Wir speichern deine Angaben, das Logo und die Bilder des Vorschlags, nur damit der Verein dir antworten kann. Zum Löschen schreib an {email} und nenne die Angebotsnummer."
+ },
+ "Sprijeda": {
+  "en": "Front",
+  "de": "Vorn"
+ },
+ "Sredina desnog rukava": {
+  "en": "Middle of the right sleeve",
+  "de": "Mitte des rechten Ärmels"
+ },
+ "Sredina lijevog rukava": {
+  "en": "Middle of the left sleeve",
+  "de": "Mitte des linken Ärmels"
+ },
+ "Straga": {
+  "en": "Back",
+  "de": "Hinten"
+ },
+ "Strana dresa": {
+  "en": "Side of the shirt",
+  "de": "Seite des Trikots"
+ },
+ "Stranica kluba": {
+  "en": "The club's website",
+  "de": "Website des Vereins"
+ },
+ "Stranica kluba s tvojim logom": {
+  "en": "The club's website with your logo",
+  "de": "Website des Vereins mit deinem Logo"
+ },
+ "Stranica se učitava…": {
+  "en": "Loading the page…",
+  "de": "Die Seite wird geladen…"
+ },
+ "Telefon": {
+  "en": "Phone",
+  "de": "Telefon"
+ },
+ "Telefon smije imati samo brojke, razmake i znakove + ( ) / -.": {
+  "en": "A phone number may only have digits, spaces and + ( ) / -.",
+  "de": "Die Telefonnummer darf nur Ziffern, Leerzeichen und + ( ) / - enthalten."
+ },
+ "Telefon, ako želiš": {
+  "en": "Phone, if you like",
+  "de": "Telefon, wenn du möchtest"
+ },
+ "Tko šalje": {
+  "en": "Who is sending",
+  "de": "Wer sendet"
+ },
+ "To nije slika koju mogu otvoriti. Probaj PNG, JPG, WebP ili SVG.": {
+  "en": "That is not a picture that can be opened here. Try PNG, JPG, WebP or SVG.",
+  "de": "Dieses Bild lässt sich hier nicht öffnen. Probier PNG, JPG, WebP oder SVG."
+ },
+ "Trajanje": {
+  "en": "Duration",
+  "de": "Dauer"
+ },
+ "Tvoj logo": {
+  "en": "Your logo",
+  "de": "Dein Logo"
+ },
+ "Tvoj logo na dresu.": {
+  "en": "Your logo on the shirt.",
+  "de": "Dein Logo auf dem Trikot."
+ },
+ "Tvoja adresa uz opis kluba": {
+  "en": "Your address next to the club's description",
+  "de": "Deine Adresse neben der Beschreibung des Vereins"
+ },
+ "Tvoja ponuda": {
+  "en": "Your offer",
+  "de": "Dein Angebot"
+ },
+ "Tvoja ponuda.": {
+  "en": "Your offer.",
+  "de": "Dein Angebot."
+ },
+ "Tvrtka": {
+  "en": "Company",
+  "de": "Firma"
+ },
+ "U dijelu Kontakt": {
+  "en": "In the Contact section",
+  "de": "Im Bereich Kontakt"
+ },
+ "U podnožju": {
+  "en": "In the footer",
+  "de": "In der Fußzeile"
+ },
+ "Uključi mjesto: {name}": {
+  "en": "Use this place: {name}",
+  "de": "Platz nutzen: {name}"
+ },
+ "Upiši cijeli iznos u eurima, na primjer 500.": {
+  "en": "Enter a whole amount in euros, for example 500.",
+  "de": "Gib einen ganzen Betrag in Euro ein, zum Beispiel 500."
+ },
+ "Upiši ime tvrtke.": {
+  "en": "Enter the company name.",
+  "de": "Gib den Firmennamen ein."
+ },
+ "Upiši ispravnu e-mail adresu.": {
+  "en": "Enter a valid e-mail address.",
+  "de": "Gib eine gültige E-Mail-Adresse ein."
+ },
+ "Upiši osobu za kontakt.": {
+  "en": "Enter a contact person.",
+  "de": "Gib eine Ansprechperson ein."
+ },
+ "Uređaj": {
+  "en": "Device",
+  "de": "Gerät"
+ },
+ "Uvjeti": {
+  "en": "Terms",
+  "de": "Bedingungen"
+ },
+ "Uz brojač": {
+  "en": "Next to the scorer",
+  "de": "Beim Zähler"
+ },
+ "Uz brojač koji igrači koriste na ploči": {
+  "en": "Next to the scorer players use at the board",
+  "de": "Beim Zähler, den Spieler am Board benutzen"
+ },
+ "Uz podršku": {
+  "en": "Supported by",
+  "de": "Mit Unterstützung von"
+ },
+ "Uz raspored utakmica": {
+  "en": "Next to the match schedule",
+  "de": "Beim Spielplan"
+ },
+ "Učitaj svoj logo": {
+  "en": "Upload your logo",
+  "de": "Logo hochladen"
+ },
+ "Veličina": {
+  "en": "Size",
+  "de": "Größe"
+ },
+ "Vrati pozadinu": {
+  "en": "Put the background back",
+  "de": "Hintergrund zurückholen"
+ },
+ "Web i Instagram": {
+  "en": "Web and Instagram",
+  "de": "Web und Instagram"
+ },
+ "Zajednička objava": {
+  "en": "Joint post",
+  "de": "Gemeinsamer Post"
+ },
+ "Zamijeni": {
+  "en": "Replace",
+  "de": "Ersetzen"
+ },
+ "i tvoj_profil": {
+  "en": "and your_profile",
+  "de": "und dein_profil"
+ },
+ "oko {width} × {height} cm": {
+  "en": "about {width} × {height} cm",
+  "de": "etwa {width} × {height} cm"
+ },
+ "stranica {page} od {pages}": {
+  "en": "page {page} of {pages}",
+  "de": "Seite {page} von {pages}"
+ },
+ "Čime pomažeš": {
+  "en": "How you help",
+  "de": "Womit du hilfst"
+ },
+ "Šaljem slike, {now} od {all}…": {
+  "en": "Sending pictures, {now} of {all}…",
+  "de": "Bilder werden gesendet, {now} von {all}…"
+ },
+ "Šaljem…": {
+  "en": "Sending…",
+  "de": "Wird gesendet…"
+ }
+}

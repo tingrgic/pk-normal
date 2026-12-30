@@ -2,6 +2,8 @@ import type { Cinema, CinemaPhase } from "../three/scene";
 
 const tools = ["#brojac", "#karta", ...(__SHOW_DUELS__ ? ["#dvoboji"] : []), ...(__SHOW_SHOP__ ? ["#shop"] : [])];
 export function isClubPage() {
+  // Shown inside the sponsors' page the site stands still.
+  if (__SHOW_SPONSORS__ && window.name === "pk-normal-okvir") return false;
   return !tools.includes(location.hash);
 }
 

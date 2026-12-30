@@ -383,7 +383,7 @@ export async function createJersey(
       Object.assign(pose, before);
       aspect = side;
       renderer.setPixelRatio(ratio());
-      renderer.setSize(host.clientWidth, host.clientHeight, false);
+      if (host.clientWidth && host.clientHeight) renderer.setSize(host.clientWidth, host.clientHeight, false);
       camera.aspect = side;
       camera.updateProjectionMatrix();
       draw();

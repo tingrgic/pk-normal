@@ -28,7 +28,7 @@ const asset = (pattern) => {
 };
 const page = html.replace(root, () => `<div id="root" data-built="${built}" data-site="${base}assets/${asset(/^main-.*\.js$/)}">${render(built)}</div>`);
 const early = `<script>
-      if (!/^#(${["brojac", "karta", ...(flags.duels ? ["dvoboji"] : []), ...(flags.shop ? ["shop"] : [])].join("|")})$/.test(location.hash) && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      if (${flags.sponsors ? `name !== "pk-normal-okvir" && ` : ""}!/^#(${["brojac", "karta", ...(flags.duels ? ["dvoboji"] : []), ...(flags.shop ? ["shop"] : [])].join("|")})$/.test(location.hash) && !matchMedia("(prefers-reduced-motion: reduce)").matches)
         for (const link of [{ rel: "modulepreload", href: "${base}assets/${asset(/^scene-.*\.js$/)}" }, { rel: "preload", as: "image", crossOrigin: "anonymous", href: "${base}studio-reflections.webp" }])
           document.head.append(Object.assign(document.createElement("link"), link));
     </script>`;

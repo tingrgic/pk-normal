@@ -34,7 +34,9 @@ export default function App() {
       </main>
       <footer className="footer">
         <a href="#pocetak" className="wordmark" onClick={returnToTop}><Mark />PK Normal</a>
-        <p>{t("Stranica nema kolačiće ni praćenje. Jezik i igre iz brojača spremaju se samo u tvom pregledniku. Interaktivna karta učitava se s OpenFreeMapa tek kad je otvoriš.")}</p>
+        {__SHOW_SPONSORS__
+          ? <p>{t("Stranica nema kolačiće ni praćenje. Jezik i igre iz brojača spremaju se samo u tvom pregledniku. Interaktivna karta učitava se s OpenFreeMapa tek kad je otvoriš.")} {t("Ponuda sponzora sprema se na poslužitelju tek kad je pošalješ.")}</p>
+          : <p>{t("Stranica nema kolačiće ni praćenje. Jezik i igre iz brojača spremaju se samo u tvom pregledniku. Interaktivna karta učitava se s OpenFreeMapa tek kad je otvoriš.")}</p>}
         <ul>
           <li>© {year} PK Normal</li>
           <li><a href={club.sources.club} target="_blank" rel="noreferrer">{t("Klub u HPS-u, reg. br. {number}", { number: club.registration })}<Arrow /></a></li>
