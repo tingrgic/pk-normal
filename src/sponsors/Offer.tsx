@@ -244,7 +244,6 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
             <div className="sp-trap" aria-hidden="true"><label>Website<input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <p className="sp-terms">{t("Slanje nije ugovor. Klub pogleda ponudu i javi se radi dogovora.")}</p>
             <p className="sp-hint">{t("Spremamo ono što upišeš, logo i slike ponude, samo da ti klub može odgovoriti. Ponuda ostaje dok je klub ne obriše. Za brisanje piši na {email} i navedi broj ponude.", { email: club.email })}</p>
-            <p className="sp-hint">{t("Pri slanju Cloudflare provjerava da nisi robot i pritom vidi tvoju IP adresu i podatke o pregledniku.")}</p>
             {wrong.includes("choice") && <p className="sp-error" role="alert"><a href="#dres">{t(faults.choice!)}</a></p>}
             {error && <p className="sp-error" role="alert" ref={trouble} tabIndex={-1}>{error}</p>}
             {busy === "send" && <p className="sp-terms">{progress || t("Šaljem…")}</p>}

@@ -607,10 +607,6 @@
   "en": "Sending…",
   "de": "Wird gesendet…"
  },
- "Pri slanju Cloudflare provjerava da nisi robot i pritom vidi tvoju IP adresu i podatke o pregledniku.": {
-  "en": "When you send, Cloudflare checks that you are not a robot and sees your IP address and details of your browser.",
-  "de": "Beim Senden prüft Cloudflare, dass du kein Roboter bist, und sieht dabei deine IP-Adresse und Angaben zu deinem Browser."
- },
  "Provjeravam da nisi robot…": {
   "en": "Checking that you are not a robot…",
   "de": "Ich prüfe, dass du kein Roboter bist…"
