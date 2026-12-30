@@ -7,7 +7,7 @@ const keepHidden = {
   name: "keep-hidden",
   moduleParsed({ id }: { id: string }) {
     const part = id.replaceAll("\\", "/").split("/src/hidden/")[1];
-    const off = part && (part.startsWith("shop/") ? !flags.shop : part.startsWith("odds/") ? !flags.duels : !flags.shop && !flags.duels);
+    const off = part && (part.startsWith("shop/") ? !flags.shop : part.startsWith("odds/") ? !flags.duels : part.startsWith("sponsors/") ? !flags.sponsors : !flags.shop && !flags.duels);
     if (off) throw new Error(`src/hidden/${part} is switched off but something public imports it`);
   },
 };

@@ -10,3 +10,7 @@ playwright-report/
 .prerender/
 .feel/
 .done/
+dist-sponsors/
+.cloudflare/
+.dev.vars*
+__pycache__/

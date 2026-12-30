@@ -1,6 +1,12 @@
 import Arrow from "../components/Arrow";
 import { club } from "../data/club";
 import { useLanguage } from "../i18n/Language";
+import { registerTranslations } from "../i18n/translate";
+
+// The sponsor configurator is off for visitors; see docs/sponsors.md.
+if (__SHOW_SPONSORS__) registerTranslations({
+  "Složi svoju ponudu": { en: "Put your offer together", de: "Angebot zusammenstellen" },
+});
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -17,7 +23,14 @@ export default function Contact() {
           <li id="sponzori">
             <h3>{t("Sponzori")}</h3>
             <p>{t("Klub traži sponzora. Javi se i dogovorit ćemo detalje.")}</p>
-            <a className="button" data-feel="press" href={mail("Sponzorstvo PK Normal")}>{t("Piši nam za sponzorstvo")}</a>
+            {__SHOW_SPONSORS__ ? (
+              <>
+                <a className="button" data-feel="press" href={import.meta.env.BASE_URL + "sponzori/"}>{t("Složi svoju ponudu")}</a>
+                <p><a href={mail("Sponzorstvo PK Normal")}>{t("Piši nam za sponzorstvo")}</a></p>
+              </>
+            ) : (
+              <a className="button" data-feel="press" href={mail("Sponzorstvo PK Normal")}>{t("Piši nam za sponzorstvo")}</a>
+            )}
           </li>
           <li>
             <h3>Instagram</h3>

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/metadata.mjs && node scripts/check-budgets.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/metadata.mjs && node scripts/sponsors.mjs && node scripts/check-budgets.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "build:hidden": "SHOW_SHOP=1 SHOW_DUELS=1 OUT_DIR=dist-hidden pnpm build",
+    "build:sponsors": "SHOW_SPONSORS=1 OUT_DIR=dist-sponsors pnpm build",
     "test": "pnpm build && pnpm build:hidden && playwright test"
   },
   "dependencies": {

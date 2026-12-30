@@ -1,0 +1,91 @@
+/* The sponsor's page. Everything is prefixed sp-; tokens, buttons and type come from the site. */
+:root:has(.sp) { --bar: 80px; --over: var(--header); scroll-padding: calc(var(--over) + 12px) 0 calc(var(--bar) + 12px); }
+.sp { min-height: 100svh; }
+.sp [hidden] { display: none !important; }
+.sp-header { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); height: calc(var(--header) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--gutter) 0; background: var(--color-bg); }
+.sp-steps { display: flex; gap: clamp(16px, 2.2vw, 36px); }
+.sp-steps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--color-muted); white-space: nowrap; }
+.sp-steps a[aria-current] { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+@media (hover: hover) { .sp-steps a:hover { color: var(--color-text); } }
+
+/* Wide: the shirt stands still on the left, the choices scroll on the right. */
+.sp-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 33vw); }
+.sp-stage { position: sticky; top: var(--header); height: calc(100svh - var(--header) - var(--bar)); background: radial-gradient(70% 62% at 46% 44%, #3a3833, #1b1b19 70%); }
+.sp-jersey, .sp-jersey canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-jersey canvas { display: block; touch-action: pan-y; cursor: grab; }
+.sp-jersey canvas:active { cursor: grabbing; }
+.sp-jersey { user-select: none; -webkit-user-select: none; }
+.sp-jersey:focus-visible { outline-offset: -6px; }
+.sp-loading { position: absolute; inset: 0; display: grid; place-items: center; max-width: none; color: var(--color-muted); pointer-events: none; }
+.sp-views { position: absolute; inset-inline: 0; bottom: 12px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+.sp-views button { min-height: 44px; padding: 0 14px; font-weight: 600; pointer-events: auto; }
+@media (hover: hover) { .sp-views button:hover { background: var(--color-text); color: var(--color-ink); } }
+
+.sp-panel { padding: clamp(24px, 3vw, 48px) var(--gutter) calc(var(--bar) + 48px) clamp(24px, 3vw, 48px); }
+.sp-panel h1 { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4.25rem); }
+.sp-panel h2 { margin: 40px 0 12px; font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.01em; }
+.sp-hint { margin-top: 12px; color: var(--color-muted); }
+.sp-error { margin-top: 12px; font-weight: 600; color: #ff8a7f; }
+
+.sp-logo { margin-top: 24px; }
+.sp-logo[data-over] { outline: 2px dashed var(--color-text); outline-offset: 12px; }
+.sp-logo > .button { min-height: 56px; padding-inline: 28px; font-size: var(--text-l); }
+.sp-logo-have { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.sp-logo-have canvas { display: block; width: 100%; height: auto; background: #050505; }
+.sp-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-muted); }
+.sp-logo-have .text-link { margin-right: 20px; }
+.sp-advice { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+.sp-advice .button-line { margin-top: 12px; }
+.sp-field { display: block; margin-top: 24px; }
+.sp-field > span { display: block; margin-bottom: 8px; font-weight: 600; }
+.sp-field :is(input, textarea, select) { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #8b897f; border-radius: var(--corner); background: var(--color-bg); color: var(--color-text); font: inherit; }
+.sp-field textarea { min-height: 120px; resize: vertical; }
+.sp-field [aria-invalid="true"] { border-color: #ff8a7f; }
+
+.sp-places { border-bottom: 1px solid var(--color-border); }
+.sp-places > li { border-top: 1px solid var(--color-border); }
+.sp-place { display: flex; align-items: center; gap: 12px; }
+.sp-place-name { flex: 1; min-height: 72px; padding: 10px 0; text-align: left; border-radius: 0; }
+.sp-place-name b { display: block; font: 700 var(--text-xl)/1.15 var(--display); }
+.sp-place-name span { display: block; margin-top: 2px; color: var(--color-muted); }
+[data-chosen] > .sp-place b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+@media (hover: hover) { .sp-place-name:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+/* The box is the switch: 28px to see, 44px to hit. */
+.sp-check { appearance: none; flex: none; position: relative; width: 44px; height: 44px; margin: 0 -8px 0 0; cursor: pointer; border-radius: var(--corner); }
+.sp-check::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid #8b897f; border-radius: 7px; }
+.sp-check:checked::before { border-color: var(--color-text); background: var(--color-text); }
+.sp-check:checked::after { content: ""; position: absolute; left: 18px; top: 13px; width: 7px; height: 13px; border: solid var(--color-ink); border-width: 0 2.5px 2.5px 0; rotate: 42deg; }
+.sp-options { padding: 4px 0 20px; }
+.sp-range { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 16px; }
+.sp-range input { width: 100%; height: 44px; margin: 0; accent-color: var(--color-text); cursor: pointer; }
+.sp-range output { grid-column: 2; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.sp-switch { display: flex; margin: 14px 0 0; padding: 0; border: 0; }
+.sp-switch label { position: relative; flex: 1; }
+.sp-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sp-switch span { display: grid; place-items: center; min-height: 48px; padding: 4px 10px; border: 1.5px solid #8b897f; font-weight: 600; text-align: center; }
+.sp-switch label:first-of-type span { border-radius: var(--corner) 0 0 var(--corner); }
+.sp-switch label:last-of-type span { border-radius: 0 var(--corner) var(--corner) 0; }
+.sp-switch label + label span { margin-left: -1.5px; }
+.sp-switch input:checked + span { border-color: var(--color-text); background: var(--color-text); color: var(--color-ink); }
+.sp-switch input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.sp-bar { position: fixed; inset: auto 0 0; z-index: 7; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--bar); padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); background: var(--color-bg); }
+.sp-bar p { max-width: none; }
+.sp-bar .button { min-height: 56px; padding-inline: 28px; font-size: var(--text-l); }
+
+/* Phone upright: the shirt stays on top, the choices pass under it, the bar is under the thumb. */
+@media (max-width: 900px) {
+  :root:has(.sp) { --bar: 76px; --over: calc(var(--header) + 44svh); }
+  .sp-main { grid-template-columns: minmax(0, 1fr); }
+  .sp-stage { z-index: 5; height: 44svh; border-bottom: 1px solid var(--color-border); }
+  .sp-views { bottom: 0; }
+  .sp-panel { padding: 24px var(--gutter) calc(var(--bar) + 40px + env(safe-area-inset-bottom)); }
+}
+/* Phone on its side: next to each other again, everything lower. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root:has(.sp) { --bar: 60px; --header: 52px; --over: var(--header); }
+  .sp-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sp-stage { height: calc(100svh - var(--header) - var(--bar)); border: 0; }
+  .sp-bar { padding-block: 6px max(6px, env(safe-area-inset-bottom)); }
+  .sp-bar .button { min-height: 46px; }
+}
