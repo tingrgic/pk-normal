@@ -121,3 +121,11 @@ test("the whole way with the keyboard alone", async ({ page }) => {
   await reach("Tvrtka", "textbox"); await inView();
   await reach("Pošalji klubu", "button");
 });
+
+test("without its own script the page says so instead of staying empty", async ({ page }) => {
+  await page.route(/assets\/(sponzori|ponude)-.*\.js/, (route) => route.fulfill({ status: 404 }));
+  for (const path of ["/sponzori/", "/ponude/"]) {
+    await page.goto(path);
+    await expect(page.locator(".sp-late")).toHaveCSS("opacity", "1", { timeout: 8000 });
+  }
+});

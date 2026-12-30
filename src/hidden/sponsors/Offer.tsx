@@ -56,6 +56,11 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
   const empty = !Object.values(draft.shirt).some(({ on }) => on) && !draft.web.length && !draft.social.length;
 
   useEffect(() => onBusy(busy !== null), [busy, onBusy]);
+  // Focus moves once what it moves to is on the page.
+  const [aim, setAim] = useState<{ at: "fault" | "done" | "trouble" } | null>(null);
+  useEffect(() => {
+    if (aim) (aim.at === "done" ? done.current : aim.at === "trouble" ? trouble.current : form.current?.querySelector<HTMLElement>('[aria-invalid="true"], .sp-error a'))?.focus();
+  }, [aim]);
 
   // ---- the pictures follow the choice
   const { shirt, web, social } = draft;
@@ -95,7 +100,7 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
       ...(euros(amount) === undefined ? ["amount"] : []),
     ];
     setWrong(bad);
-    if (bad.length) requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"], .sp-error a')?.focus());
+    if (bad.length) setAim({ at: "fault" });
     return !bad.length;
   };
   const choice = () => ({ shirt: placedShirt(draft, sign), web: draft.web, social: draft.social });
@@ -128,12 +133,12 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
       forget();
       setMissing(missing);
       onSent({ number, date });
-      requestAnimationFrame(() => done.current?.focus());
+      setAim({ at: "done" });
     } catch (problem) {
       const { code, field } = problem instanceof SendProblem ? problem : new SendProblem("server");
       if (code === "field" && faults[field]) setWrong([field]);
       setError(t(code === "field" && faults[field] ? faults[field] : troubles[code] ?? troubles.server!));
-      requestAnimationFrame(() => trouble.current?.focus());
+      setAim({ at: "trouble" });
     } finally { setBusy(null); setProgress(""); }
   };
 

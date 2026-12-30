@@ -69,10 +69,11 @@ function One({ id, onChanged, onGone, onRefused }: { id: string; onChanged: (off
       if (left) return;
       loaded.images.sort((a, b) => order(a.kind) - order(b.kind));
       setData(loaded);
-      requestAnimationFrame(() => heading.current?.focus());
     }, (problem: unknown) => { if (!left) { setError(why(problem)); onRefused(problem); } });
     return () => { left = true; };
   }, [id, onRefused]);
+  const here = data !== null;
+  useEffect(() => { if (here) heading.current?.focus(); }, [here]);
   if (!data) return <p className="sp-lead" role={error ? "alert" : "status"}>{error || "Učitavanje…"} {error && <a href="#">Natrag na popis</a>}</p>;
   const { offer, images } = data;
   const attempt = async (work: () => Promise<void>) => { setBusy(true); setError(""); try { await work(); } catch (problem) { setError(why(problem)); onRefused(problem); } finally { setBusy(false); } };
