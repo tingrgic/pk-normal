@@ -74,6 +74,7 @@
 .sp-bar span { display: block; color: var(--color-muted); }
 .sp-bar b { white-space: nowrap; font-weight: 600; }
 .sp-bar .button { min-height: 56px; padding-inline: 28px; font-size: var(--text-l); }
+@media (max-width: 479px) { .sp-bar .button { padding-inline: 16px; font-size: var(--text-m); } }
 
 .sp-media { display: grid; place-items: center; overflow: hidden; }
 .sp-page { position: absolute; inset: 24px 24px 64px; display: grid; place-items: center; }

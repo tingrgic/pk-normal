@@ -11,6 +11,7 @@ playwright-report/
 .feel/
 .done/
 dist-sponsors/
+dist-worker/
 .cloudflare/
 .dev.vars*
 __pycache__/

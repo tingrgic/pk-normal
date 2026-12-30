@@ -316,18 +316,27 @@ SPOTS = {  # piece, middle, size, in metres on the pattern
     "backBottom": (BACK, (0.0, 0.120), (0.280, 0.080)),
 }
 info = {}
+FLATTER = 0.75   # how much of what the folds do to a print on the back is evened out, so that a circle stays a circle
 for name, (q, mid, size_) in SPOTS.items():
     mid, size_ = np.array(mid), np.array(size_)
-    local = (uv[tri] - mid) / size_ + 0.5
     allowed = (part == q) | ((part <= 1) & (q <= 1))
+    place = uv.copy()
+    if q == BACK:
+        ids = np.unique(tri[allowed]); weld = np.zeros(len(uv), int); weld[tri[allowed].ravel()] = face[allowed].ravel()
+        ids = ids[(np.abs(uv[ids] - mid) < size_ * 0.8).all(1)]
+        seen = np.c_[-x[weld[ids]][:, 0], x[weld[ids]][:, 2]]; seen -= seen.mean(0)      # from straight behind
+        flat = uv[ids] - uv[ids].mean(0); straight = seen * (seen[:, 1] @ flat[:, 1]) / (seen[:, 1] @ seen[:, 1]) + uv[ids].mean(0)
+        away = np.clip(np.abs(uv[ids] - mid) / size_ - 0.5, 0, 0.3).max(1) / 0.3
+        place[ids] += (straight - uv[ids]) * FLATTER * (1 - away)[:, None]
+    local = (place[tri] - mid) / size_ + 0.5
     hit = allowed & (local[:, :, 0].max(1) > 0) & (local[:, :, 0].min(1) < 1) & (local[:, :, 1].max(1) > 0) & (local[:, :, 1].min(1) < 1)
     t = np.where(hit)[0]
     ids, back_ = np.unique(tri[t], return_inverse=True)
     weld = np.zeros(len(uv), int); weld[tri[t].ravel()] = face[t].ravel()
     pos, nor = x[weld[ids]], normal[weld[ids]]
-    mesh("spot_" + name, pos + nor * 0.0004, back_.reshape(-1, 3), nor, [(uv[ids] - mid) / size_ + 0.5, atlas(uv[ids], q)])
+    mesh("spot_" + name, pos + nor * 0.0004, back_.reshape(-1, 3), nor, [(place[ids] - mid) / size_ + 0.5, atlas(uv[ids], q)])
     centre = np.argmin(np.linalg.norm(uv[ids] - mid, axis=1))
-    corners = [np.argmin(np.linalg.norm((uv[ids] - mid) / size_ + 0.5 - c, axis=1)) for c in ((0, 1), (1, 1), (1, 0), (0, 0))]
+    corners = [np.argmin(np.linalg.norm((place[ids] - mid) / size_ + 0.5 - c, axis=1)) for c in ((0, 1), (1, 1), (1, 0), (0, 0))]
     to_y_up = lambda p: [round(float(v), 4) for v in (p[0], p[2], -p[1])]
     info[name] = {"at": to_y_up(pos[centre]), "normal": to_y_up(nor[np.linalg.norm(uv[ids] - mid, axis=1) < 0.03].mean(0)), "size": size_.round(4).tolist(), "corners": [to_y_up(pos[c]) for c in corners]}
 

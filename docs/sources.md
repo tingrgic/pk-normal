@@ -301,3 +301,12 @@ and the `id` of the match in `src/data/fixtures-2026.json`: again identical for 
 `scripts/update-order.mjs` reads the table every week and stores the day in `src/data/legs.json`.
 The schedule on both sites was compared the same day: 20 league and 2 cup matches, no differences.
 `scripts/update-fixtures.mjs` reads it every week and stores the day with each match.
+
+## Sponsor configurator — 2026-12-30
+
+The shirt: two photographs of the club's shirt supplied by the owner on 30 December 2026; owner-provided, high
+confidence for the front, the colour, the collar, the buttons and the embroidery. The photographs are not in this
+repository. The back was not photographed and is shown empty at the owner's request. Measures in centimetres come from
+the model's own pattern, not from the shirt, and are shown as approximate. The places for a sponsor on the site and on
+Instagram are the owner's proposal, not agreed by the club. No price, reach, follower count or existing sponsor is
+stated anywhere. The match on the Instagram previews comes from `src/data/fixtures-2026.json`.
