@@ -23,13 +23,15 @@ Domena i stranica su na istom Cloudflare računu kao i server za ponude. Ove pos
 | isto, varijable | `SITE_URL=https://pikadonormal.com/`, `NODE_VERSION=24` |
 | isto, Custom domains | `pikadonormal.com` |
 | domena, DNS | `CNAME` na `pk-normal.pages.dev`; `www` ima `AAAA` `100::`, jer samo preusmjerava |
-| domena, Rules | `www` vodi na `pikadonormal.com` |
+| domena, Rules | `www` vodi na `pikadonormal.com`; iz odgovora se miču zaglavlja `NEL` i `Report-To`, koja dodaje Pages |
 | domena, uključeno | Always Use HTTPS |
-| domena, isključeno | Email Address Obfuscation, Network Error Logging, Web Analytics |
+| domena, isključeno | Email Address Obfuscation, Network Error Logging |
+| Web Analytics → `pikadonormal.com` → Manage site | Disable |
 | domena, Browser Cache TTL | Respect Existing Headers, jer o spremanju odlučuje `public/_headers` |
 
 Isključeno mora takvo i ostati: te bi usluge u stranicu ubacile tuđu skriptu ili slale podatke o posjetima, a na
-`/privatnost/` piše da praćenja nema.
+`/privatnost/` piše da praćenja nema. Web Analytics je na novoj domeni bio uključen od početka. Vidi se samo u pravom
+pregledniku: u izvornom kodu stranice ne smije pisati `cloudflareinsights`.
 
 Stara adresa `tingrgic.github.io/pk-normal` vodi na novu. Tamo je samo putokaz, koji objavljuje
 `.github/workflows/old-address.yml`.
