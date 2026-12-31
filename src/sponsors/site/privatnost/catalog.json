@@ -1,0 +1,86 @@
+{
+ "Privatnost | PK Normal": {
+  "en": "Privacy | PK Normal",
+  "de": "Datenschutz | PK Normal"
+ },
+ "Privatnost.": {
+  "en": "Privacy.",
+  "de": "Datenschutz."
+ },
+ "Stranica nema kolačiće ni praćenje. Spremamo samo ono što nam pošalješ.": {
+  "en": "This site has no cookies and no tracking. We store only what you send us.",
+  "de": "Diese Seite hat keine Cookies und kein Tracking. Wir speichern nur, was du uns schickst."
+ },
+ "Tko vodi stranicu": {
+  "en": "Who runs this site",
+  "de": "Wer diese Seite betreibt"
+ },
+ "Pikado klub Normal iz Zagreba. Za sve o podacima piši na mail kluba.": {
+  "en": "Normal Darts Club from Zagreb. For anything about your data, write to the club's email.",
+  "de": "Der Dartclub Normal aus Zagreb. Bei allen Fragen zu deinen Daten schreib an die E-Mail-Adresse des Clubs."
+ },
+ "Kad otvoriš stranicu": {
+  "en": "When you open the site",
+  "de": "Wenn du die Seite öffnest"
+ },
+ "Stranica je na GitHubu. GitHub radi sigurnosti bilježi IP adresu svakog posjetitelja, a klub te zapise ne vidi.": {
+  "en": "The site is hosted on GitHub. For security, GitHub logs the IP address of every visitor, and the club does not see those logs.",
+  "de": "Die Seite liegt bei GitHub. GitHub speichert aus Sicherheitsgründen die IP-Adresse jedes Besuchers. Der Club sieht diese Aufzeichnungen nicht."
+ },
+ "Pravila privatnosti GitHuba": {
+  "en": "GitHub's privacy statement",
+  "de": "Datenschutzerklärung von GitHub"
+ },
+ "Što ostaje kod tebe": {
+  "en": "What stays with you",
+  "de": "Was bei dir bleibt"
+ },
+ "Jezik, igre iz brojača i ponuda koju slažeš, zajedno s logom, spremaju se samo u tvom pregledniku. Nestanu kad u njemu obrišeš podatke ove stranice.": {
+  "en": "The language, the games from the scorer and the offer you are putting together, logo included, are stored only in your browser. They are gone once you clear this site's data there.",
+  "de": "Die Sprache, die Spiele aus dem Zähler und das Angebot, das du zusammenstellst, samt Logo, werden nur in deinem Browser gespeichert. Sie sind weg, sobald du dort die Daten dieser Seite löschst."
+ },
+ "Kad pošalješ ponudu": {
+  "en": "When you send an offer",
+  "de": "Wenn du ein Angebot sendest"
+ },
+ "Spremamo ono što upišeš, logo i slike ponude, samo da ti klub može odgovoriti. Podaci su na serveru kod Cloudflarea, a popis ponuda otvara samo klub, lozinkom. Ponuda ostaje dok je klub ne obriše.": {
+  "en": "We store what you type in, the logo and the pictures of the offer, only so the club can answer you. The data is on a server at Cloudflare, and only the club can open the list of offers, with a password. The offer stays until the club deletes it.",
+  "de": "Wir speichern, was du eingibst, das Logo und die Bilder des Angebots, nur damit der Club dir antworten kann. Die Daten liegen auf einem Server bei Cloudflare, und nur der Club kann die Liste der Angebote öffnen, mit einem Passwort. Das Angebot bleibt, bis der Club es löscht."
+ },
+ "Pri slanju Cloudflare provjerava da nisi robot i pritom vidi tvoju IP adresu i podatke o pregledniku.": {
+  "en": "When you send, Cloudflare checks that you are not a robot and sees your IP address and details of your browser.",
+  "de": "Beim Senden prüft Cloudflare, dass du kein Roboter bist, und sieht dabei deine IP-Adresse und Angaben zu deinem Browser."
+ },
+ "Server broji pokušaje slanja da nas nitko ne zatrpa. IP adresu ne sprema, nego samo njezin otisak. On vrijedi jedan dan, a briše se kad nakon toga stigne sljedeći pokušaj.": {
+  "en": "The server counts attempts to send, so nobody can flood us. It does not store the IP address, only a fingerprint of it. That counts for one day and is deleted when the next attempt after that arrives.",
+  "de": "Der Server zählt die Sendeversuche, damit uns niemand überhäuft. Er speichert nicht die IP-Adresse, sondern nur einen Fingerabdruck davon. Der gilt einen Tag und wird gelöscht, sobald danach der nächste Versuch eintrifft."
+ },
+ "Cloudflareova pravila za tu provjeru": {
+  "en": "Cloudflare's policy for that check",
+  "de": "Cloudflares Richtlinie zu dieser Prüfung"
+ },
+ "Karta i linkovi": {
+  "en": "The map and links",
+  "de": "Karte und Links"
+ },
+ "Interaktivna karta učitava se s OpenFreeMapa tek kad je otvoriš. Tada se tvoj preglednik javlja njihovom serveru. Na stranicama na koje vode naši linkovi vrijede njihova pravila.": {
+  "en": "The interactive map loads from OpenFreeMap only when you open it. Your browser then contacts their server. Sites we link to have their own rules.",
+  "de": "Die interaktive Karte wird erst von OpenFreeMap geladen, wenn du sie öffnest. Dein Browser meldet sich dann bei deren Server. Auf Seiten, zu denen unsere Links führen, gelten deren Regeln."
+ },
+ "Pravila privatnosti OpenFreeMapa": {
+  "en": "OpenFreeMap's privacy policy",
+  "de": "Datenschutzerklärung von OpenFreeMap"
+ },
+ "Tvoja prava": {
+  "en": "Your rights",
+  "de": "Deine Rechte"
+ },
+ "Možeš tražiti da vidiš, ispraviš ili obrišeš svoje podatke. Piši na mail kluba i navedi broj ponude. Ako misliš da s podacima ne postupamo kako treba, možeš se obratiti Agenciji za zaštitu osobnih podataka.": {
+  "en": "You can ask to see, correct or delete your data. Write to the club's email and give the number of the offer. If you think we are not handling the data properly, you can turn to the Croatian data protection authority, AZOP.",
+  "de": "Du kannst verlangen, deine Daten zu sehen, zu berichtigen oder zu löschen. Schreib an die E-Mail-Adresse des Clubs und nenne die Nummer des Angebots. Wenn du meinst, dass wir mit den Daten nicht richtig umgehen, kannst du dich an die kroatische Datenschutzbehörde AZOP wenden."
+ },
+ "Agencija za zaštitu osobnih podataka": {
+  "en": "The data protection authority, AZOP",
+  "de": "Die Datenschutzbehörde AZOP"
+ }
+}

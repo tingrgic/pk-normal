@@ -40,6 +40,7 @@ export default function App() {
         <ul>
           <li>© {year} PK Normal</li>
           <li><a href={club.sources.club} target="_blank" rel="noreferrer">{t("Klub u HPS-u, reg. br. {number}", { number: club.registration })}<Arrow /></a></li>
+          {__SHOW_SPONSORS__ && <li><a href={`${import.meta.env.BASE_URL}privatnost/`}>{t("Privatnost")}</a></li>}
           <li><a href="#pocetak" onClick={returnToTop}>{t("Na vrh")}<Arrow direction="up" /></a></li>
         </ul>
       </footer>

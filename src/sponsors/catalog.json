@@ -607,6 +607,10 @@
   "en": "Sending…",
   "de": "Wird gesendet…"
  },
+ "Privatnost": {
+  "en": "Privacy",
+  "de": "Datenschutz"
+ },
  "Provjeravam da nisi robot…": {
   "en": "Checking that you are not a robot…",
   "de": "Ich prüfe, dass du kein Roboter bist…"

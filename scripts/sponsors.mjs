@@ -1,9 +1,10 @@
-/** Adds /sponzori/ to a finished build. Does nothing with SHOW_SPONSORS=0. */
+/** Adds /sponzori/ and /privatnost/ to a finished build. Does nothing with SHOW_SPONSORS=0. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { build } from "vite";
 import { flags } from "./flags.mjs";
 if (flags.sponsors) {
   await build({ configFile: "src/sponsors/vite.config.ts", mode: "site" });
+  await build({ configFile: "src/sponsors/vite.config.ts", mode: "privacy" });
   const out = process.env.OUT_DIR || "dist";
   // The address is known only at build time; scripts/metadata.mjs has already cleaned it for the sitemap.
   if (process.env.SITE_URL) {

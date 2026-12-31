@@ -19,7 +19,7 @@ pnpm build:server
 ADMIN_PASSWORD='neka duga probna rečenica' node worker/local.mjs dist-server 4175
 ```
 
-`/sponzori/` i `/ponude/` gradi zaseban Vite (`src/sponsors/vite.config.ts`), pa se paketi početne ne mijenjaju.
+`/sponzori/`, `/privatnost/` i `/ponude/` gradi zaseban Vite (`src/sponsors/vite.config.ts`), pa se paketi početne ne mijenjaju.
 Testovi šalju ponude lokalnom serveru, nikad pravom.
 
 ## Gdje se što mijenja
@@ -87,6 +87,11 @@ Sprema se ono što sponzor upiše, njegov logo i slike odabira. IP adresa se ne 
 ograničenja, koji se briše sa sljedećim upisom nakon 24 sata. Turnstile pri slanju vidi IP adresu i podatke o
 pregledniku. Ponuda ostaje dok je klub ne obriše na popisu; brisanje odmah miče i slike. Tko traži brisanje, javi se na
 mail kluba.
+
+To posjetitelju piše na `/privatnost/` (`src/sponsors/site/privatnost/`), s linkom u podnožju početne i na dnu obrasca.
+Kad se promijeni što se sprema ili tko to vidi, mijenja se i taj tekst. Izvori za tuđe servise, 31. 12. 2026.: GitHub u
+uputama za Pages navodi da bilježi IP adrese posjetitelja; Cloudflare u dodatku o privatnosti za Turnstile navodi IP
+adresu i podatke preglednika; OpenFreeMap ima vlastita pravila i za karte ugrađene u druge stranice.
 
 ## Objava servera
 

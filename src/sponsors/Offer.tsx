@@ -253,6 +253,7 @@ export default function Offer({ draft, change, sign, camera, onBusy, onShirt, on
             </div>
             <p className="sr-only" role="status">{progress}</p>
             <p className="sp-hint"><a href={`${club.emailHref}?subject=${encodeURIComponent(t("Sponzorstvo PK Normal"))}`}>{t("Radije bez obrasca? Piši nam.")}<Arrow /></a></p>
+            <p className="sp-small"><a href={`${import.meta.env.BASE_URL}privatnost/`}>{t("Privatnost")}</a></p>
           </form>
         )}
       </section>

@@ -3,13 +3,13 @@ import react from "@vitejs/plugin-react";
 import { define } from "../../scripts/flags.mjs";
 
 /**
- * Two builds of their own, so the files of the home page stay exactly as they are: `--mode site` adds /sponzori/ to the
- * public site, `--mode server` makes /ponude/, the club's list, for the server that holds the offers.
+ * Builds of their own, so the files of the home page stay exactly as they are: `--mode site` adds /sponzori/ to the
+ * public site, `--mode privacy` adds /privatnost/, `--mode server` makes /ponude/, the club's list, for the server that holds the offers.
  */
 const root = import.meta.dirname + "/site";
 const top = import.meta.dirname + "/../..";
 export default defineConfig(({ mode }) => {
-  const server = mode === "server", name = server ? "ponude" : "sponzori";
+  const server = mode === "server", name = server ? "ponude" : mode === "privacy" ? "privatnost" : "sponzori";
   return {
     root,
     mode: "production",

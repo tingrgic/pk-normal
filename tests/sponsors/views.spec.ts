@@ -42,6 +42,35 @@ for (const [width, height] of viewports) test(`nine screens: ${width}×${height}
     expect(stage.height).toBeGreaterThan(height * 0.35);
   }
 });
+for (const [width, height] of [viewports[0], viewports[7]]) test(`privacy page, ${width}×${height}`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const outside: string[] = [];
+  page.on("request", (request) => { if (!request.url().startsWith("http://localhost")) outside.push(request.url()); });
+  await page.goto("/");
+  await page.locator(".footer").getByRole("link", { name: "Privatnost" }).click();
+  await expect(page).toHaveTitle("Privatnost | PK Normal");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privatnost.");
+  await expect(page.locator("main")).toContainText("vidi tvoju IP");
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
+  for (const [button, title] of [["Hrvatski", "Privatnost"], ["English", "Privacy"], ["Deutsch", "Datenschutz"]]) {
+    await page.getByRole("button", { name: button, exact: true }).click();
+    await expect(page).toHaveTitle(title + " | PK Normal");
+    expect(await measure(page), button).toEqual([]);
+    if (button !== "Hrvatski") expect((await page.locator(".sp").innerText()).match(/[^\s]*[čćžšđ][^\s]*/gi) ?? [], button).toEqual([]);
+  }
+  await page.locator(".wordmark").click();
+  await expect(page.locator(".footer")).toBeVisible();
+  expect(outside).toEqual([]);
+});
+test("the form links to the page on privacy, and nothing filled in is lost", async ({ page }) => {
+  await open(page, { step: "#ponuda" });
+  await page.getByLabel("Tvrtka").fill("PROBA d.o.o.");
+  await page.locator("#sp-form").getByRole("link", { name: "Privatnost" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privatnost.");
+  await page.goBack();
+  await expect(page.getByLabel("Tvrtka")).toHaveValue("PROBA d.o.o.");
+});
 test("every text is in the catalogue with its placeholders", () => {
   const messages = catalog as Record<string, { en: string; de: string }>;
   for (const text of [...[...shirtPlaces, ...webPlaces, ...socialPlaces].flatMap(({ name, note }) => [name, note]), ...["once", "half", "season", "talk", "money", "gear", "drinks", "other", "own", "cream"].map((id) => words[id]!)]) expect(messages[text], text).toBeDefined();
