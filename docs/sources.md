@@ -310,3 +310,13 @@ repository. The back was not photographed and is shown empty at the owner's requ
 the model's own pattern, not from the shirt, and are shown as approximate. The places for a sponsor on the site and on
 Instagram are the owner's proposal; the page went public with them at the owner's request the same day. No price, reach, follower count or existing sponsor is
 stated anywhere. The match on the Instagram previews comes from `src/data/fixtures-2026.json`.
+
+## Hosting and the privacy page — 2026-12-31
+
+The site stands at https://pikadonormal.com, a domain the owner bought from Cloudflare that day; seen in the owner's
+Cloudflare account, high confidence. What `/privatnost/` says about others comes from their own pages, official primary
+sources, high confidence, read the same day: Cloudflare sees the IP address and browser data of a visitor of the sites it
+serves, https://www.cloudflare.com/privacypolicy/; on the free plan the owner of a domain can look back at its traffic for
+at most 31 days, https://developers.cloudflare.com/waf/analytics/security-analytics/; for the check of a sender it names the
+IP address and browser data, https://www.cloudflare.com/turnstile-privacy-policy/; OpenFreeMap has its own policy, which also
+covers maps shown on other sites, https://openfreemap.org/privacy/.

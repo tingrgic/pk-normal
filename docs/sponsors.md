@@ -2,10 +2,10 @@
 
 Sponzor odabere gdje bi na dresu, stranici i Instagramu kluba bio njegov logo i to pošalje kao ponudu.
 
-- Javno: <https://tingrgic.github.io/pk-normal/sponzori/>, s početne iz dijela Kontakt.
+- Javno: <https://pikadonormal.com/sponzori/>, s početne iz dijela Kontakt.
 - Popis ponuda za klub: <https://pk-normal-test.tingrgicshop.workers.dev/ponude/>
 
-Stranica je na GitHub Pagesu, koji nema server. Zato ponude prima i čuva zaseban server na Cloudflareu. Zove se
+Stranica je samo skup datoteka. Zato ponude prima i čuva zaseban server, na istom Cloudflare računu. Zove se
 `pk-normal-test` jer je počeo kao proba; ime se ne vidi nigdje osim u adresi popisa.
 
 ## Gradnja
@@ -56,8 +56,9 @@ Sve što preglednik provjeri, server provjeri ponovno.
 
 **Slanje**
 
-- Prima se samo s adrese javne stranice, uz **Turnstile** (Cloudflareovu provjeru protiv botova) koji server potvrdi sa
-  `siteverify`. Svaka potvrda vrijedi jednom. Bez potvrde se ništa ne sprema.
+- Prima se samo s adrese javne stranice, nove ili stare, uz **Turnstile** (Cloudflareovu provjeru protiv botova) koji
+  server potvrdi sa `siteverify`. Svaka potvrda vrijedi jednom i samo za adresu na kojoj je dobivena. Bez nje se ništa ne
+  sprema.
 - Turnstile se učita tek na „Pošalji klubu”. Ako ga preglednik blokira, ostaju PDF i mail.
 - Najviše 5 ponuda na sat iz iste mreže i 60 dnevno ukupno; najviše 15 pokušaja na sat.
 - Slike su PNG ili JPEG, prepoznate po sadržaju: najviše 1,45 MB, 16 komada i 8 MB po ponudi, 300 MB ukupno. SVG se
@@ -89,9 +90,8 @@ pregledniku. Ponuda ostaje dok je klub ne obriše na popisu; brisanje odmah mič
 mail kluba.
 
 To posjetitelju piše na `/privatnost/` (`src/sponsors/site/privatnost/`), s linkom u podnožju početne i na dnu obrasca.
-Kad se promijeni što se sprema ili tko to vidi, mijenja se i taj tekst. Izvori za tuđe servise, 31. 12. 2026.: GitHub u
-uputama za Pages navodi da bilježi IP adrese posjetitelja; Cloudflare u dodatku o privatnosti za Turnstile navodi IP
-adresu i podatke preglednika; OpenFreeMap ima vlastita pravila i za karte ugrađene u druge stranice.
+Kad se promijeni što se sprema ili tko to vidi, mijenja se i taj tekst. Izvori za tuđe servise su u
+[`sources.md`](sources.md).
 
 ## Objava servera
 
@@ -107,6 +107,8 @@ Svaka nova datoteka u `worker/migrations/` primjenjuje se na bazu prije objave.
 
 ### Nova adresa stranice
 
-1. U `src/data/sponsor-server.ts` promijeniti `siteAddress`.
+1. U `src/data/sponsor-server.ts` promijeniti `siteAddress`, a dosadašnju upisati u `formerAddress`: s nje se ponude
+   primaju dok tamo još stoji stara stranica.
 2. U Cloudflareu, **Turnstile → PK Normal, ponuda sponzora**, dodati novu domenu.
 3. Objaviti server, pa stranicu.
+4. Kad stara adresa samo vodi na novu, maknuti `formerAddress` i staru domenu iz Turnstilea i opet objaviti server.

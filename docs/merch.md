@@ -29,7 +29,7 @@ are saved to `docs/qa/merch-{width}x{height}.png`.
 Before selling, approve actual product designs, suppliers, specifications, pricing,
 stock, fulfilment and the applicable shop terms. Any real calendar production
 requires participating adult models' consent. This implementation is an idea
-catalogue, not a live commerce backend. Publication uses the existing GitHub Pages workflow when authorized by the owner.
+catalogue, not a live commerce backend. Publication follows `docs/launch.md`, when authorized by the owner.
 
 Verified 2026-09-22: production build passed; all 59 Playwright tests passed on
 Chromium, including ten shop tests and the existing site, atlas, counter, odds and

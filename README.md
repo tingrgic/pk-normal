@@ -31,13 +31,12 @@ tests at another address.
 
 ## Publish
 
-A push to `main` builds and publishes through GitHub Pages (`.github/workflows/pages.yml`). Moving
-to the club's own domain, switching the shop and duels back on, and returning to the previous
-version are described step by step in [docs/launch.md](docs/launch.md) (Croatian).
+The site is at <https://pikadonormal.com/>. A push to `main` builds and publishes it through Cloudflare
+Pages. The settings there, going back a version and switching the shop and duels back on are described
+in [docs/launch.md](docs/launch.md) (Croatian).
 
-`SITE_URL` (canonical address, share image, sitemap, structured data) and `SITE_BASE` (subfolder)
-come from GitHub in that workflow. On another host set `SITE_URL` to the real HTTPS address;
-without it those tags are left out.
+`SITE_URL` (canonical address, share image, sitemap, structured data) is set in Cloudflare; without it
+those tags are left out. `SITE_BASE` is only for a site that stands in a subfolder.
 
 ## Where things are
 
