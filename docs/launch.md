@@ -10,6 +10,10 @@ push na `main` je nova objava.
 - [ ] Nakon pusha pogledati `/`, `/sponzori/`, `/privatnost/`, `/#karta`, `/#brojac`, nepostojeću adresu (404) i kako
       izgleda link poslan u WhatsApp.
 
+Push se objavi sam samo ako Cloudflareova aplikacija na GitHubu ima pristup ovom repozitoriju. Ako se u **Deployments** ne
+pojavi ništa novo, pogledati na GitHubu **Settings → Applications → Cloudflare Workers and Pages → Configure → Repository
+access**.
+
 Ako objava nešto pokvari, u Cloudflareu pod **Workers & Pages → pk-normal → Deployments** kod zadnje dobre odabrati
 **Rollback to this deployment**. To vrijedi do sljedećeg pusha.
 
