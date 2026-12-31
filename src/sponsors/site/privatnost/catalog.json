@@ -23,13 +23,13 @@
   "en": "When you open the site",
   "de": "Wenn du die Seite öffnest"
  },
- "Stranica je na GitHubu. GitHub radi sigurnosti bilježi IP adresu svakog posjetitelja, a klub te zapise ne vidi.": {
-  "en": "The site is hosted on GitHub. For security, GitHub logs the IP address of every visitor, and the club does not see those logs.",
-  "de": "Die Seite liegt bei GitHub. GitHub speichert aus Sicherheitsgründen die IP-Adresse jedes Besuchers. Der Club sieht diese Aufzeichnungen nicht."
+ "Stranica je na Cloudflareu. Kad je otvoriš, Cloudflare vidi tvoju IP adresu i podatke o pregledniku, da ti je može prikazati i zaštititi od napada. Klub te podatke na svom računu može vidjeti najviše 31 dan.": {
+  "en": "The site is hosted on Cloudflare. When you open it, Cloudflare sees your IP address and details of your browser, so it can show you the site and protect it from attacks. The club can see this data in its account for up to 31 days.",
+  "de": "Die Seite liegt bei Cloudflare. Wenn du sie öffnest, sieht Cloudflare deine IP-Adresse und Angaben zu deinem Browser, um sie dir anzuzeigen und vor Angriffen zu schützen. Der Club kann diese Daten in seinem Konto höchstens 31 Tage lang sehen."
  },
- "Pravila privatnosti GitHuba": {
-  "en": "GitHub's privacy statement",
-  "de": "Datenschutzerklärung von GitHub"
+ "Cloudflareova pravila privatnosti": {
+  "en": "Cloudflare's privacy policy",
+  "de": "Datenschutzerklärung von Cloudflare"
  },
  "Što ostaje kod tebe": {
   "en": "What stays with you",

@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { siteAddress } from "../src/data/sponsor-server.ts";
+import { formerAddress, siteAddress } from "../src/data/sponsor-server.ts";
 import worker from "./index.ts";
 const [root = "dist-server", port = "4175"] = process.argv.slice(2);
 
@@ -42,13 +42,15 @@ const ASSETS = {
 };
 const env = { DB, ASSETS, ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || undefined, TURNSTILE_SECRET: "proba" };
 
-// Stands in for Turnstile: "person-…" passes once, as a real token does; "elsewhere-…" was given out on another page.
+// Stands in for Turnstile: "person-…" passes once, as a real token does. "former-…" was given out on the site's former
+// address and "elsewhere-…" on somebody else's page.
 const used = new Set(), real = globalThis.fetch;
+const pages = { person: new URL(siteAddress).hostname, former: new URL(formerAddress).hostname, elsewhere: "zlo.example" };
 globalThis.fetch = async (url, init) => {
   if (url !== "https://challenges.cloudflare.com/turnstile/v0/siteverify") return real(url, init);
-  const token = init.body.get("response"), success = /^(?:person|elsewhere)-/.test(token) && !used.has(token);
+  const token = init.body.get("response"), hostname = pages[token.split("-")[0]], success = !!hostname && !used.has(token);
   used.add(token);
-  return Response.json({ success, action: "offer", hostname: token.startsWith("person-") ? new URL(siteAddress).hostname : "zlo.example", "error-codes": success ? [] : ["invalid-input-response"] });
+  return Response.json({ success, action: "offer", hostname, "error-codes": success ? [] : ["invalid-input-response"] });
 };
 
 createServer(async (incoming, outgoing) => {

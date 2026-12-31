@@ -1,4 +1,4 @@
-import { siteAddress } from "../src/data/sponsor-server.ts";
+import { formerAddress, siteAddress } from "../src/data/sponsor-server.ts";
 import { cell, checkOffer, imageKinds, MAX_IMAGE, MAX_IMAGES, MAX_OFFER, MAX_STORED, network, pictureType, statuses, strong, type Offer } from "./check.ts";
 import type { Database, Env } from "./env.ts";
 import { words } from "./words.ts";
@@ -11,7 +11,8 @@ import { words } from "./words.ts";
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 const SESSION = 12 * HOUR;
 const COOKIE = "__Host-pk-normal-list", DEVICE = "__Host-pk-normal-device";
-const site = new URL(siteAddress);
+/** The public pages that may send an offer. */
+const senders = [siteAddress, formerAddress].map((address) => new URL(address).origin);
 const text = new TextEncoder();
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -135,16 +136,17 @@ async function logout(request: Request, env: Env) {
 type Row = Omit<Offer, "support" | "choice"> & { id: string; number: string; created_at: string; status: string; support: string; choice: string };
 const KEY = /^[0-9a-f-]{36}$/;
 
-/** Asks Cloudflare whether a person on our own page sent this. No clear yes means no. */
+/** Asks Cloudflare whether a person on the page this came from sent it. No clear yes means no. */
 async function isPerson(token: unknown, request: Request, env: Env) {
   if (!env.TURNSTILE_SECRET || typeof token !== "string" || !token || token.length > 2048) return false;
   try {
+    const from = new URL(request.headers.get("origin") ?? "").hostname;
     const answer = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST", signal: AbortSignal.timeout(10_000),
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get("cf-connecting-ip") ?? "" }),
     });
     const { success, action, hostname, "error-codes": codes } = (await answer.json()) as { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
-    const passed = answer.ok && success === true && action === "offer" && hostname === site.hostname;
+    const passed = answer.ok && success === true && action === "offer" && hostname === from;
     if (!passed) log("person_refused", { codes, action, hostname });
     return passed;
   } catch (error) {
@@ -265,8 +267,8 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
   const [, id, , kind] = /^offers\/([0-9a-f-]{36})(\/images\/([\w-]+))?$/.exec(path) ?? [];
   // Sending is the one thing the public site may ask for from its own address, and it carries no cookies.
   const sending = path === "offers" ? "POST" : id && kind ? "PUT" : null;
-  if (sending && origin === site.origin) {
-    const allowed = { "access-control-allow-origin": site.origin, vary: "Origin" };
+  if (sending && origin && senders.includes(origin)) {
+    const allowed = { "access-control-allow-origin": origin, vary: "Origin" };
     if (method === "OPTIONS") return new Response(null, { status: 204, headers: { ...allowed, "access-control-allow-methods": sending, "access-control-allow-headers": "content-type, x-offer-key", "access-control-max-age": "86400" } });
     if (method !== sending) return problem("origin", 403);
     const answer = await (method === "POST" ? send(request, env) : addImage(request, env, id!, kind!));

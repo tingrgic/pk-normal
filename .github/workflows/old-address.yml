@@ -1,0 +1,35 @@
+# Until the end of 2026 the site stood at tingrgic.github.io/pk-normal. This leaves a signpost there, so that old links
+# still lead to it. The site itself is built and published by Cloudflare; see docs/launch.md.
+name: Old address leads to the new one
+on:
+  push:
+    branches: [main]
+    paths: [.github/old-address.html, .github/workflows/old-address.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: One page for each that people may have saved, and one for everything else
+        run: |
+          for page in / /sponzori/ /privatnost/; do
+            mkdir -p "old$page"
+            sed "s|https://pikadonormal.com/|https://pikadonormal.com$page|" .github/old-address.html > "old${page}index.html"
+          done
+          cp old/index.html old/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: old
+      - uses: actions/deploy-pages@v4
+        id: deployment

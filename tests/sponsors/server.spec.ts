@@ -1,12 +1,15 @@
 import { expect, request, test, type APIRequestContext } from "@playwright/test";
 import { cell, checkOffer, MAX_IMAGE, network, pictureType, strong } from "../../worker/check.ts";
 import worker from "../../worker/index.ts";
+import { formerAddress, siteAddress } from "../../src/data/sponsor-server.ts";
 import { euros } from "../../src/sponsors/send.ts";
 import { offer, PASSWORD, server as at, site, visitor } from "./help.ts";
 
 const as = (more: Record<string, string> = {}, base = at) => request.newContext({ baseURL: base, extraHTTPHeaders: { origin: base, "cf-connecting-ip": visitor(), ...more } });
 /** The public page. */
 const sender = () => as({ origin: site });
+/** Where that page stood before. */
+const former = new URL(formerAddress).origin;
 const png = (size = 200) => { const bytes = Buffer.alloc(size); Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]).copy(bytes); return bytes; };
 const put = (api: APIRequestContext, id: string, kind: string, key: string, data: Buffer) => api.put(`/api/offers/${id}/images/${kind}`, { data, headers: { "x-offer-key": key, "content-type": "image/png" } });
 const enter = async () => { const api = await as(); expect((await api.post("/api/login", { data: { password: PASSWORD } })).status()).toBe(200); return api; };
@@ -34,7 +37,7 @@ test("a cell in the CSV never starts a formula", () => {
 });
 test("sending: origin, repeat, trap and pictures", async () => {
   const api = await sender(), body = offer();
-  for (const origin of ["https://zlo.example", "https://tingrgic.github.io.zlo.example", "null", ""]) {
+  for (const origin of ["https://zlo.example", site + ".zlo.example", site.replace("https:", "http:"), former + ".zlo.example", "null", ""]) {
     const answer = await (await as({ origin })).post("/api/offers", { data: offer() });
     expect(answer.status()).toBe(403);
     expect(answer.headers()["access-control-allow-origin"]).toBeUndefined();
@@ -127,6 +130,15 @@ test("only a person on our own page may send, and each proof works once", async 
   expect((await api.post("/api/offers", { data: offer({ person_check }) })).status()).toBe(201);
   expect((await api.post("/api/offers", { data: offer({ person_check }) })).status()).toBe(403);
 });
+test("the site's former address may still send, but only with a proof given out there", async () => {
+  const proof = () => "former-" + crypto.randomUUID(), body = offer({ person_check: proof() });
+  const before = await as({ origin: former });
+  const sent = await before.post("/api/offers", { data: body });
+  expect([sent.status(), sent.headers()["access-control-allow-origin"]]).toEqual([201, former]);
+  expect((await put(before, (await sent.json() as { id: string }).id, "logo", body.key, png())).status()).toBe(201);
+  expect((await before.post("/api/offers", { data: offer() })).status()).toBe(403);
+  expect((await (await sender()).post("/api/offers", { data: offer({ person_check: proof() }) })).status()).toBe(403);
+});
 test("the public page may send and nothing else, and it carries no cookies", async () => {
   const id = crypto.randomUUID(), api = await sender();
   const ask = async (path: string, from = site) => (await as({ origin: from })).fetch(path, { method: "OPTIONS" });
@@ -147,7 +159,7 @@ test("the server's pages: only the club's list, locked down, and never without h
   expect(list.headers()["content-security-policy"]).toMatch(/default-src 'none'; script-src 'self';.*frame-ancestors 'none'/);
   for (const path of ["/", "/sponzori/"]) {
     const answer = await api.get(path, { maxRedirects: 0 });
-    expect([answer.status(), answer.headers().location]).toEqual([302, site + "/pk-normal" + path]);
+    expect([answer.status(), answer.headers().location]).toEqual([302, siteAddress + path.slice(1)]);
   }
   expect((await api.get("/nema")).status()).toBe(404);
   const plain = await worker.fetch(new Request("http://primjer.workers.dev/ponude/?a=1"), {} as never);

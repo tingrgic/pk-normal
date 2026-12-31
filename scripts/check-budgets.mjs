@@ -31,7 +31,7 @@ const rivals = oddsSnapshot.players.filter((player) => player.team !== "NORMAL")
 for (const [name, shown, traces] of [
   ["shop", flags.shop, ["images/merch", "#shop", ...products.map((product) => product.description)]],
   ["duels", flags.duels, ["pk-normal-virtual-duels", "#dvoboji", ...rivals]],
-  ["sponsors", flags.sponsors, ["sponzori/", "privatnost/", "ponude/", "pk-normal-sponsor", "pk-normal-okvir", "Složi svoju ponudu", "Ponuda sponzora", "shirt-", "crest-", ".glb", "_headers", "sp-stage", ...sponsorTexts]],
+  ["sponsors", flags.sponsors, ["sponzori/", "privatnost/", "ponude/", "pk-normal-sponsor", "pk-normal-okvir", "Složi svoju ponudu", "Ponuda sponzora", "shirt-", "crest-", ".glb", "sp-stage", ...sponsorTexts]],
   ["hidden text", flags.shop || flags.duels, messages],
 ]) {
   const found = traces.filter((trace) => files.some((file) => file.includes(trace)) || text.includes(trace));

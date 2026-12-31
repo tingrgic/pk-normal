@@ -38,8 +38,8 @@ function Privacy() {
         <p><a href={club.emailHref}>{club.email}</a></p>
 
         <h2>{t("Kad otvoriš stranicu")}</h2>
-        <p>{t("Stranica je na GitHubu. GitHub radi sigurnosti bilježi IP adresu svakog posjetitelja, a klub te zapise ne vidi.")}</p>
-        <Outside href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{t("Pravila privatnosti GitHuba")}</Outside>
+        <p>{t("Stranica je na Cloudflareu. Kad je otvoriš, Cloudflare vidi tvoju IP adresu i podatke o pregledniku, da ti je može prikazati i zaštititi od napada. Klub te podatke na svom računu može vidjeti najviše 31 dan.")}</p>
+        <Outside href="https://www.cloudflare.com/privacypolicy/">{t("Cloudflareova pravila privatnosti")}</Outside>
 
         <h2>{t("Što ostaje kod tebe")}</h2>
         <p>{t("Jezik, igre iz brojača i ponuda koju slažeš, zajedno s logom, spremaju se samo u tvom pregledniku. Nestanu kad u njemu obrišeš podatke ove stranice.")}</p>
